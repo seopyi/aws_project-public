@@ -1,0 +1,11 @@
+node_modules
+.next
+.git
+runtime
+npm-debug.log*
+docs
+tests
+.env
+.env.*
+!.env.example
+*api*.txt

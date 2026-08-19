@@ -1,0 +1,29 @@
+services:
+  eatsafe:
+    build: .
+    ports:
+      - "3000:3000"
+    environment:
+      SPEECH_MODE: ${SPEECH_MODE:-browser}
+      AWS_REGION: ${AWS_REGION:-ap-northeast-2}
+      BEDROCK_MODEL_ID: ${BEDROCK_MODEL_ID:-global.amazon.nova-2-lite-v1:0}
+      NEXT_PUBLIC_BASE_URL: ${NEXT_PUBLIC_BASE_URL:-http://localhost:3000}
+      DATA_FILE: /app/runtime/state.json
+      RDA_MENUGEN_ENDPOINT: ${RDA_MENUGEN_ENDPOINT:-https://apis.data.go.kr/1390803/AgriFood/FdFood1/getKoreanFoodFdFoodList1}
+      RDA_MENUGEN_API_KEY: ${RDA_MENUGEN_API_KEY:-}
+      RDA_MENUGEN_PAGE_SIZE: ${RDA_MENUGEN_PAGE_SIZE:-20}
+      RDA_MENUGEN_TIMEOUT_MS: ${RDA_MENUGEN_TIMEOUT_MS:-20000}
+      RDA_MENUGEN_HEALTH_QUERY: ${RDA_MENUGEN_HEALTH_QUERY:-김치찌개}
+      MFDS_API_KEY: ${MFDS_API_KEY:-}
+      ALLERGEN_DATA_MODE: ${ALLERGEN_DATA_MODE:-hybrid}
+      WHO_IUIS_MODE: ${WHO_IUIS_MODE:-hybrid}
+      WHO_IUIS_CSV_URL: ${WHO_IUIS_CSV_URL:-https://allergen.org/csv.php?table=allergen}
+      KAKAO_REST_API_KEY: ${KAKAO_REST_API_KEY:-}
+      KAKAO_JAVASCRIPT_KEY: ${KAKAO_JAVASCRIPT_KEY:-}
+      KAKAO_SEARCH_RADIUS: ${KAKAO_SEARCH_RADIUS:-5000}
+    volumes:
+      - eatsafe-runtime:/app/runtime
+    restart: unless-stopped
+
+volumes:
+  eatsafe-runtime:

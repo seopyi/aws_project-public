@@ -1,0 +1,8 @@
+node_modules/
+.next/
+runtime/
+.env
+.env.local
+*api*.txt
+npm-debug.log*
+*.tsbuildinfo

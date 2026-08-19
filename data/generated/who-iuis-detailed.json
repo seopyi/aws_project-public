@@ -1,0 +1,4202 @@
+{
+  "meta": {
+    "schemaVersion": 1,
+    "source": "WHO/IUIS Allergen Nomenclature joint table",
+    "sourceFile": "jointtable_2026-08-19_02-29.csv",
+    "importedAt": "2026-08-19T03:39:42.929Z",
+    "sourceRows": 1638,
+    "matchedRows": 188,
+    "proteins": 136,
+    "isoallergens": 187
+  },
+  "categories": [
+    {
+      "allergen": "egg",
+      "code": 1,
+      "proteins": [
+        {
+          "allergenId": "335",
+          "name": "Gal d 1",
+          "biochemicalName": "Ovomucoid",
+          "molecularMass": "28 kDa",
+          "sourceSpecies": "Gallus domesticus (G. gallus)",
+          "commonName": "Chicken",
+          "exposure": "food",
+          "allergenicity": "Of 33 patients allergic to egg white, 32 showed IgE binding to pure ovomucoid in RAST.",
+          "allergenicityReferences": [
+            "6601671"
+          ],
+          "isoallergens": [
+            {
+              "id": "533",
+              "name": "Gal d 1.0101",
+              "nucleotideAccession": "J00902",
+              "proteinAccession": "P01005",
+              "uniprotAccession": "P01005",
+              "updatedAt": "2016-10-11"
+            }
+          ],
+          "officialUrl": "https://allergen.org/viewallergen.php?aid=335",
+          "updatedAt": "2019-08-27"
+        },
+        {
+          "allergenId": "336",
+          "name": "Gal d 2",
+          "biochemicalName": "Ovalbumin",
+          "molecularMass": "44 kDa",
+          "sourceSpecies": "Gallus domesticus (G. gallus)",
+          "commonName": "Chicken",
+          "exposure": "food",
+          "allergenicity": "All 33 egg white-allergic patients tested, showed serum IgE binding to highly purified ovalbumin in RAST.",
+          "allergenicityReferences": [
+            "6601671"
+          ],
+          "isoallergens": [
+            {
+              "id": "534",
+              "name": "Gal d 2.0101",
+              "nucleotideAccession": "V00383",
+              "proteinAccession": "CAA23682",
+              "uniprotAccession": "P01012",
+              "pdbAccession": "1OVA, 1UHG, 1JTI",
+              "updatedAt": "2016-10-11"
+            }
+          ],
+          "officialUrl": "https://allergen.org/viewallergen.php?aid=336",
+          "updatedAt": "2019-08-27"
+        },
+        {
+          "allergenId": "337",
+          "name": "Gal d 3",
+          "biochemicalName": "Ovotransferrin",
+          "molecularMass": "78 kDa",
+          "sourceSpecies": "Gallus domesticus (G. gallus)",
+          "commonName": "Chicken",
+          "exposure": "food",
+          "allergenicity": "Of 33 egg white-allergic patients tested, 31 showed IgE binding to highly purified conalbumin in RAST. - Both naive and denatured transferrin strongly bound patients IgE (8 egg white-allergic patients tested) in ELISA: medline 21956723. - Of 15 patients with positive skin prick test with hens egg white reference solution, 11 (73%) were positive in SPT with purified transferrin: medline 83201943.",
+          "allergenicityReferences": [
+            "6601671"
+          ],
+          "isoallergens": [
+            {
+              "id": "535",
+              "name": "Gal d 3.0101",
+              "nucleotideAccession": "X02009",
+              "proteinAccession": "CAA26040",
+              "uniprotAccession": "P02789",
+              "pdbAccession": "1N04, 1OVT,1AIV, 1RYX, 1IEJ",
+              "updatedAt": "2016-10-11"
+            }
+          ],
+          "officialUrl": "https://allergen.org/viewallergen.php?aid=337",
+          "updatedAt": "2019-08-27"
+        },
+        {
+          "allergenId": "338",
+          "name": "Gal d 4",
+          "biochemicalName": "Lysozyme C",
+          "molecularMass": "14 kDa",
+          "sourceSpecies": "Gallus domesticus (G. gallus)",
+          "commonName": "Chicken",
+          "exposure": "food",
+          "allergenicity": "Of 33 egg white-allergic patients tested, 22 (67%) showed serum IgE binding to highly purified lysozyme in RAST. - Both naive and denatured lysozyme were recognized by patients IgE (8 egg white-allergic patients tested) in ELISA: medline 21956723.",
+          "allergenicityReferences": [
+            "6601671"
+          ],
+          "isoallergens": [
+            {
+              "id": "536",
+              "name": "Gal d 4.0101",
+              "nucleotideAccession": "V00428",
+              "proteinAccession": "CAA23711",
+              "uniprotAccession": "P00698",
+              "pdbAccession": "2LYM, etc.",
+              "updatedAt": "2016-10-11"
+            }
+          ],
+          "officialUrl": "https://allergen.org/viewallergen.php?aid=338",
+          "updatedAt": "2019-08-27"
+        },
+        {
+          "allergenId": "340",
+          "name": "Gal d 6",
+          "biochemicalName": "YGP42",
+          "molecularMass": "35 kDa",
+          "sourceSpecies": "Gallus domesticus (G. gallus)",
+          "commonName": "Chicken",
+          "exposure": "food",
+          "allergenicity": "The Gal d 6 allergen, referred to by the authors Amo et al. in PMID 20509661, as YGP42. The allergen consists of the carboxy terminal 284 amino acids which are cleaved from the primary translation product of vitellogenin-1 found in Genbank entry D89547 and UNIPROT P87498 as described in the 2010 publication. Gal d 6 has three potential N-linked glycosylation sites and the apparent molecular weight is stated as approximately 35 kDa by the authors.",
+          "allergenicityReferences": [
+            "20509661"
+          ],
+          "isoallergens": [
+            {
+              "id": "538",
+              "name": "Gal d 6.0101",
+              "allergenicity": "Five of 27 patients with chicksn egg allergy had IgE that recognized the natural purified Gal d 6.0101 in Western blot.",
+              "nucleotideAccession": "D89547",
+              "proteinAccession": "BAA13973",
+              "uniprotAccession": "P87498",
+              "updatedAt": "2024-09-12"
+            }
+          ],
+          "officialUrl": "https://allergen.org/viewallergen.php?aid=340",
+          "updatedAt": "2019-08-27"
+        }
+      ]
+    },
+    {
+      "allergen": "milk",
+      "code": 2,
+      "proteins": [
+        {
+          "allergenId": "162",
+          "name": "Bos d 4",
+          "biochemicalName": "Alpha-lactalbumin",
+          "molecularMass": "14.2 kDa",
+          "sourceSpecies": "Bos domesticus (Bos taurus)",
+          "commonName": "Domestic cattle",
+          "exposure": "food",
+          "allergenicity": ">90% of cowmilk allergic patients showed IgE binding to Bos d 4 in CRIE; >90% showed IgE binding to Bos d 4 in ELISA; 8 out of 19 patients showed IgE binding to Bos d 4 peptides.",
+          "allergenicityReferences": [
+            "3485933"
+          ],
+          "isoallergens": [
+            {
+              "id": "226",
+              "name": "Bos d 4.0101",
+              "nucleotideAccession": "M18780",
+              "proteinAccession": "AAA30615",
+              "uniprotAccession": "P00711",
+              "updatedAt": "2019-07-19"
+            }
+          ],
+          "officialUrl": "https://allergen.org/viewallergen.php?aid=162",
+          "updatedAt": "2020-05-13"
+        },
+        {
+          "allergenId": "163",
+          "name": "Bos d 5",
+          "biochemicalName": "Beta-lactoglobulin",
+          "molecularMass": "18.3 kDa",
+          "sourceSpecies": "Bos domesticus (Bos taurus)",
+          "commonName": "Domestic cattle",
+          "exposure": "food",
+          "allergenicity": ">90% of cowmilk allergic patients showed IgE binding to Bos d 5 in CRIE; >90% showed IgE binding in ELISA to Bos d 5 and Bos d 5 peptides.",
+          "allergenicityReferences": [
+            "3485933"
+          ],
+          "isoallergens": [
+            {
+              "id": "227",
+              "name": "Bos d 5.0101",
+              "nucleotideAccession": "X14712",
+              "proteinAccession": "CAA32835",
+              "uniprotAccession": "P02754",
+              "updatedAt": "2019-07-19"
+            }
+          ],
+          "officialUrl": "https://allergen.org/viewallergen.php?aid=163",
+          "updatedAt": "2020-05-13"
+        },
+        {
+          "allergenId": "165",
+          "name": "Bos d 7",
+          "biochemicalName": "Immunoglobulin",
+          "molecularMass": "160 kDa",
+          "sourceSpecies": "Bos domesticus (Bos taurus)",
+          "commonName": "Domestic cattle",
+          "exposure": "food",
+          "allergenicity": "IgE binding of milk-allergic patients to Ig in CRIE. IgE binding to a 160-kDa band on immunoblot, identified as bovine IgG, was detected in raw beef in 83% (10/12) of beef-allergic subjects.",
+          "allergenicityReferences": [
+            "3485933"
+          ],
+          "isoallergens": [
+            {
+              "id": "229",
+              "name": "Bos d 7.0101",
+              "updatedAt": "2019-07-19"
+            }
+          ],
+          "officialUrl": "https://allergen.org/viewallergen.php?aid=165",
+          "updatedAt": "2020-05-13"
+        },
+        {
+          "allergenId": "166",
+          "name": "Bos d 8",
+          "biochemicalName": "Caseins (for individual components see Bos d 9-Bos d 12)",
+          "molecularMass": "20-30 kDa",
+          "sourceSpecies": "Bos domesticus (Bos taurus)",
+          "commonName": "Domestic cattle",
+          "exposure": "food",
+          "allergenicity": "58 of 92 (63%) milk-allergic children showed IgE binding to Bos d 8 in an enzyme immunoassay",
+          "allergenicityReferences": [
+            "9531166"
+          ],
+          "isoallergens": [],
+          "officialUrl": "https://allergen.org/viewallergen.php?aid=166",
+          "updatedAt": "2019-07-19"
+        },
+        {
+          "allergenId": "756",
+          "name": "Bos d 9",
+          "biochemicalName": "alphaS1-casein",
+          "molecularMass": "23.6 kDa",
+          "sourceSpecies": "Bos domesticus (Bos taurus)",
+          "commonName": "Domestic cattle",
+          "exposure": "food",
+          "allergenicity": "57 of 58 casein-sensitized milk-allergic children showed IgE binding to alphaS1-casein in an enzyme immunoassay",
+          "allergenicityReferences": [
+            "9531166"
+          ],
+          "isoallergens": [
+            {
+              "id": "1125",
+              "name": "Bos d 9.0101",
+              "nucleotideAccession": "NM_181029",
+              "proteinAccession": "NP_851372",
+              "uniprotAccession": "P02662",
+              "updatedAt": "2016-10-11"
+            }
+          ],
+          "officialUrl": "https://allergen.org/viewallergen.php?aid=756",
+          "updatedAt": "2019-07-19"
+        },
+        {
+          "allergenId": "757",
+          "name": "Bos d 10",
+          "biochemicalName": "alphaS2-casein",
+          "molecularMass": "25.2 kDa",
+          "sourceSpecies": "Bos domesticus (Bos taurus)",
+          "commonName": "Domestic cattle",
+          "exposure": "food",
+          "allergenicity": "55 of 58 casein-sensitized milk-allergic children showed IgE binding to alphaS2-casein in an enzyme immunoassay",
+          "allergenicityReferences": [
+            "9531166"
+          ],
+          "isoallergens": [
+            {
+              "id": "1126",
+              "name": "Bos d 10.0101",
+              "nucleotideAccession": "NM_174528",
+              "proteinAccession": "NP_776953",
+              "uniprotAccession": "P02663",
+              "updatedAt": "2016-10-11"
+            }
+          ],
+          "officialUrl": "https://allergen.org/viewallergen.php?aid=757",
+          "updatedAt": "2019-07-19"
+        },
+        {
+          "allergenId": "758",
+          "name": "Bos d 11",
+          "biochemicalName": "beta-casein",
+          "molecularMass": "24 kDa",
+          "sourceSpecies": "Bos domesticus (Bos taurus)",
+          "commonName": "Domestic cattle",
+          "exposure": "food",
+          "allergenicity": "53 of 58 casein-sensitized milk-allergic children showed IgE binding to beta-casein in an enzyme immunoassay",
+          "allergenicityReferences": [
+            "9531166"
+          ],
+          "isoallergens": [
+            {
+              "id": "1127",
+              "name": "Bos d 11.0101",
+              "nucleotideAccession": "XM_005902037",
+              "proteinAccession": "XP_005902099",
+              "uniprotAccession": "P02666",
+              "updatedAt": "2016-10-11"
+            }
+          ],
+          "officialUrl": "https://allergen.org/viewallergen.php?aid=758",
+          "updatedAt": "2019-07-19"
+        },
+        {
+          "allergenId": "759",
+          "name": "Bos d 12",
+          "biochemicalName": "kappa-casein",
+          "molecularMass": "19 kDa",
+          "sourceSpecies": "Bos domesticus (Bos taurus)",
+          "commonName": "Domestic cattle",
+          "exposure": "food",
+          "allergenicity": "53 of 58 casein-sensitized milk-allergic children showed IgE binding to kappa-casein in an enzyme immunoassay",
+          "allergenicityReferences": [
+            "9531166"
+          ],
+          "isoallergens": [
+            {
+              "id": "1128",
+              "name": "Bos d 12.0101",
+              "nucleotideAccession": "NM_174294",
+              "proteinAccession": "NP_776719",
+              "uniprotAccession": "P02668",
+              "updatedAt": "2016-10-11"
+            }
+          ],
+          "officialUrl": "https://allergen.org/viewallergen.php?aid=759",
+          "updatedAt": "2019-07-19"
+        }
+      ]
+    },
+    {
+      "allergen": "buckwheat",
+      "code": 3,
+      "proteins": [
+        {
+          "allergenId": "683",
+          "name": "Fag e 2",
+          "biochemicalName": "2S albumin",
+          "molecularMass": "16 kDa",
+          "sourceSpecies": "Fagopyrum esculentum",
+          "commonName": "Common buckwheat",
+          "exposure": "food",
+          "allergenicity": "13/17 buckwheat allergic patients had IgE that reacted with the purified natural Fag e 2 (Publication: PubMed number 16549935). 13/15 buckwheat allergic patients had IgE that reacted with the purified natural Fag e 2 (Publication: PubMed number 18520034). 24/29 buckwheat allergic patients had IgE that reacted with the purified recombinant Fag e 2.0101 (Publication: PubMed number 18520034).",
+          "allergenicityReferences": [
+            "16549935",
+            "18520034"
+          ],
+          "isoallergens": [
+            {
+              "id": "1031",
+              "name": "Fag e 2.0101",
+              "allergenicity": "13/17 buckwheat allergic patients had IgE that reacted with the purified natural Fag e 2 (Publication: PubMed number 16549935). 13/15 buckwheat allergic patients had IgE that reacted with the purified natural Fag e 2 (Publication: PubMed number 18520034). 24/29 buckwheat allergic patients had IgE that reacted with the purified recombinant Fag e 2.0101 (Publication: PubMed number 18520034).",
+              "allergenicityReferences": [
+                "18520034"
+              ],
+              "nucleotideAccession": "DQ304682",
+              "proteinAccession": "ABC18306",
+              "uniprotAccession": "Q2PS07",
+              "updatedAt": "2016-10-11"
+            }
+          ],
+          "officialUrl": "https://allergen.org/viewallergen.php?aid=683",
+          "updatedAt": "2019-08-16"
+        },
+        {
+          "allergenId": "739",
+          "name": "Fag e 3",
+          "biochemicalName": "alpha-hairpinin",
+          "molecularMass": "19 kDa (fragment)",
+          "sourceSpecies": "Fagopyrum esculentum",
+          "commonName": "Common buckwheat",
+          "exposure": "food",
+          "allergenicity": "About 83.3% of 18 buckwheat allergic patients had CAP sIgE bound to rFag e 3 measured by ELISA.",
+          "allergenicityReferences": [
+            "17641547"
+          ],
+          "isoallergens": [
+            {
+              "id": "1100",
+              "name": "Fag e 3.0101",
+              "allergenicity": "13 of 18 buckwheat allergic individuals had IgE that bound to the recombinant Fag e 3.0101 in ELISA. rFag e 3.0101 was produced in E. coli.",
+              "nucleotideAccession": "EF532322",
+              "proteinAccession": "ABQ10638",
+              "uniprotAccession": "A5HIX6",
+              "updatedAt": "2016-10-11"
+            }
+          ],
+          "officialUrl": "https://allergen.org/viewallergen.php?aid=739",
+          "updatedAt": "2023-03-15"
+        },
+        {
+          "allergenId": "900",
+          "name": "Fag e 4",
+          "biochemicalName": "Hevein-like antimicrobial peptide, Fa-AMP",
+          "molecularMass": "3.9 kDa",
+          "sourceSpecies": "Fagopyrum esculentum",
+          "commonName": "Common buckwheat",
+          "exposure": "food",
+          "allergenicity": "Seven serum donors with convincing case histories of buckwheat allergy were tested. Food challenges were performed with positive outcome in 3/7 patients whereas not done in 4/7. SPTs were performed using total extract of the source as well as for oral food challenges. Serum derived IgE to native proteins from the extract was tested by western blot (6/7 positive). 5/7 samples were positive to purified Fag e 4 in ELISA. Natural exposure is by ingestion. Controls were performed with sera from 5 healthy donors, and 28 sera from atopic controls.",
+          "allergenicityReferences": [
+            "29171912"
+          ],
+          "isoallergens": [
+            {
+              "id": "1319",
+              "name": "Fag e 4.0101",
+              "allergenicity": "Seven serum donors with convincing case histories of buckwheat allergy were tested. Food challenges were performed with positive outcome in 3/7 patients whereas not done in 4/7. SPTs were performed using total extract of the source as well as for oral food challenges. Serum derived IgE to native proteins from the extract was tested by western blot (6/7 positive). 5/7 samples were positive to purified Fag e 4 in ELISA. Natural exposure is by ingestion. Controls were performed with sera from 5 healthy donors, and 28 sera from atopic controls.",
+              "allergenicityReferences": [
+                "29171912"
+              ],
+              "uniprotAccession": "P0DKH7",
+              "updatedAt": "2025-08-25"
+            },
+            {
+              "id": "1320",
+              "name": "Fag e 4.0102",
+              "allergenicity": "Seven serum donors with convincing case histories of buckwheat allergy were tested. Food challenges were performed with positive outcome in 3/7 patients whereas not done in 4/7. SPTs were performed using total extract of the source as well as for oral food challenges. Serum derived IgE to native proteins from the extract was tested by western blot (6/7 positive). 5/7 samples were positive to purified Fag e 4 in ELISA. Natural exposure is by ingestion. Controls were performed with sera from 5 healthy donors, and 28 sera from atopic controls.",
+              "allergenicityReferences": [
+                "29171912"
+              ],
+              "uniprotAccession": "P0DKH8",
+              "updatedAt": "2025-08-25"
+            }
+          ],
+          "officialUrl": "https://allergen.org/viewallergen.php?aid=900",
+          "updatedAt": "2025-08-25"
+        },
+        {
+          "allergenId": "903",
+          "name": "Fag e 5",
+          "biochemicalName": "Vicilin-like seed storage protein, 8S globulin",
+          "molecularMass": "55 kDa",
+          "sourceSpecies": "Fagopyrum esculentum",
+          "commonName": "Common buckwheat",
+          "exposure": "food",
+          "allergenicity": "Seven subjects positive by case history, two of the seven positive by food challenge. In vitro IgE testing by ELISA: six of seven positive. Controls were performed with sera from 5 healthy donors, and 28 sera from atopic controls. Testing was to native protein (identified by LC-MS/MS) purified from buckwheat seed.",
+          "allergenicityReferences": [
+            "29171912"
+          ],
+          "isoallergens": [
+            {
+              "id": "1326",
+              "name": "Fag e 5.0101",
+              "allergenicity": "Seven subjects positive by case history, four of the seven positive by food challenge, tested by SPT and also oral exposure, in vitro IgE testing by ELISA. Six of seven positive by ELISA, at 5 times the negative control of IgE ELISA to 5 non-allergic and 28 with IgE to whole buckwheat extract. Testing was to native protein purified from buckwheat seed, and peptides identified by LC-MSMS. Not yet published 7 Oct 2017.",
+              "nucleotideAccession": "AY536051",
+              "proteinAccession": "AY536051.1",
+              "uniprotAccession": "Q6QJL1",
+              "updatedAt": "2025-08-25"
+            }
+          ],
+          "officialUrl": "https://allergen.org/viewallergen.php?aid=903",
+          "updatedAt": "2025-08-25"
+        }
+      ]
+    },
+    {
+      "allergen": "peanut",
+      "code": 4,
+      "proteins": [
+        {
+          "allergenId": "75",
+          "name": "Ara h 1",
+          "biochemicalName": "Vicillin, 7S globulin seed storage protein (contains an N-terminal alpha-hairpinin)",
+          "molecularMass": "64 kDa",
+          "sourceSpecies": "Arachis hypogaea",
+          "commonName": "Peanut, groundnut",
+          "exposure": "food",
+          "allergenicity": "Of 18 peanut-allergic patients, 16 showed IgE binding to purified Ara h 1 on immunoblot. There were varying intensities of IgE binding of the patient sera. IgE binding to rAra h 1 was also demonstrated. - Of 40 peanut-allergic patients tested, 25 (63%) showed IgE binding to rAra h 1 on immunoblot: medline 99406463.",
+          "allergenicityReferences": [
+            "7560062"
+          ],
+          "isoallergens": [
+            {
+              "id": "85",
+              "name": "Ara h 1.0101",
+              "nucleotideAccession": "L34402",
+              "proteinAccession": "AAB00861",
+              "uniprotAccession": "P43238",
+              "pdbAccession": "3smh,3s7i,3s7e",
+              "updatedAt": "2025-08-26"
+            },
+            {
+              "id": "1440",
+              "name": "Ara h 1.0101 (26-84)",
+              "allergenicity": "18 of 24 patients with peanut allergy had IgE binding to natural and recombinant Ara h 1.0101 (26-84) by IgE microarray and dot-blot.",
+              "allergenicityReferences": [
+                "31880850",
+                "35139305"
+              ],
+              "nucleotideAccession": "L34402",
+              "proteinAccession": "AAB00861 (26-84)",
+              "uniprotAccession": "P43238 (26-84)",
+              "pdbAccession": "7lxk",
+              "updatedAt": "2025-08-26"
+            }
+          ],
+          "officialUrl": "https://allergen.org/viewallergen.php?aid=75",
+          "updatedAt": "2025-08-26"
+        },
+        {
+          "allergenId": "78",
+          "name": "Ara h 2",
+          "biochemicalName": "Conglutin (2S albumin)",
+          "molecularMass": "17 kDa",
+          "sourceSpecies": "Arachis hypogaea",
+          "commonName": "Peanut, groundnut",
+          "exposure": "food",
+          "allergenicity": "Of 40 peanut-allergic patients tested, 34 (85%) showed IgE binding to rAra h 2 on immunoblot. - In ELISA of partially purified Ara h 2, all 6 peanut-allergic patients tested had IgE Ab against Ara h 2: medline 93094482. - IgE binding epitopes: medline 22092281 and medline 97330026",
+          "allergenicityReferences": [
+            "10474031",
+            "918645",
+            "12759484"
+          ],
+          "isoallergens": [
+            {
+              "id": "89",
+              "name": "Ara h 2.0101",
+              "allergenicity": "15 subjects with documented peanut allergy were serum donors. Natural and cloned protein was tested for IgE binding. Dot blots of sequential peptides of Ara h 2 were incubated with sera. A core epitope was identified from DSYERDPYSPSQQPYSPS.",
+              "allergenicityReferences": [
+                "9186485"
+              ],
+              "nucleotideAccession": "AY007229",
+              "proteinAccession": "AAK96887",
+              "updatedAt": "2024-09-13"
+            },
+            {
+              "id": "1017",
+              "name": "Ara h 2.0201",
+              "allergenicity": "9 of 9 peanut allergic patients had IgE that reacted with natural purified Ara h 2.0201 in vitro IgE testing.",
+              "allergenicityReferences": [
+                "10474031"
+              ],
+              "nucleotideAccession": "AY158467",
+              "proteinAccession": "AAN77576",
+              "uniprotAccession": "Q6PSU2-1",
+              "updatedAt": "2018-08-21"
+            }
+          ],
+          "officialUrl": "https://allergen.org/viewallergen.php?aid=78",
+          "updatedAt": "2020-05-14"
+        },
+        {
+          "allergenId": "79",
+          "name": "Ara h 3",
+          "biochemicalName": "Cupin (Legumin-type, 11S globulin, Glycinin)",
+          "molecularMass": "60 kDa, 37 kDa (fragment)",
+          "sourceSpecies": "Arachis hypogaea",
+          "commonName": "Peanut, groundnut",
+          "exposure": "food",
+          "allergenicity": "Of 18 peanut-allergic patients tested, 8 (44%) showed IgE binding to recombinant Ara h 3 on immunoblot. An immunodominant epitope on Ara h 3 was characterized.",
+          "allergenicityReferences": [
+            "10021462"
+          ],
+          "isoallergens": [
+            {
+              "id": "90",
+              "name": "Ara h 3.0101",
+              "nucleotideAccession": "AF093541",
+              "proteinAccession": "AAC63045",
+              "uniprotAccession": "O82580",
+              "pdbAccession": "3C3V",
+              "updatedAt": "2024-09-12"
+            },
+            {
+              "id": "1105",
+              "name": "Ara h 3.0201",
+              "oldNames": [
+                "Ara h 4.0101"
+              ],
+              "allergenicity": "Of 40 peanut-allergic patients tested, 21 (53%) showed IgE binding to rAra h 3.0201 (formerly named Ara h 4) on immunoblot",
+              "allergenicityReferences": [
+                "10474031"
+              ],
+              "nucleotideAccession": "AF086821",
+              "proteinAccession": "AAD47382",
+              "uniprotAccession": "Q9SQH7",
+              "updatedAt": "2025-08-25"
+            }
+          ],
+          "officialUrl": "https://allergen.org/viewallergen.php?aid=79",
+          "updatedAt": "2025-08-25"
+        },
+        {
+          "allergenId": "81",
+          "name": "Ara h 5",
+          "biochemicalName": "Profilin",
+          "molecularMass": "15 kDa",
+          "sourceSpecies": "Arachis hypogaea",
+          "commonName": "Peanut, groundnut",
+          "exposure": "food",
+          "allergenicity": "Of 40 peanut-allergic patients tested, 5 (13%) showed IgE binding to rAra h 5 on immunoblot",
+          "allergenicityReferences": [
+            "10474031"
+          ],
+          "isoallergens": [
+            {
+              "id": "92",
+              "name": "Ara h 5.0101",
+              "nucleotideAccession": "AF059616",
+              "proteinAccession": "AAD55587",
+              "uniprotAccession": "Q9SQI9",
+              "updatedAt": "2016-10-11"
+            }
+          ],
+          "officialUrl": "https://allergen.org/viewallergen.php?aid=81",
+          "updatedAt": "2019-07-10"
+        },
+        {
+          "allergenId": "82",
+          "name": "Ara h 6",
+          "biochemicalName": "Conglutin (2S albumin)",
+          "molecularMass": "15 kDa",
+          "sourceSpecies": "Arachis hypogaea",
+          "commonName": "Peanut, groundnut",
+          "exposure": "food",
+          "allergenicity": "Of 40 peanut-allergic patients tested, 15 (38%) showed IgE binding to rAra h 6 on immunoblot.",
+          "allergenicityReferences": [
+            "10474031"
+          ],
+          "isoallergens": [
+            {
+              "id": "93",
+              "name": "Ara h 6.0101",
+              "nucleotideAccession": "AF092846",
+              "proteinAccession": "AAD56337",
+              "uniprotAccession": "Q647G9",
+              "pdbAccession": "1W2Q",
+              "updatedAt": "2024-09-12"
+            }
+          ],
+          "officialUrl": "https://allergen.org/viewallergen.php?aid=82",
+          "updatedAt": "2019-07-10"
+        },
+        {
+          "allergenId": "83",
+          "name": "Ara h 7",
+          "biochemicalName": "Conglutin (2S albumin)",
+          "molecularMass": "15 kDa",
+          "sourceSpecies": "Arachis hypogaea",
+          "commonName": "Peanut, groundnut",
+          "exposure": "food",
+          "allergenicity": "Of 40 peanut-allergic patients tested, 17 (43%) showed IgE binding to rAra h 7 on immunoblot.",
+          "allergenicityReferences": [
+            "10474031",
+            "20443639"
+          ],
+          "isoallergens": [
+            {
+              "id": "94",
+              "name": "Ara h 7.0101",
+              "nucleotideAccession": "AF091737",
+              "proteinAccession": "AAD56719",
+              "uniprotAccession": "Q9SQH1",
+              "updatedAt": "2018-12-15"
+            },
+            {
+              "id": "95",
+              "name": "Ara h 7.0201",
+              "nucleotideAccession": "EU046325",
+              "proteinAccession": "ABW17159",
+              "uniprotAccession": "B4XID4",
+              "updatedAt": "2019-07-11"
+            },
+            {
+              "id": "1345",
+              "name": "Ara h 7.0301",
+              "allergenicity": "15 subjects with history of allergy to peanut were tested by SPT with extract 15 of 15 positive to extract. Also tested by DBPCFC (food challenge). Seven of 15 were positive by IgE binding in dot blot. Three of nine were positive by basophil activation.",
+              "nucleotideAccession": "AY722691",
+              "proteinAccession": "AAU21496",
+              "uniprotAccession": "Q647G8",
+              "updatedAt": "2025-08-26"
+            }
+          ],
+          "officialUrl": "https://allergen.org/viewallergen.php?aid=83",
+          "updatedAt": "2019-07-10"
+        },
+        {
+          "allergenId": "84",
+          "name": "Ara h 8",
+          "biochemicalName": "Pathogenesis-related protein, PR-10, Bet v 1 family member",
+          "molecularMass": "17 kDa",
+          "sourceSpecies": "Arachis hypogaea",
+          "commonName": "Peanut, groundnut",
+          "exposure": "food",
+          "allergenicity": "CAP-FEIA detected recombinant (r) Ara h 8-specific IgE in 85%. IgE binding to Ara h 8 was inhibited by Bet v 1 in peanut extract immunoblotting and in RAST inhibition. In EAST inhibition recombinant rAra h 8 inhibited IgE binding to peanut in 4 of 7 tested patient sera.",
+          "allergenicityReferences": [
+            "15577846"
+          ],
+          "isoallergens": [
+            {
+              "id": "96",
+              "name": "Ara h 8.0101",
+              "nucleotideAccession": "AY328088",
+              "proteinAccession": "AAQ91847",
+              "uniprotAccession": "Q6VT83",
+              "updatedAt": "2016-10-11"
+            },
+            {
+              "id": "97",
+              "name": "Ara h 8.0201",
+              "allergenicity": "4 of 6 subjects had IgE binding to Ara h 8.0201 by immunoblot.",
+              "allergenicityReferences": [
+                "18208358"
+              ],
+              "nucleotideAccession": "EF436550",
+              "proteinAccession": "ABP97433",
+              "uniprotAccession": "B0YIU5",
+              "updatedAt": "2016-10-11"
+            }
+          ],
+          "officialUrl": "https://allergen.org/viewallergen.php?aid=84",
+          "updatedAt": "2019-07-10"
+        },
+        {
+          "allergenId": "85",
+          "name": "Ara h 9",
+          "biochemicalName": "Non-specific lipid transfer protein type 1 (nsLTP1)",
+          "molecularMass": "9.8 kDa",
+          "sourceSpecies": "Arachis hypogaea",
+          "commonName": "Peanut, groundnut",
+          "exposure": "food",
+          "allergenicity": "Nineteen (45.2%) sera of subjects with peanut allergy (n=42) had IgE antibodies to natural Ara h 9 by immunoblotting.",
+          "allergenicityReferences": [
+            "19665774"
+          ],
+          "isoallergens": [
+            {
+              "id": "98",
+              "name": "Ara h 9.0101",
+              "allergenicityReferences": [
+                "19665774"
+              ],
+              "nucleotideAccession": "EU159429",
+              "proteinAccession": "ABX56711",
+              "uniprotAccession": "B6CEX8",
+              "updatedAt": "2019-07-11"
+            },
+            {
+              "id": "99",
+              "name": "Ara h 9.0201",
+              "allergenicityReferences": [
+                "19665774"
+              ],
+              "nucleotideAccession": "EU161278",
+              "proteinAccession": "ABX75045",
+              "uniprotAccession": "B6CG41",
+              "updatedAt": "2019-07-11"
+            }
+          ],
+          "officialUrl": "https://allergen.org/viewallergen.php?aid=85",
+          "updatedAt": "2025-04-10"
+        },
+        {
+          "allergenId": "76",
+          "name": "Ara h 10",
+          "biochemicalName": "oleosin",
+          "molecularMass": "16 kDa",
+          "sourceSpecies": "Arachis hypogaea",
+          "commonName": "Peanut, groundnut",
+          "exposure": "food",
+          "allergenicity": "Blot/CAP with a purified natural oleosin fraction obtained from oilbodies from peanut. 7 patients with peanut ingestion related symptoms recognized the 16 kDa band.",
+          "allergenicityReferences": [
+            "25860789",
+            "28342912"
+          ],
+          "isoallergens": [
+            {
+              "id": "86",
+              "name": "Ara h 10.0101",
+              "allergenicity": "Blot/CAP with a purified natural oleosin fraction obtained from oilbodies from peanut. 7 patients with peanut ingestion related symptoms recognized the 16 kDa band.",
+              "nucleotideAccession": "AY722694",
+              "proteinAccession": "AAU21499",
+              "uniprotAccession": "Q647G5",
+              "updatedAt": "2016-10-11"
+            },
+            {
+              "id": "87",
+              "name": "Ara h 10.0102",
+              "allergenicity": "Blot/CAP with a purified natural oleosin fraction obtained from oilbodies from peanut. 7 patients with peanut ingestion related",
+              "nucleotideAccession": "AY722695",
+              "proteinAccession": "AAU21500",
+              "uniprotAccession": "Q647G4",
+              "updatedAt": "2016-10-11"
+            }
+          ],
+          "officialUrl": "https://allergen.org/viewallergen.php?aid=76",
+          "updatedAt": "2020-05-14"
+        },
+        {
+          "allergenId": "77",
+          "name": "Ara h 11",
+          "biochemicalName": "oleosin",
+          "molecularMass": "14 kDa",
+          "sourceSpecies": "Arachis hypogaea",
+          "commonName": "Peanut, groundnut",
+          "exposure": "food",
+          "allergenicity": "Blot/CAP with a purified natural oleosin fraction obtained from oilbodies from peanut. 7 patients with peanut ingestion related symptoms recognized the 14 kDa band.",
+          "allergenicityReferences": [
+            "25860789",
+            "28342912"
+          ],
+          "isoallergens": [
+            {
+              "id": "88",
+              "name": "Ara h 11.0101",
+              "allergenicity": "Blot/CAP with a purified natural oleosin fraction obtained from oilbodies from peanut. 7 patients with peanut ingestion related symptoms recognized the 14 kDa band.",
+              "nucleotideAccession": "DQ097716",
+              "proteinAccession": "AAZ20276",
+              "uniprotAccession": "Q45W87",
+              "updatedAt": "2016-10-11"
+            },
+            {
+              "id": "1225",
+              "name": "Ara h 11.0102",
+              "allergenicity": "15 of 33 case-history peanut allergic subjects had IgE binding in reducing immunoblot to the natural, purified protein.",
+              "allergenicityReferences": [
+                "25860789"
+              ],
+              "proteinAccession": "AAZ20277",
+              "uniprotAccession": "Q45W86",
+              "updatedAt": "2019-07-11"
+            }
+          ],
+          "officialUrl": "https://allergen.org/viewallergen.php?aid=77",
+          "updatedAt": "2020-05-14"
+        },
+        {
+          "allergenId": "753",
+          "name": "Ara h 12",
+          "biochemicalName": "Defensin",
+          "molecularMass": "8 kDa (reducing), 12 kDa (non-reducing), 5.184 kDa (mass)",
+          "sourceSpecies": "Arachis hypogaea",
+          "commonName": "Peanut, groundnut",
+          "exposure": "food",
+          "allergenicity": "Four peanut allergic subjects with clear clinical histories and high IgE by ImmunoCAP to peanut had demonstrable IgE binding to non-reduced defensins. BAT was positive for a few subjects to a mixture of Ara h 12 and Ara h 13.",
+          "allergenicityReferences": [
+            "26037551"
+          ],
+          "isoallergens": [
+            {
+              "id": "1114",
+              "name": "Ara h 12.0101",
+              "allergenicity": "Sera from 5 of 16 peanut allergic individuals had IgE that bound to purified natural Ara h 12.0101 in an immunoblot under non-reducing conditions.",
+              "allergenicityReferences": [
+                "26037551"
+              ],
+              "nucleotideAccession": "EY396089",
+              "uniprotAccession": "B3EWP3",
+              "updatedAt": "2024-07-12"
+            }
+          ],
+          "officialUrl": "https://allergen.org/viewallergen.php?aid=753",
+          "updatedAt": "2024-06-28"
+        },
+        {
+          "allergenId": "754",
+          "name": "Ara h 13",
+          "biochemicalName": "Defensin",
+          "molecularMass": "8 kDa (reducing), 11 kDa (non-reducing), 5.472 kDa (mass)",
+          "sourceSpecies": "Arachis hypogaea",
+          "commonName": "Peanut, groundnut",
+          "exposure": "food",
+          "allergenicity": "Five peanut allergic subjects with high peanut extract ImmunoCAP showed IgE binding to Ara h 13 in non-reducing immunoblot. Also at least two subjects had positive BAT to a mixture of Ara h 12 and Ara h 13.",
+          "allergenicityReferences": [
+            "26037551"
+          ],
+          "isoallergens": [
+            {
+              "id": "1115",
+              "name": "Ara h 13.0101",
+              "allergenicity": "Sera from 5 of 16 peanut allergic individuals contained IgE that bound to purified natural Ara h 13.0101 in an immunoblot under non-reducing conditions.",
+              "allergenicityReferences": [
+                "26037551"
+              ],
+              "nucleotideAccession": "EY396019",
+              "uniprotAccession": "B3EWP4",
+              "updatedAt": "2024-07-09"
+            },
+            {
+              "id": "1270",
+              "name": "Ara h 13.0102",
+              "allergenicity": "Sera from 5 of 16 peanut allergic individuals had IgE that bound to purified natural Ara h 12.0101 in an immunoblot under non-reducing conditions",
+              "allergenicityReferences": [
+                "26037551"
+              ],
+              "nucleotideAccession": "EE124955",
+              "uniprotAccession": "C0HJZ1",
+              "updatedAt": "2024-07-09"
+            }
+          ],
+          "officialUrl": "https://allergen.org/viewallergen.php?aid=754",
+          "updatedAt": "2024-06-28"
+        },
+        {
+          "allergenId": "827",
+          "name": "Ara h 14",
+          "biochemicalName": "Oleosin",
+          "molecularMass": "17.5 kDa",
+          "sourceSpecies": "Arachis hypogaea",
+          "commonName": "Peanut, groundnut",
+          "exposure": "food",
+          "allergenicity": "15 of 33 subjects with peanut allergy had demonstrable IgE binding to this protein (based on communication with submission)",
+          "allergenicityReferences": [
+            "25860789",
+            "28342912"
+          ],
+          "isoallergens": [
+            {
+              "id": "1227",
+              "name": "Ara h 14.0101",
+              "allergenicity": "15 of 43 peanut allergic subjects had demonstrable IgE binding by immunoblot. 3 of 3 were positive by basophil activation.",
+              "allergenicityReferences": [
+                "25860789"
+              ],
+              "nucleotideAccession": "AF325917",
+              "proteinAccession": "AAK13449",
+              "uniprotAccession": "Q9AXI1",
+              "updatedAt": "2025-08-26"
+            },
+            {
+              "id": "1228",
+              "name": "Ara h 14.0102",
+              "allergenicity": "15 of 43 peanut allergic subjects had demonstrable IgE binding to this protein by immunoblot. 3 of 3 were positive by basophil activation.",
+              "allergenicityReferences": [
+                "25860789"
+              ],
+              "nucleotideAccession": "AF325918",
+              "proteinAccession": "AAK13450",
+              "uniprotAccession": "Q9AXI0",
+              "updatedAt": "2025-08-26"
+            },
+            {
+              "id": "1229",
+              "name": "Ara h 14.0103",
+              "allergenicity": "15 of 43 subjects with peanut allergy had demonstrable IgE binding to this protein by immunoblot. 3 of 3 were positive by basophil activation.",
+              "allergenicityReferences": [
+                "25860789"
+              ],
+              "nucleotideAccession": "AY605694",
+              "proteinAccession": "AAT11925",
+              "uniprotAccession": "Q6J1J8",
+              "updatedAt": "2025-08-26"
+            }
+          ],
+          "officialUrl": "https://allergen.org/viewallergen.php?aid=827",
+          "updatedAt": "2024-09-13"
+        },
+        {
+          "allergenId": "828",
+          "name": "Ara h 15",
+          "biochemicalName": "Oleosin 3",
+          "molecularMass": "17 kDa",
+          "sourceSpecies": "Arachis hypogaea",
+          "commonName": "Peanut, groundnut",
+          "exposure": "food",
+          "allergenicity": "15 of 33 subjects with peanut allergy had demonstrable IgE binding to this protein (based on communication with submission)",
+          "allergenicityReferences": [
+            "25860789",
+            "28342912"
+          ],
+          "isoallergens": [
+            {
+              "id": "1230",
+              "name": "Ara h 15.0101",
+              "allergenicity": "15 of 43 subjects with peanut allergy had demonstrable IgE binding using immunoblots. 3 of 3 were positive by basophil activation.",
+              "allergenicityReferences": [
+                "25860789"
+              ],
+              "nucleotideAccession": "AY722696",
+              "proteinAccession": "AAU21501",
+              "uniprotAccession": "Q647G3",
+              "updatedAt": "2025-08-26"
+            }
+          ],
+          "officialUrl": "https://allergen.org/viewallergen.php?aid=828",
+          "updatedAt": "2025-08-25"
+        },
+        {
+          "allergenId": "830",
+          "name": "Ara h 16",
+          "biochemicalName": "Non-specific lipid transfer protein type 2 (nsLTP2)",
+          "molecularMass": "8.5 kDa by SDS PAGE reducing",
+          "sourceSpecies": "Arachis hypogaea",
+          "commonName": "Peanut, groundnut",
+          "exposure": "food",
+          "allergenicity": "IgE binding to the native protein by RAST, with 4 positive out of 25 clinically proven peanut allergic subjects",
+          "isoallergens": [
+            {
+              "id": "1233",
+              "name": "Ara h 16.0101",
+              "allergenicity": "Four of 10 clinically documented peanut allergic subject had demonstrable IgE by RAST. Additional tests with patients with LTP sensitivity from Italy were positive. 9 of 41 tested were positive for IgE binding by ELISA with recombinant protein. The details will be in the publication, in preparation on 19 Feb 2020.",
+              "nucleotideAccession": "KX592166",
+              "proteinAccession": "ASU04353",
+              "uniprotAccession": "A0A509ZX51",
+              "updatedAt": "2022-04-29"
+            }
+          ],
+          "officialUrl": "https://allergen.org/viewallergen.php?aid=830",
+          "updatedAt": "2025-04-10"
+        },
+        {
+          "allergenId": "831",
+          "name": "Ara h 17",
+          "biochemicalName": "Non-specific lipid transfer protein type 1 (nsLTP1)",
+          "molecularMass": "11 kDa by SDS-PAGE reducing",
+          "sourceSpecies": "Arachis hypogaea",
+          "commonName": "Peanut, groundnut",
+          "exposure": "food",
+          "allergenicity": "4 of 25 clinically defined, peanut allergic subjects had IgE binding by RAST, and one peach LTP-positive, peach allergic subject was positive by RAST.",
+          "isoallergens": [
+            {
+              "id": "1234",
+              "name": "Ara h 17.0101",
+              "allergenicity": "4 of 25 clinically proven peanut allergic subjects had positive IgE by RAST. Then additional LTP allergic Italian subjects were tested and the total of 25 subjects out of 41 tested were positive to this recombinant protein by ELISA. Manuscript in preparation 19 Feb 2020.",
+              "nucleotideAccession": "KX592165",
+              "proteinAccession": "ASU04352",
+              "uniprotAccession": "A0A510A9S3",
+              "updatedAt": "2022-04-29"
+            }
+          ],
+          "officialUrl": "https://allergen.org/viewallergen.php?aid=831",
+          "updatedAt": "2025-04-10"
+        },
+        {
+          "allergenId": "1039",
+          "name": "Ara h 18",
+          "biochemicalName": "Cyclophilin, peptidyl-prolyl cis-trans isomerase",
+          "molecularMass": "21 kDa",
+          "sourceSpecies": "Arachis hypogaea",
+          "commonName": "Peanut, groundnut",
+          "exposure": "food",
+          "allergenicity": "IgE to rAra h 18 was present in sera from 13 of 15 peanut sensitized subjects testing negative for IgE to Ara h 1, 2, 3, 6, 8, 9, profilin and CCD, at levels comparable or greater than to whole peanut extract.",
+          "allergenicityReferences": [
+            "33497485"
+          ],
+          "isoallergens": [
+            {
+              "id": "1501",
+              "name": "Ara h 18.0101",
+              "allergenicity": "Sera of 15 subjects with suspected peanut allergy who tested positive for IgE to peanut but negative to all peanut components available for routine testing (Ara h 1, 2, 3, 6, 8 and 9), as well as to profilin and CCD, were investigated. Cyclophilin was found to be a dominant cause of positive peanut IgE test results in 13 of these 15 (87%) subjects, with IgE levels to recombinant Ara h 18 comparable or greater than to peanut extract. IgE inhibition experiments performed in five sera using rAra h 18 confirmed the conclusion from the IgE binding resuts. All IgE data were generated using the ImmunoCAP assay platform.",
+              "allergenicityReferences": [
+                "33497485"
+              ],
+              "nucleotideAccession": "XM_025819515",
+              "proteinAccession": "XP_025675300",
+              "uniprotAccession": "A0A6B9VF68",
+              "updatedAt": "2024-05-23"
+            }
+          ],
+          "officialUrl": "https://allergen.org/viewallergen.php?aid=1039",
+          "updatedAt": "2024-05-23"
+        },
+        {
+          "allergenId": "1181",
+          "name": "Ara h 19",
+          "biochemicalName": "Annexin Gh1",
+          "molecularMass": "39 kDa",
+          "sourceSpecies": "Arachis hypogaea",
+          "commonName": "Peanut, groundnut",
+          "exposure": "food",
+          "allergenicity": "Sera from 52 peanut-allergic patients were tested (positive open oral food challenge with peanut butter + positive peanut ImmunoCAP). Sera from 12 non-allergic donors served as negative controls. In an IgE-ELISA, 24 peanut-allergic patients' sera (46%) had IgE to rAra h 19.0101 produced in E. coli.",
+          "allergenicityReferences": [
+            "41367265"
+          ],
+          "isoallergens": [
+            {
+              "id": "1682",
+              "name": "Ara h 19.0101",
+              "allergenicity": "Sera from 52 peanut-allergic patients were tested (positive open oral food challenge with peanut butter + positive peanut ImmunoCAP). Sera from 12 non-allergic donors served as negative controls. In an IgE-ELISA, 24 peanut-allergic patients' sera (46%) had IgE to rAra h 19.0101 produced in E. coli.",
+              "allergenicityReferences": [
+                "41367265"
+              ],
+              "nucleotideAccession": "XM_025754513",
+              "proteinAccession": "XP_025610298",
+              "updatedAt": "2025-12-12"
+            }
+          ],
+          "officialUrl": "https://allergen.org/viewallergen.php?aid=1181",
+          "updatedAt": "2025-12-12"
+        },
+        {
+          "allergenId": "1182",
+          "name": "Ara h 20",
+          "biochemicalName": "Seed biotinylated protein SBP65",
+          "molecularMass": "57 kDa",
+          "sourceSpecies": "Arachis hypogaea",
+          "commonName": "Peanut, groundnut",
+          "exposure": "food",
+          "allergenicity": "Sera from 52 peanut-allergic patients were tested (positive open oral food challenge with peanut butter + positive peanut ImmunoCAP). Sera from 12 non-allergic donors served as negative controls. In an IgE-ELISA, 5 peanut-allergic patients' sera (10%) had IgE to rAra h 20.0101 produced in E. coli.",
+          "allergenicityReferences": [
+            "41367265"
+          ],
+          "isoallergens": [
+            {
+              "id": "1683",
+              "name": "Ara h 20.0101",
+              "allergenicity": "Sera from 52 peanut-allergic patients were tested (positive open oral food challenge with peanut butter + positive peanut ImmunoCAP). Sera from 12 non-allergic donors served as negative controls. In an IgE-ELISA, 5 peanut-allergic patients' sera (10%) had IgE to rAra h 20.0101 produced in E. coli.",
+              "allergenicityReferences": [
+                "41367265"
+              ],
+              "nucleotideAccession": "XM_025813898",
+              "proteinAccession": "XP_025669683",
+              "updatedAt": "2025-12-12"
+            }
+          ],
+          "officialUrl": "https://allergen.org/viewallergen.php?aid=1182",
+          "updatedAt": "2025-12-12"
+        }
+      ]
+    },
+    {
+      "allergen": "soy",
+      "code": 5,
+      "proteins": [
+        {
+          "allergenId": "342",
+          "name": "Gly m 1",
+          "biochemicalName": "Hydrophobic protein from soybean",
+          "molecularMass": "7 kDa",
+          "sourceSpecies": "Glycine max",
+          "commonName": "Soybean",
+          "exposure": "airway",
+          "allergenicity": "Of 32 patients who suffered from asthma attacks during unloading of soybean at the seaports, 90% showed serum IgE binding to an 8 kD shell protein on immunoblot. This protein was later identified as Gly m 1 (medline 95326747)",
+          "allergenicityReferences": [
+            "1917110"
+          ],
+          "isoallergens": [
+            {
+              "id": "541",
+              "name": "Gly m 1.0101",
+              "proteinAccession": "Q9S8F3",
+              "uniprotAccession": "Q9S8F3",
+              "updatedAt": "2023-11-02"
+            },
+            {
+              "id": "542",
+              "name": "Gly m 1.0102",
+              "proteinAccession": "Q9S8F2",
+              "uniprotAccession": "Q9S8F2",
+              "updatedAt": "2023-11-02"
+            }
+          ],
+          "officialUrl": "https://allergen.org/viewallergen.php?aid=342",
+          "updatedAt": "2023-11-02"
+        },
+        {
+          "allergenId": "343",
+          "name": "Gly m 2",
+          "biochemicalName": "Defensin",
+          "molecularMass": "8 kDa",
+          "sourceSpecies": "Glycine max",
+          "commonName": "Soybean",
+          "exposure": "airway",
+          "allergenicity": "Purified Gly m 2 was recognized in immunoblot by serum IgE from all 5 tested patients suffering from asthma caused by airborne soybean hull dust.",
+          "allergenicityReferences": [
+            "9146936"
+          ],
+          "isoallergens": [
+            {
+              "id": "543",
+              "name": "Gly m 2.0101",
+              "updatedAt": "2019-08-27"
+            }
+          ],
+          "officialUrl": "https://allergen.org/viewallergen.php?aid=343",
+          "updatedAt": "2019-08-27"
+        },
+        {
+          "allergenId": "344",
+          "name": "Gly m 3",
+          "biochemicalName": "Profilin",
+          "molecularMass": "14 kDa",
+          "sourceSpecies": "Glycine max",
+          "commonName": "Soybean",
+          "exposure": "food",
+          "allergenicity": "Of 12 subjects with soy bean allergy, 8 (67%) showed IgE binding to rGly m 3 on immunoblot.",
+          "allergenicityReferences": [
+            "10589015"
+          ],
+          "isoallergens": [
+            {
+              "id": "544",
+              "name": "Gly m 3.0101",
+              "allergenicity": "Of 12 subjects with soy bean allergy, 8 (67%) showed IgE binding to rGly m 3 on immunoblot.",
+              "allergenicityReferences": [
+                "10589015"
+              ],
+              "nucleotideAccession": "AJ223982",
+              "proteinAccession": "CAA11756",
+              "uniprotAccession": "O65809",
+              "updatedAt": "2016-10-11"
+            },
+            {
+              "id": "545",
+              "name": "Gly m 3.0102",
+              "nucleotideAccession": "AJ223981",
+              "proteinAccession": "CAA11755",
+              "uniprotAccession": "O65810",
+              "updatedAt": "2016-10-11"
+            }
+          ],
+          "officialUrl": "https://allergen.org/viewallergen.php?aid=344",
+          "updatedAt": "2019-08-27"
+        },
+        {
+          "allergenId": "345",
+          "name": "Gly m 4",
+          "biochemicalName": "Pathogenesis-related protein, PR-10, Bet v 1 family member",
+          "molecularMass": "17 kDa",
+          "sourceSpecies": "Glycine max",
+          "commonName": "Soybean",
+          "exposure": "food",
+          "allergenicityReferences": [
+            "1371403"
+          ],
+          "isoallergens": [
+            {
+              "id": "546",
+              "name": "Gly m 4.0101",
+              "allergenicityReferences": [
+                "1371403"
+              ],
+              "nucleotideAccession": "X60043",
+              "proteinAccession": "CAA42646",
+              "uniprotAccession": "P26987",
+              "pdbAccession": "2K7H",
+              "updatedAt": "2016-10-11"
+            }
+          ],
+          "officialUrl": "https://allergen.org/viewallergen.php?aid=345",
+          "updatedAt": "2019-08-27"
+        },
+        {
+          "allergenId": "346",
+          "name": "Gly m 5",
+          "biochemicalName": "Beta-conglycinin (vicilin, 7S globulin)",
+          "molecularMass": "see subunits",
+          "sourceSpecies": "Glycine max",
+          "commonName": "Soybean",
+          "exposure": "food",
+          "isoallergens": [
+            {
+              "id": "547",
+              "name": "Gly m 5.0101",
+              "allergenicity": "7/30 (23%) soybean allergic individuals (positive DBPCFC to soybean or history of soybean anaphylaxis) had IgE that bound to the natural purified Gly m 5.0101 (alpha subunit of soybean seed storage protein beta-congylcinin) in ELISA.",
+              "nucleotideAccession": "AB008678",
+              "proteinAccession": "BAA23360",
+              "uniprotAccession": "O22120",
+              "updatedAt": "2025-08-26"
+            },
+            {
+              "id": "548",
+              "name": "Gly m 5.0201",
+              "allergenicity": "8/30 (26%) soybean allergic individuals (positive DBPCFC to soybean or history of soybean anaphylaxis) had IgE that bound to the natural purified Gly m 5.0201 (alpha prime subunit of soybean seed storage protein beta-congylcinin) in ELISA.",
+              "nucleotideAccession": "AB008680",
+              "proteinAccession": "BAA74452",
+              "uniprotAccession": "Q9FZP9",
+              "updatedAt": "2025-08-26"
+            },
+            {
+              "id": "549",
+              "name": "Gly m 5.0301",
+              "allergenicity": "11/30 (36%) soybean allergic individuals (positive DBPCFC to soybean or history of soybean anaphylaxis) had IgE that bound to the natural purified Gly m 5.03 (beta subunit of soybean seed storage protein beta-congylcinin) in ELISA.",
+              "nucleotideAccession": "S44893",
+              "proteinAccession": "AAB23463",
+              "uniprotAccession": "P25974 (variant F36L V51G F197L)",
+              "pdbAccession": "1IPJ",
+              "updatedAt": "2025-08-26"
+            },
+            {
+              "id": "550",
+              "name": "Gly m 5.0302",
+              "allergenicity": "11/30 (36%) soybean allergic individuals (positive DBPCFC to soybean or history of soybean anaphylaxis) had IgE that bound to the natural purified Gly m 5.03 (beta subunit of soybean seed storage protein beta-congylcinin) in ELISA.",
+              "uniprotAccession": "P25974 (variant V51G)",
+              "pdbAccession": "1IPK",
+              "updatedAt": "2025-08-26"
+            }
+          ],
+          "officialUrl": "https://allergen.org/viewallergen.php?aid=346",
+          "updatedAt": "2019-08-27"
+        },
+        {
+          "allergenId": "347",
+          "name": "Gly m 6",
+          "biochemicalName": "Glycinin (legumin, 11S globulin)",
+          "molecularMass": "see subunits",
+          "sourceSpecies": "Glycine max",
+          "commonName": "Soybean",
+          "exposure": "food",
+          "isoallergens": [
+            {
+              "id": "551",
+              "name": "Gly m 6.0101",
+              "allergenicity": "10/55 (18%) of soybean allergic individuals had IgE that reacted with purified rGly m 6.0101 (G1 subunit of glycinin, E. coli produced) in IgE dot blot.",
+              "nucleotideAccession": "M36686, AB113349",
+              "proteinAccession": "AAA33966, BAC78522",
+              "uniprotAccession": "P04776",
+              "pdbAccession": "1FXZ",
+              "updatedAt": "2025-08-26"
+            },
+            {
+              "id": "552",
+              "name": "Gly m 6.0201",
+              "allergenicity": "11/55 (20%) of soybean allergic individuals had IgE that reacted with purified rGly m 6.0201 (G2 subunit of glycinin, E. coli produced) in IgE dot blot.",
+              "nucleotideAccession": "D00216",
+              "proteinAccession": "BAA00154",
+              "uniprotAccession": "P04405",
+              "updatedAt": "2025-08-26"
+            },
+            {
+              "id": "553",
+              "name": "Gly m 6.0301",
+              "allergenicity": "10/55 (18%) of soybean allergic individuals had IgE that reacted with purified rGly m 6.0301 (G3 subunit of glycinin, E. coli produced) in IgE dot blot.",
+              "nucleotideAccession": "X15123",
+              "proteinAccession": "CAA33217",
+              "uniprotAccession": "P11828",
+              "updatedAt": "2025-08-26"
+            },
+            {
+              "id": "554",
+              "name": "Gly m 6.0401",
+              "allergenicity": "7/55 (12%) of soybean allergic individuals had IgE that reacted with purified rGly m 6.0401 (G4 subunit of glycinin, E. coli produced) in IgE dot blot.",
+              "nucleotideAccession": "AB004062",
+              "proteinAccession": "BAA74953",
+              "uniprotAccession": "Q9SB11",
+              "updatedAt": "2025-08-26"
+            },
+            {
+              "id": "555",
+              "name": "Gly m 6.0501",
+              "allergenicity": "10/55 (18%) of soybean allergic individuals had IgE that reacted with purified rGly m 6.0101 (G5 subunit of glycinin, E. coli produced) in IgE dot blot.",
+              "nucleotideAccession": "AB049440",
+              "proteinAccession": "BAB15802",
+              "uniprotAccession": "Q7GC77",
+              "pdbAccession": "2D5F, 2D5H",
+              "updatedAt": "2025-08-26"
+            }
+          ],
+          "officialUrl": "https://allergen.org/viewallergen.php?aid=347",
+          "updatedAt": "2019-08-27"
+        },
+        {
+          "allergenId": "763",
+          "name": "Gly m 7",
+          "biochemicalName": "Seed biotinylated protein; late embryogenesis abundant protein",
+          "molecularMass": "76.2 kDa",
+          "sourceSpecies": "Glycine max",
+          "commonName": "Soybean",
+          "exposure": "food",
+          "allergenicity": "Sera 18 of 23 soybean allergic individuals had IgE that reacted with the purified natural Gly m 7 in ELISA. Blood samples of 6 of 17 soybean allergic patients resulted in basophil activation as quantified by the percenatge of CD63+ basophils.",
+          "allergenicityReferences": [
+            "27108990"
+          ],
+          "isoallergens": [
+            {
+              "id": "1133",
+              "name": "Gly m 7.0101",
+              "allergenicity": "Sera from 16 of 25 soybean allergic individuals had IgE that bound to purified recombinant Gly m 7.0101 (produced in E. coli) in ELISA. Sera from 17 of 25 soybean allergic individuals had IgE that bound to purified recombinant Gly m 7.0101 (produced in E. coli) in Western blots.",
+              "nucleotideAccession": "GQ168590",
+              "proteinAccession": "ACS49840",
+              "uniprotAccession": "C6K8D1",
+              "updatedAt": "2025-07-02"
+            }
+          ],
+          "officialUrl": "https://allergen.org/viewallergen.php?aid=763",
+          "updatedAt": "2025-07-02"
+        },
+        {
+          "allergenId": "785",
+          "name": "Gly m 8",
+          "biochemicalName": "2S albumin",
+          "molecularMass": "28 kDa",
+          "sourceSpecies": "Glycine max",
+          "commonName": "Soybean",
+          "exposure": "food",
+          "allergenicityReferences": [
+            "23763971",
+            "24117462"
+          ],
+          "isoallergens": [
+            {
+              "id": "1167",
+              "name": "Gly m 8.0101",
+              "allergenicityReferences": [
+                "23763971",
+                "24117462"
+              ],
+              "nucleotideAccession": "AF005030",
+              "proteinAccession": "AAB71140",
+              "uniprotAccession": "P19594",
+              "updatedAt": "2016-10-11"
+            }
+          ],
+          "officialUrl": "https://allergen.org/viewallergen.php?aid=785",
+          "updatedAt": "2019-08-27"
+        }
+      ]
+    },
+    {
+      "allergen": "wheat",
+      "code": 6,
+      "proteins": [
+        {
+          "allergenId": "617",
+          "name": "Tri a 12",
+          "biochemicalName": "Profilin",
+          "molecularMass": "14 kDa",
+          "sourceSpecies": "Triticum aestivum",
+          "commonName": "Wheat",
+          "exposure": "food",
+          "isoallergens": [
+            {
+              "id": "951",
+              "name": "Tri a 12.0101",
+              "nucleotideAccession": "X89825",
+              "proteinAccession": "CAA61943",
+              "uniprotAccession": "P49232",
+              "updatedAt": "2019-09-27"
+            },
+            {
+              "id": "952",
+              "name": "Tri a 12.0102",
+              "nucleotideAccession": "X89826",
+              "proteinAccession": "CAA61944",
+              "uniprotAccession": "P49233",
+              "updatedAt": "2019-09-27"
+            },
+            {
+              "id": "953",
+              "name": "Tri a 12.0103",
+              "nucleotideAccession": "X89827",
+              "proteinAccession": "CAA61945",
+              "uniprotAccession": "P49234",
+              "updatedAt": "2019-09-27"
+            },
+            {
+              "id": "954",
+              "name": "Tri a 12.0104",
+              "allergenicity": "7/12 individuals with allergic reactions to wheat containing food products had serum IgE that reacted with rTri a 12.0104 in ELISA assays.",
+              "nucleotideAccession": "FM164277",
+              "proteinAccession": "CAQ57979",
+              "uniprotAccession": "B6EF35",
+              "updatedAt": "2019-09-27"
+            }
+          ],
+          "officialUrl": "https://allergen.org/viewallergen.php?aid=617",
+          "updatedAt": "2019-09-27"
+        },
+        {
+          "allergenId": "618",
+          "name": "Tri a 14",
+          "biochemicalName": "Non-specific lipid transfer protein type 1 (nsLTP1)",
+          "molecularMass": "9 kDa",
+          "sourceSpecies": "Triticum aestivum",
+          "commonName": "Wheat",
+          "exposure": "airway",
+          "allergenicity": "Specific IgE to Tri a 14.0101, purified from wheat, was found in 60% of 40 sera from patients with baker's asthma, and the purified allergen elicited positive skin prick test reactions in 62% of 24 of these patients (Palacin et al. 2007; PubMed: 17716720). In a different study, one subject with baker's asthma out of 40 had IgE binding to rTri a 14.0201 - maltose binding protein at ~ 1 kU/L, and 1 of 10 control subjects had equivalent IgE binding by ImmunoCap (Sander et al. 2011; PubMed: 21557753).",
+          "allergenicityReferences": [
+            "17716720",
+            "21557753"
+          ],
+          "isoallergens": [
+            {
+              "id": "955",
+              "name": "Tri a 14.0101",
+              "allergenicity": "Specific IgE to Tri a 14.0101, purified from wheat, was found in 60% of 40 sera from patients with baker's asthma, and the purified allergen elicited positive skin prick test reactions in 62% of 24 of these patients.",
+              "allergenicityReferences": [
+                "17716720"
+              ],
+              "updatedAt": "2022-10-28"
+            },
+            {
+              "id": "1065",
+              "name": "Tri a 14.0201",
+              "allergenicity": "1 of 40 German bakers with baker's asthma had IgE that reacted in CAP with recombinant Tri a 14.0201 that had been produced in E. coli. 2 of 24 Spanish bakers with baker's asthma had IgE that reacted in CAP with recombinant Tri a 14.0201 that had been produced in E. coli.",
+              "nucleotideAccession": "FN391139",
+              "proteinAccession": "CAY54133",
+              "uniprotAccession": "D2T2K2",
+              "updatedAt": "2022-10-28"
+            }
+          ],
+          "officialUrl": "https://allergen.org/viewallergen.php?aid=618",
+          "updatedAt": "2025-04-10"
+        },
+        {
+          "allergenId": "714",
+          "name": "Tri a 15",
+          "biochemicalName": "Monomeric alpha-amylase inhibitor 0.28",
+          "sourceSpecies": "Triticum aestivum",
+          "commonName": "Wheat",
+          "exposure": "airway",
+          "allergenicity": "Four out of 40 subjects with baker's asthma had IgE binding to rTri a 15.",
+          "allergenicityReferences": [
+            "21557753"
+          ],
+          "isoallergens": [
+            {
+              "id": "1066",
+              "name": "Tri a 15.0101",
+              "allergenicity": "4 of 40 German bakers with baker's asthma had IgE that bound in CAP to recombinant Tri a 15.0101 produced in E. coli. 2 of 24 Spanish bakers with baker's asthma had IgE that bound in CAP to recombinant Tri a 15.0101 produced in E. coli.",
+              "allergenicityReferences": [
+                "21557753"
+              ],
+              "nucleotideAccession": "FN435985",
+              "proteinAccession": "CBA13560",
+              "uniprotAccession": "D2TGC3",
+              "updatedAt": "2019-09-27"
+            }
+          ],
+          "officialUrl": "https://allergen.org/viewallergen.php?aid=714",
+          "updatedAt": "2019-09-27"
+        },
+        {
+          "allergenId": "937",
+          "name": "Tri a 17",
+          "biochemicalName": "beta-amylase",
+          "molecularMass": "56 kDa",
+          "sourceSpecies": "Triticum aestivum",
+          "commonName": "Wheat",
+          "exposure": "food",
+          "allergenicity": "Seven of 17 subjects with apparent food allergy to wheat had IgE binding to recombinant beta amylase that was made based on a cDNA clone. Two of two were positive by basophil activation using humanized RBL assay. Non-allergic subjects were negative.",
+          "isoallergens": [
+            {
+              "id": "1364",
+              "name": "Tri a 17.0101",
+              "allergenicity": "Seven of seventeen subjects with apparent food wheat allergy showed IgE binding to recombinant protein by RAST. Two of two showed basophil activation with humanized RBLs. Negative controls were negative in both assays.",
+              "nucleotideAccession": "X98504",
+              "proteinAccession": "CAA67128",
+              "uniprotAccession": "P93594",
+              "updatedAt": "2025-08-26"
+            }
+          ],
+          "officialUrl": "https://allergen.org/viewallergen.php?aid=937",
+          "updatedAt": "2019-09-27"
+        },
+        {
+          "allergenId": "619",
+          "name": "Tri a 18",
+          "biochemicalName": "Agglutinin isolectin 1, isolectin A, wheat germ agglutinin 1 (WGA1)",
+          "sourceSpecies": "Triticum aestivum",
+          "commonName": "Wheat",
+          "exposure": "food",
+          "allergenicity": "Wheat germ agglutinin (a fraction purified using a concanavalin-A affinity column) was identified as allergen for some but not all of the allergic bakers (sera from 35 individuals with suspected allergies to inhaled flour were tested).",
+          "allergenicityReferences": [
+            "6697476"
+          ],
+          "isoallergens": [
+            {
+              "id": "956",
+              "name": "Tri a 18.0101",
+              "nucleotideAccession": "M25536",
+              "proteinAccession": "AAA34256",
+              "uniprotAccession": "P10968",
+              "pdbAccession": "1WGC, 2CWG, 7WGA;",
+              "updatedAt": "2016-10-11"
+            }
+          ],
+          "officialUrl": "https://allergen.org/viewallergen.php?aid=619",
+          "updatedAt": "2025-08-25"
+        },
+        {
+          "allergenId": "620",
+          "name": "Tri a 19",
+          "biochemicalName": "Omega-5 gliadin",
+          "molecularMass": "65 kDa",
+          "sourceSpecies": "Triticum aestivum",
+          "commonName": "Wheat",
+          "exposure": "food",
+          "allergenicity": "All 27 patients with wheat-dependent, exercise-induced anaphylaxis had IgE antibodies against purified Tri a 19 (ELISA). - Purified Tri a 19 released significantly (pLESSTHAN0.001) more histamine from basophils of patients (n=9; 47.6% release) than from controls (n=5; 4.5% release) - All 15 patients tested had positive skin prick test responses to gamma-gliadin also",
+          "allergenicityReferences": [
+            "12534555"
+          ],
+          "isoallergens": [
+            {
+              "id": "957",
+              "name": "Tri a 19.0101",
+              "nucleotideAccession": "AB181300",
+              "proteinAccession": "BAE20328",
+              "uniprotAccession": "Q402I5",
+              "updatedAt": "2016-10-11"
+            }
+          ],
+          "officialUrl": "https://allergen.org/viewallergen.php?aid=620",
+          "updatedAt": "2023-09-19"
+        },
+        {
+          "allergenId": "796",
+          "name": "Tri a 20",
+          "biochemicalName": "Gamma gliadin",
+          "molecularMass": "35 to 38 kDa",
+          "sourceSpecies": "Triticum aestivum",
+          "commonName": "Wheat",
+          "exposure": "food",
+          "allergenicity": "see isoallegen records",
+          "allergenicityReferences": [
+            "23963475",
+            "37473737"
+          ],
+          "isoallergens": [
+            {
+              "id": "1179",
+              "name": "Tri a 20.0101",
+              "allergenicity": "32 Subjects with wheat-dependent exercise-induced anaphylaxis or IgE mediated dermal IgE mediated allergy to wheat hydrolyzed protein were tested. IgE binding was demonstrated in a few, but additionally, 8 or 11 HWP-WDEIA had basophil histamine release demonstrated with recombinant wheat gamma gliadin applied.",
+              "allergenicityReferences": [
+                "23963475"
+              ],
+              "nucleotideAccession": "AB766206,AF144104",
+              "proteinAccession": "BAN29066,AAD30556",
+              "uniprotAccession": "A0A060N479, Q9SYX8",
+              "updatedAt": "2023-09-21"
+            },
+            {
+              "id": "1630",
+              "name": "Tri a 20.0201",
+              "allergenicity": "Patients with wheat-dependent exercise-induced anaphylaxis (WDEIA) diagnosed based on typical symptoms combined with SPT and/or oral food challenge were tested. In 2D-immunoblots, 34 of 42 (81%) sera had IgE to a spot identified as Tri a 20.0201 by mass spectrometry (93% sequence coverage). Recombinant Tri a 20.0201 (produced in E. coli) reacted with 6 of 31 (19%) sera in ELISA.",
+              "allergenicityReferences": [
+                "37473737"
+              ],
+              "nucleotideAccession": "M16064",
+              "proteinAccession": "AAA34289",
+              "uniprotAccession": "P08453",
+              "updatedAt": "2023-09-21"
+            },
+            {
+              "id": "1631",
+              "name": "Tri a 20.0301",
+              "allergenicity": "Patients with wheat-dependent exercise-induced anaphylaxis (WDEIA) diagnosed based on typical symptoms combined with SPT and/or oral food challenge were tested. In 2D-immunoblots, 28 of 42 (67%) sera had IgE to a spot identified as Tri a 20.0301 by mass spectrometry (41% sequence coverage). Recombinant Tri a 20.0301 (produced in E. coli) reacted with 12 of 31 (39%) sera in ELISA.",
+              "allergenicityReferences": [
+                "37473737"
+              ],
+              "nucleotideAccession": "JX679673",
+              "proteinAccession": "AGJ50340",
+              "uniprotAccession": "M9TG60",
+              "updatedAt": "2023-09-21"
+            }
+          ],
+          "officialUrl": "https://allergen.org/viewallergen.php?aid=796",
+          "updatedAt": "2023-09-21"
+        },
+        {
+          "allergenId": "715",
+          "name": "Tri a 21",
+          "biochemicalName": "Alpha/beta gliadin",
+          "sourceSpecies": "Triticum aestivum",
+          "commonName": "Wheat",
+          "exposure": "airway",
+          "allergenicity": "See isoallergen records",
+          "allergenicityReferences": [
+            "21557753",
+            "37473737"
+          ],
+          "isoallergens": [
+            {
+              "id": "1067",
+              "name": "Tri a 21.0101",
+              "allergenicity": "4 of 40 German bakers with baker's asthma had IgE that bound in CAP to recombinant Tri a 21.0101 produced in E. coli. 2 of 24 Spanish bakers with baker's asthma had IgE that bound in CAP to recombinant Tri a 21.0101 produced in E. coli.",
+              "allergenicityReferences": [
+                "21557753"
+              ],
+              "nucleotideAccession": "FN391140",
+              "proteinAccession": "CAY54134",
+              "uniprotAccession": "D2T2K3",
+              "updatedAt": "2023-09-21"
+            },
+            {
+              "id": "1624",
+              "name": "Tri a 21.0201",
+              "allergenicity": "Patients with wheat-dependent exercise-induced anaphylaxis (WDEIA) diagnosed based on typical symptoms combined with SPT and/or oral food challenge were tested. In 2D-immunoblots, 39 of 42 (93%) sera had IgE to a spot identified as Tri a 21.0201 by mass spectrometry (86% sequence coverage). Recombinant Tri a 21.0201 (produced in E. coli) reacted with 28 of 31 (90%) sera in ELISA. In a BAT assay with the recombinant allergen, 11 of 14 (79%) patients were positive.",
+              "allergenicityReferences": [
+                "37473737"
+              ],
+              "nucleotideAccession": "X17361",
+              "proteinAccession": "CAA35238",
+              "uniprotAccession": "P18573",
+              "updatedAt": "2023-09-21"
+            },
+            {
+              "id": "1625",
+              "name": "Tri a 21.0301",
+              "allergenicity": "Patients with wheat-dependent exercise-induced anaphylaxis (WDEIA) diagnosed based on typical symptoms combined with SPT and/or oral food challenge were tested. In 2D-immunoblots, 28 of 42 (67%) sera had IgE to a spot identified as Tri a 21.0301 by mass spectrometry (70% sequence coverage). Recombinant Tri a 21.0301 (produced in E. coli) reacted with 7 of 31 (23%) sera in ELISA.",
+              "allergenicityReferences": [
+                "37473737"
+              ],
+              "nucleotideAccession": "DQ417343",
+              "proteinAccession": "ABD85198",
+              "uniprotAccession": "Q1WA40",
+              "updatedAt": "2023-09-21"
+            },
+            {
+              "id": "1626",
+              "name": "Tri a 21.0401",
+              "allergenicity": "Patients with wheat-dependent exercise-induced anaphylaxis (WDEIA) diagnosed based on typical symptoms combined with SPT and/or oral food challenge were tested. In 2D-immunoblots, 25 of 42 (60%) sera had IgE to a spot identified as Tri a 21.0401 by mass spectrometry (64% sequence coverage). Recombinant Tri a 21.0401 (produced in E. coli) reacted with 6 of 31 (19%) sera in ELISA.",
+              "allergenicityReferences": [
+                "37473737"
+              ],
+              "nucleotideAccession": "KP405283",
+              "proteinAccession": "AKC91154",
+              "uniprotAccession": "A0A0E3Z522",
+              "updatedAt": "2023-09-21"
+            },
+            {
+              "id": "1627",
+              "name": "Tri a 21.0501",
+              "allergenicity": "Patients with wheat-dependent exercise-induced anaphylaxis (WDEIA) diagnosed based on typical symptoms combined with SPT and/or oral food challenge were tested. In 2D-immunoblots, 32 of 42 (76%) sera had IgE to a spot identified as Tri a 21.0501 by mass spectrometry (82% sequence coverage). Recombinant Tri a 21.0501 (produced in E. coli) reacted with 6 of 31 (19%) sera in ELISA.",
+              "allergenicityReferences": [
+                "37473737"
+              ],
+              "nucleotideAccession": "MF434819, MH338186, AP012287, CM022227",
+              "proteinAccession": "ATL17022, AWK59793, BAM08452, KAF7082529",
+              "uniprotAccession": "I0IT53",
+              "updatedAt": "2023-09-21"
+            }
+          ],
+          "officialUrl": "https://allergen.org/viewallergen.php?aid=715",
+          "updatedAt": "2024-07-09"
+        },
+        {
+          "allergenId": "621",
+          "name": "Tri a 25",
+          "biochemicalName": "Thioredoxin",
+          "sourceSpecies": "Triticum aestivum",
+          "commonName": "Wheat",
+          "exposure": "food",
+          "allergenicityReferences": [
+            "16522470"
+          ],
+          "isoallergens": [
+            {
+              "id": "958",
+              "name": "Tri a 25.0101",
+              "nucleotideAccession": "AJ404845",
+              "proteinAccession": "CAB96931",
+              "uniprotAccession": "Q9LDX4",
+              "updatedAt": "2019-09-27"
+            }
+          ],
+          "officialUrl": "https://allergen.org/viewallergen.php?aid=621",
+          "updatedAt": "2019-09-27"
+        },
+        {
+          "allergenId": "622",
+          "name": "Tri a 26",
+          "biochemicalName": "High molecular weight glutenin",
+          "molecularMass": "88 kDa",
+          "sourceSpecies": "Triticum aestivum",
+          "commonName": "Wheat",
+          "exposure": "food",
+          "isoallergens": [
+            {
+              "id": "959",
+              "name": "Tri a 26.0101",
+              "nucleotideAccession": "X12928",
+              "proteinAccession": "CAA31395",
+              "uniprotAccession": "P10388",
+              "updatedAt": "2025-08-26"
+            },
+            {
+              "id": "1168",
+              "name": "Tri a 26.0201",
+              "allergenicity": "Two fragments (73 kDa and 65 kDa), produced in E. coli, bound IgE from sera of 11 of 63 (17%) wheat allergic patients in a dotblot.",
+              "nucleotideAccession": "DQ119142",
+              "proteinAccession": "AAZ23584",
+              "uniprotAccession": "Q45R38",
+              "updatedAt": "2025-08-26"
+            }
+          ],
+          "officialUrl": "https://allergen.org/viewallergen.php?aid=622",
+          "updatedAt": "2019-09-27"
+        },
+        {
+          "allergenId": "623",
+          "name": "Tri a 27",
+          "biochemicalName": "Thiol reductase homologue",
+          "molecularMass": "27 kDa",
+          "sourceSpecies": "Triticum aestivum",
+          "commonName": "Wheat",
+          "exposure": "airway",
+          "allergenicity": "Bakers asthma 6 of 38 subjects with Baker's asthma had IgE binding by ELISA with rTri a 27.0101 fusion ptn",
+          "allergenicityReferences": [
+            "21557753"
+          ],
+          "isoallergens": [
+            {
+              "id": "960",
+              "name": "Tri a 27.0101",
+              "allergenicity": "6/40 (15%) patients with bakers asthma showed IgE binding to the recombinant MBP-Tri a 27.0101 fusion protein in CAP-FEIA.",
+              "nucleotideAccession": "FN393742,AB085212",
+              "proteinAccession": "CAY85464,BAC76688",
+              "uniprotAccession": "Q7Y1Z2",
+              "updatedAt": "2026-07-03"
+            }
+          ],
+          "officialUrl": "https://allergen.org/viewallergen.php?aid=623",
+          "updatedAt": "2021-12-12"
+        },
+        {
+          "allergenId": "624",
+          "name": "Tri a 28",
+          "biochemicalName": "Dimeric alpha-amylase inhibitor 0.19",
+          "molecularMass": "13 kDa",
+          "sourceSpecies": "Triticum aestivum",
+          "commonName": "Wheat",
+          "exposure": "airway",
+          "allergenicity": "10 of 40 subjects with baker's asthma had IgE binding to rTri a 28 fusion protein (maltose binding protein), based on ImmunoCap. Zero of 10 controls bound IgE",
+          "allergenicityReferences": [
+            "21557753"
+          ],
+          "isoallergens": [
+            {
+              "id": "961",
+              "name": "Tri a 28.0101",
+              "allergenicity": "10/40 (25%) patients with bakers' asthma showed IgE binding to the recombinant MBP-Tri a 28.0101 fusion protein in CAP-FEIA.",
+              "nucleotideAccession": "AJ966333",
+              "proteinAccession": "CAI84642",
+              "uniprotAccession": "Q4W0V7",
+              "updatedAt": "2021-12-12"
+            }
+          ],
+          "officialUrl": "https://allergen.org/viewallergen.php?aid=624",
+          "updatedAt": "2021-12-12"
+        },
+        {
+          "allergenId": "625",
+          "name": "Tri a 29",
+          "biochemicalName": "Tetrameric alpha-amylase inhibitor CM1/CM2",
+          "molecularMass": "13 kDa",
+          "sourceSpecies": "Triticum aestivum",
+          "commonName": "Wheat",
+          "exposure": "airway",
+          "allergenicityReferences": [
+            "21557753"
+          ],
+          "isoallergens": [
+            {
+              "id": "962",
+              "name": "Tri a 29.0101",
+              "allergenicity": "8/40 (20%) patients with bakers' asthma showed IgE binding to the recombinant MBP-Tri a 29.0101 fusion protein in CAP-FEIA.",
+              "nucleotideAccession": "FN429984",
+              "proteinAccession": "CAZ76052",
+              "uniprotAccession": "C7C4X0",
+              "updatedAt": "2019-09-27"
+            },
+            {
+              "id": "963",
+              "name": "Tri a 29.0201",
+              "allergenicity": "5/40 (12.5%) patients with bakers' asthma showed IgE binding to the recombinant MBP-Tri a 29.0201 fusion protein in CAP-FEIA.",
+              "nucleotideAccession": "FN435984",
+              "proteinAccession": "CBA13559",
+              "uniprotAccession": "D2TGC2",
+              "updatedAt": "2019-09-27"
+            }
+          ],
+          "officialUrl": "https://allergen.org/viewallergen.php?aid=625",
+          "updatedAt": "2020-05-12"
+        },
+        {
+          "allergenId": "626",
+          "name": "Tri a 30",
+          "biochemicalName": "Tetrameric alpha-amylase inhibitor CM3",
+          "molecularMass": "16 kDa",
+          "sourceSpecies": "Triticum aestivum",
+          "commonName": "Wheat",
+          "exposure": "airway",
+          "allergenicityReferences": [
+            "21557753"
+          ],
+          "isoallergens": [
+            {
+              "id": "964",
+              "name": "Tri a 30.0101",
+              "allergenicity": "6/40 (15%) patients with bakers' asthma showed IgE binding to the recombinant thioredoxin-Tri a 30.0101 fusion protein in CAP-FEIA",
+              "nucleotideAccession": "X17574",
+              "proteinAccession": "CAA35597",
+              "uniprotAccession": "P17314",
+              "updatedAt": "2019-09-27"
+            }
+          ],
+          "officialUrl": "https://allergen.org/viewallergen.php?aid=626",
+          "updatedAt": "2020-05-12"
+        },
+        {
+          "allergenId": "716",
+          "name": "Tri a 31",
+          "biochemicalName": "Triosephosphate-isomerase",
+          "sourceSpecies": "Triticum aestivum",
+          "commonName": "Wheat",
+          "exposure": "airway",
+          "allergenicityReferences": [
+            "21557753"
+          ],
+          "isoallergens": [
+            {
+              "id": "1068",
+              "name": "Tri a 31.0101",
+              "allergenicity": "4 of 40 German bakers with baker's asthma had IgE that bound in CAP to recombinant Tri a 31.0101 produced in E. coli. 3 of 24 Spanish bakers with baker's asthma had IgE that bound in CAP to recombinant Tri a 31.0101 produced in E. coli.",
+              "nucleotideAccession": "AJ278243",
+              "proteinAccession": "CAC14917",
+              "uniprotAccession": "Q9FS79",
+              "updatedAt": "2019-09-27"
+            }
+          ],
+          "officialUrl": "https://allergen.org/viewallergen.php?aid=716",
+          "updatedAt": "2020-05-12"
+        },
+        {
+          "allergenId": "717",
+          "name": "Tri a 32",
+          "biochemicalName": "1-cys-peroxiredoxin",
+          "sourceSpecies": "Triticum aestivum",
+          "commonName": "Wheat",
+          "exposure": "airway",
+          "allergenicityReferences": [
+            "21557753"
+          ],
+          "isoallergens": [
+            {
+              "id": "1069",
+              "name": "Tri a 32.0101",
+              "allergenicity": "3 of 40 German bakers with baker's asthma had IgE that bound in CAP to recombinant Tri a 32.0101 produced in E. coli. 1 of 24 Spanish bakers with baker's asthma had IgE that bound in CAP to recombinant Tri a 32.0101 produced in E. coli.",
+              "nucleotideAccession": "AY304482",
+              "proteinAccession": "AAQ74769",
+              "uniprotAccession": "Q6W8Q2",
+              "updatedAt": "2019-09-27"
+            }
+          ],
+          "officialUrl": "https://allergen.org/viewallergen.php?aid=717",
+          "updatedAt": "2020-05-12"
+        },
+        {
+          "allergenId": "718",
+          "name": "Tri a 33",
+          "biochemicalName": "Serpin",
+          "sourceSpecies": "Triticum aestivum",
+          "commonName": "Wheat",
+          "exposure": "airway",
+          "allergenicityReferences": [
+            "21557753"
+          ],
+          "isoallergens": [
+            {
+              "id": "1070",
+              "name": "Tri a 33.0101",
+              "allergenicity": "2 of 40 German bakers with baker's asthma had IgE that bound in CAP to recombinant Tria 33.0101 produce in E. coli. 3 of 24 Spanish bakers with baker's asthma had IgE that bound in CAP to recombinant Tria 33.0101 produce in E. coli.",
+              "nucleotideAccession": "AJ245879",
+              "proteinAccession": "CAB52710",
+              "uniprotAccession": "Q9ST57",
+              "updatedAt": "2019-09-27"
+            }
+          ],
+          "officialUrl": "https://allergen.org/viewallergen.php?aid=718",
+          "updatedAt": "2020-05-12"
+        },
+        {
+          "allergenId": "719",
+          "name": "Tri a 34",
+          "biochemicalName": "Glyceraldehyde-3-phosphate-dehydrogenase",
+          "sourceSpecies": "Triticum aestivum",
+          "commonName": "Wheat",
+          "exposure": "airway",
+          "allergenicity": "Two of 40 subjects with bakers asthma had IgE binding using a fusion protein of rTri a 34 and maltose binding protein by ImmunoCap.",
+          "allergenicityReferences": [
+            "21557753"
+          ],
+          "isoallergens": [
+            {
+              "id": "1071",
+              "name": "Tri a 34.0101",
+              "allergenicity": "2 of 40 German bakers with baker's asthma had IgE that bound in CAP recombinant Tri a 34.0101 produced in E. coli. 1 of 24 German bakers with baker's asthma had IgE that bound in CAP recombinant Tri a 34.0101 produced in E. coli.",
+              "nucleotideAccession": "FN429985",
+              "proteinAccession": "CAZ76054",
+              "uniprotAccession": "C7C4X1",
+              "updatedAt": "2019-09-27"
+            }
+          ],
+          "officialUrl": "https://allergen.org/viewallergen.php?aid=719",
+          "updatedAt": "2020-05-12"
+        },
+        {
+          "allergenId": "720",
+          "name": "Tri a 35",
+          "biochemicalName": "Dehydrin",
+          "sourceSpecies": "Triticum aestivum",
+          "commonName": "Wheat",
+          "exposure": "airway",
+          "allergenicity": "2 of 38 subjects with baker's asthma had IgE binding to dehydrin, rTri a 35-maltose binding fusion protein by ImmunoCap.",
+          "allergenicityReferences": [
+            "21557753"
+          ],
+          "isoallergens": [
+            {
+              "id": "1072",
+              "name": "Tri a 35.0101",
+              "allergenicity": "2 of 38 German bakers with baker's asthma had IgE that bound in CAP to recombinant Tri a 35.0101.",
+              "nucleotideAccession": "FN393741",
+              "proteinAccession": "CAY85463",
+              "uniprotAccession": "D2TE72",
+              "updatedAt": "2019-09-27"
+            }
+          ],
+          "officialUrl": "https://allergen.org/viewallergen.php?aid=720",
+          "updatedAt": "2024-07-09"
+        },
+        {
+          "allergenId": "728",
+          "name": "Tri a 36",
+          "biochemicalName": "Low molecular weight glutenin",
+          "molecularMass": "40 kDa",
+          "sourceSpecies": "Triticum aestivum",
+          "commonName": "Wheat",
+          "exposure": "food",
+          "allergenicity": "see isoallergen records",
+          "allergenicityReferences": [
+            "22904302",
+            "37473737"
+          ],
+          "isoallergens": [
+            {
+              "id": "1089",
+              "name": "Tri a 36.0101",
+              "allergenicity": "Published data shows 19 and 21 of 26 wheat allergic (24) and sensitized (2) subjects with anaphylaxis, dermatitis or asthma tested with IgE positive binding to recombinant Tri a 36.0101 (from E. coli) by dot blot. Unpublished data reported during the initial submission listed 52 of 97 wheat food-allergic individuals had IgE that bound in a dot blot to the purified recombinant Tri a 36.0101 that had been produced in E. coli.",
+              "allergenicityReferences": [
+                "22904302"
+              ],
+              "nucleotideAccession": "JF776367",
+              "proteinAccession": "AEH31546",
+              "uniprotAccession": "B2Y2Q7",
+              "updatedAt": "2023-09-21"
+            },
+            {
+              "id": "1628",
+              "name": "Tri a 36.0201",
+              "allergenicity": "Patients with wheat-dependent exercise-induced anaphylaxis (WDEIA) diagnosed based on typical symptoms combined with SPT and/or oral food challenge were tested. In 2D-immunoblots, 28 of 42 (67%) sera had IgE to a spot identified as Tri a 36.0201 by mass spectrometry (58% sequence coverage). Recombinant Tri a 36.0201 (produced in E. coli) reacted with 28 of 31 (90%) sera in ELISA.",
+              "allergenicityReferences": [
+                "37473737"
+              ],
+              "nucleotideAccession": "EU189096,FJ447462,FJ755310,JF339165,JF339181",
+              "proteinAccession": "ABY58134,ACK44481,ACY08814,AFI81531,AFI81541",
+              "uniprotAccession": "B2BZD1",
+              "updatedAt": "2023-09-21"
+            },
+            {
+              "id": "1629",
+              "name": "Tri a 36.0301",
+              "allergenicity": "Patients with wheat-dependent exercise-induced anaphylaxis (WDEIA) diagnosed based on typical symptoms combined with SPT and/or oral food challenge were tested. In 2D-immunoblots, 35 of 42 (83%) sera had IgE to a spot identified as Tri a 36.0301 by mass spectrometry (40% sequence coverage). Recombinant Tri a 36.0301 (produced in E. coli) reacted with 16 of 31 (52%) sera in ELISA.",
+              "allergenicityReferences": [
+                "37473737"
+              ],
+              "nucleotideAccession": "KC222077",
+              "proteinAccession": "AGU91662",
+              "uniprotAccession": "V9P767",
+              "updatedAt": "2023-09-21"
+            }
+          ],
+          "officialUrl": "https://allergen.org/viewallergen.php?aid=728",
+          "updatedAt": "2023-09-21"
+        },
+        {
+          "allergenId": "734",
+          "name": "Tri a 37",
+          "biochemicalName": "Alpha purothionin",
+          "molecularMass": "12 kDa",
+          "sourceSpecies": "Triticum aestivum",
+          "commonName": "Wheat",
+          "exposure": "food",
+          "isoallergens": [
+            {
+              "id": "1095",
+              "name": "Tri a 37.0101",
+              "allergenicity": "16 of 94 wheat allergic (ingestion) patients had IgE that reacted in IgE dotblot experiments and ELISA with the purified recombinant Tri a 37.0101 that had been produced in E. coli.",
+              "nucleotideAccession": "X96446",
+              "proteinAccession": "CAA65313",
+              "uniprotAccession": "Q9T0P1",
+              "updatedAt": "2024-09-12"
+            }
+          ],
+          "officialUrl": "https://allergen.org/viewallergen.php?aid=734",
+          "updatedAt": "2019-09-27"
+        },
+        {
+          "allergenId": "769",
+          "name": "Tri a 39",
+          "biochemicalName": "Serine protease inhibitor-like protein",
+          "sourceSpecies": "Triticum aestivum",
+          "commonName": "Wheat",
+          "exposure": "airway",
+          "allergenicity": "18 of 101 European bakers (Spain, Netherlands and Germany), had IgE binding to recombinant Tri a 39 in Immunocap.",
+          "allergenicityReferences": [
+            "25576081"
+          ],
+          "isoallergens": [
+            {
+              "id": "1141",
+              "name": "Tri a 39.0101",
+              "allergenicity": "Recombinant Tri a 39.0101 (produced in E. coli) bound IgE from 18/101 wheat flour allergic bakers asthma subjects in ImmunoCAP assay to recombinant protein, at above 0.35 kU/L. No controls bound. No indication of food allergy",
+              "allergenicityReferences": [
+                "25576081"
+              ],
+              "nucleotideAccession": "HE972340",
+              "proteinAccession": "CCK33471",
+              "uniprotAccession": "J7QW61",
+              "updatedAt": "2023-09-21"
+            }
+          ],
+          "officialUrl": "https://allergen.org/viewallergen.php?aid=769",
+          "updatedAt": "2024-07-09"
+        },
+        {
+          "allergenId": "840",
+          "name": "Tri a 40",
+          "biochemicalName": "Tetrameric alpha-amylase inhibitor CM17",
+          "molecularMass": "15.96 kDa",
+          "sourceSpecies": "Triticum aestivum",
+          "commonName": "Wheat",
+          "exposure": "airway",
+          "allergenicity": "8 out of 94 test subjects tested positive for in vitro IgE binding using ImmunoCAP.",
+          "allergenicityReferences": [
+            "26846378"
+          ],
+          "isoallergens": [
+            {
+              "id": "1244",
+              "name": "Tri a 40.0101",
+              "allergenicity": "8 out of 94 test subjects tested positive for in vitro IgE binding.",
+              "allergenicityReferences": [
+                "26846378"
+              ],
+              "nucleotideAccession": "X59791.1",
+              "proteinAccession": "CAA42453.1",
+              "uniprotAccession": "Q41540",
+              "updatedAt": "2019-09-27"
+            }
+          ],
+          "officialUrl": "https://allergen.org/viewallergen.php?aid=840",
+          "updatedAt": "2023-09-19"
+        },
+        {
+          "allergenId": "845",
+          "name": "Tri a 41",
+          "biochemicalName": "Mitochondrial ubiquitin ligase activator of NFKB 1 (fragment)",
+          "sourceSpecies": "Triticum aestivum",
+          "commonName": "Wheat",
+          "exposure": "airway",
+          "allergenicity": "151 patients with baker's asthma were tested. Symptoms were confirmed by sIgE to wheat (ImmunoCAP) and specific inhalation challenge with wheat flour in ambiguous cases. Of those, 7 sera (5%) reacted in an IgE ELISA with recombinant Tri a 41.0101 produced in E. coli.",
+          "allergenicityReferences": [
+            "26100087"
+          ],
+          "isoallergens": [
+            {
+              "id": "1258",
+              "name": "Tri a 41.0101",
+              "allergenicity": "151 patients with baker's asthma were tested. Symptoms were confirmed by sIgE to wheat (ImmunoCAP) and specific inhalation challenge with wheat flour in ambiguous cases. Of those, 7 sera (5%) reacted in an IgE ELISA with recombinant Tri a 41.0101 produced in E. coli.",
+              "allergenicityReferences": [
+                "26100087"
+              ],
+              "nucleotideAccession": "KP399785",
+              "proteinAccession": "AKJ77988.1",
+              "uniprotAccession": "A0A0G3F2P1",
+              "updatedAt": "2023-09-21"
+            }
+          ],
+          "officialUrl": "https://allergen.org/viewallergen.php?aid=845",
+          "updatedAt": "2023-09-21"
+        },
+        {
+          "allergenId": "846",
+          "name": "Tri a 42",
+          "biochemicalName": "Tapetum determinant 1 (TPD1) fragment",
+          "sourceSpecies": "Triticum aestivum",
+          "commonName": "Wheat",
+          "exposure": "airway",
+          "allergenicity": "151 patients with baker's asthma were tested. Symptoms were confirmed by sIgE to wheat (ImmunoCAP) and specific inhalation challenge with wheat flour in ambiguous cases. Of those, 20 sera (13%) reacted in an IgE ELISA with recombinant Tri a 42.0101 produced in E. coli.",
+          "allergenicityReferences": [
+            "26100087"
+          ],
+          "isoallergens": [
+            {
+              "id": "1260",
+              "name": "Tri a 42.0101",
+              "allergenicity": "151 patients with baker's asthma were tested. Symptoms were confirmed by sIgE to wheat (ImmunoCAP) and specific inhalation challenge with wheat flour in ambiguous cases. Of those, 20 sera (13%) reacted in an IgE ELISA with recombinant Tri a 42.0101 produced in E. coli.",
+              "allergenicityReferences": [
+                "26100087"
+              ],
+              "nucleotideAccession": "KP399783",
+              "proteinAccession": "AKJ77986.1",
+              "uniprotAccession": "A0A0G3F2F5",
+              "updatedAt": "2023-09-21"
+            }
+          ],
+          "officialUrl": "https://allergen.org/viewallergen.php?aid=846",
+          "updatedAt": "2023-09-21"
+        },
+        {
+          "allergenId": "847",
+          "name": "Tri a 43",
+          "biochemicalName": "Transcriptional corepressor SCAI",
+          "molecularMass": "12 kDa",
+          "sourceSpecies": "Triticum aestivum",
+          "commonName": "Wheat",
+          "exposure": "airway",
+          "allergenicity": "151 patients with baker's asthma were tested. Symptoms were confirmed by sIgE to wheat (ImmunoCAP) and specific inhalation challenge with wheat flour in ambiguous cases. Of those, 19 sera (13%) reacted in an IgE ELISA with recombinant Tri a 43.0101 produced in E. coli.",
+          "allergenicityReferences": [
+            "26100087"
+          ],
+          "isoallergens": [
+            {
+              "id": "1261",
+              "name": "Tri a 43.0101",
+              "allergenicity": "151 patients with baker's asthma were tested. Symptoms were confirmed by sIgE to wheat (ImmunoCAP) and specific inhalation challenge with wheat flour in ambiguous cases. Of those, 19 sera (13%) reacted in an IgE ELISA with recombinant Tri a 43.0101 produced in E. coli.",
+              "allergenicityReferences": [
+                "26100087"
+              ],
+              "nucleotideAccession": "KP399784",
+              "proteinAccession": "AKJ77987.1",
+              "uniprotAccession": "A0A0G3F5F7",
+              "updatedAt": "2023-09-21"
+            }
+          ],
+          "officialUrl": "https://allergen.org/viewallergen.php?aid=847",
+          "updatedAt": "2023-09-21"
+        },
+        {
+          "allergenId": "848",
+          "name": "Tri a 44",
+          "biochemicalName": "Endosperm transfer cell specific PR60 (nsLTP-like protein)",
+          "molecularMass": "10 kDa",
+          "sourceSpecies": "Triticum aestivum",
+          "commonName": "Wheat",
+          "exposure": "airway",
+          "allergenicity": "151 patients with baker's asthma were tested. Symptoms were confirmed by sIgE to wheat (ImmunoCAP) and specific inhalation challenge with wheat flour in ambiguous cases. Of those, 6 sera (4%) reacted in an IgE ELISA with recombinant Tri a 44.0101 produced in E. coli.",
+          "allergenicityReferences": [
+            "26100087"
+          ],
+          "isoallergens": [
+            {
+              "id": "1262",
+              "name": "Tri a 44.0101",
+              "allergenicity": "151 patients with baker's asthma were tested. Symptoms were confirmed by sIgE to wheat (ImmunoCAP) and specific inhalation challenge with wheat flour in ambiguous cases. Of those, 6 sera (4%) reacted in an IgE ELISA with recombinant Tri a 44.0101 produced in E. coli.",
+              "allergenicityReferences": [
+                "26100087"
+              ],
+              "nucleotideAccession": "KP399787",
+              "proteinAccession": "AKJ77990",
+              "uniprotAccession": "A0A0G3F720",
+              "updatedAt": "2023-09-21"
+            }
+          ],
+          "officialUrl": "https://allergen.org/viewallergen.php?aid=848",
+          "updatedAt": "2023-09-21"
+        },
+        {
+          "allergenId": "849",
+          "name": "Tri a 45",
+          "biochemicalName": "Transcription elongation factor 1 (EIF1)",
+          "molecularMass": "10 kDa",
+          "sourceSpecies": "Triticum aestivum",
+          "commonName": "Wheat",
+          "exposure": "airway",
+          "allergenicity": "151 patients with baker's asthma were tested. Symptoms were confirmed by sIgE to wheat (ImmunoCAP) and specific inhalation challenge with wheat flour in ambiguous cases. Of those, 20 sera (13%) reacted in an IgE ELISA with recombinant Tri a 45.0101 produced in E. coli.",
+          "allergenicityReferences": [
+            "26100087"
+          ],
+          "isoallergens": [
+            {
+              "id": "1259",
+              "name": "Tri a 45.0101",
+              "allergenicity": "151 patients with baker's asthma were tested. Symptoms were confirmed by sIgE to wheat (ImmunoCAP) and specific inhalation challenge with wheat flour in ambiguous cases. Of those, 20 sera (13%) reacted in an IgE ELISA with recombinant Tri a 45.0101 produced in E. coli.",
+              "allergenicityReferences": [
+                "26100087"
+              ],
+              "nucleotideAccession": "KP399782",
+              "proteinAccession": "AKJ77985.1",
+              "uniprotAccession": "A0A0G3F715",
+              "updatedAt": "2023-09-21"
+            }
+          ],
+          "officialUrl": "https://allergen.org/viewallergen.php?aid=849",
+          "updatedAt": "2023-09-21"
+        }
+      ]
+    },
+    {
+      "allergen": "mackerel",
+      "code": 7,
+      "proteins": [
+        {
+          "allergenId": "879",
+          "name": "Ras k 1",
+          "biochemicalName": "Parvalbumin",
+          "molecularMass": "11.3 kDa",
+          "sourceSpecies": "Rastrelliger kanagurta",
+          "commonName": "Indian mackerel",
+          "exposure": "food",
+          "allergenicity": "Fifteen of 18 fish allergic subjects had IgE binding to natural, purified, raw parvalbumin on SDS-PAGE",
+          "allergenicityReferences": [
+            "29193486"
+          ],
+          "isoallergens": [
+            {
+              "id": "1297",
+              "name": "Ras k 1.0101",
+              "allergenicity": "Fifteen of 18 fish allergic subjects had IgE binding to raw, natural parvalbumin of this species by SDS-PAGE",
+              "allergenicityReferences": [
+                "29193486"
+              ],
+              "nucleotideAccession": "KX527884",
+              "proteinAccession": "ANW10058",
+              "uniprotAccession": "A0A1B1V0G7",
+              "updatedAt": "2024-09-12"
+            }
+          ],
+          "officialUrl": "https://allergen.org/viewallergen.php?aid=879",
+          "updatedAt": "2019-09-07"
+        },
+        {
+          "allergenId": "948",
+          "name": "Sco s 1",
+          "biochemicalName": "Parvalbumin",
+          "molecularMass": "12 kDa",
+          "sourceSpecies": "Scomber scombrus",
+          "commonName": "Atlantic mackerel",
+          "exposure": "food",
+          "allergenicity": "18 of 19 subjects with a history of allergy to consumption of Atlantic mackerel were positive in IgE binding to native protein by ELISA. The protein was characterized by immunoblot with anti-parvalbumin antibody and protein verified by Edman degradation and Mass Spectrometry. Data was presented at the ISMA meeting in Rome in 2007 and at the EAACI Congress in Vienna in 2016",
+          "isoallergens": [
+            {
+              "id": "1376",
+              "name": "Sco s 1.0101",
+              "allergenicity": "18 of 19 subjects with a history of allergy to consumption of Atlantic mackerel were positive in IgE binding to native protein by ELISA. The protein was characterized by immunoblot with anti-parvalbumin antibody and protein verified by Edman degradation and Mass Spectrometry. Data was presented at the ISMA meeting in Rome in 2007 and at the EAACI Congress in Vienna in 2016",
+              "nucleotideAccession": "FM994926",
+              "proteinAccession": "CAX32965",
+              "uniprotAccession": "D3GME4",
+              "updatedAt": "2021-06-01"
+            }
+          ],
+          "officialUrl": "https://allergen.org/viewallergen.php?aid=948",
+          "updatedAt": "2019-09-07"
+        }
+      ]
+    },
+    {
+      "allergen": "crab",
+      "code": 8,
+      "proteins": [
+        {
+          "allergenId": "192",
+          "name": "Cha f 1",
+          "biochemicalName": "Tropomyosin",
+          "molecularMass": "34 kDa",
+          "sourceSpecies": "Charybdis feriata",
+          "commonName": "Crucifix crab",
+          "exposure": "food",
+          "allergenicity": "All 10 crab-allergic patients showed IgE binding to rCha f 1 on immunoblot. IgE binding to crab extract on immunoblot was inhibited by preincubation of these sera with rCha f 1.",
+          "allergenicityReferences": [
+            "9819304"
+          ],
+          "isoallergens": [
+            {
+              "id": "275",
+              "name": "Cha f 1.0101",
+              "nucleotideAccession": "AF061783",
+              "proteinAccession": "AAF35431",
+              "uniprotAccession": "Q9N2R3",
+              "updatedAt": "2016-10-11"
+            }
+          ],
+          "officialUrl": "https://allergen.org/viewallergen.php?aid=192",
+          "updatedAt": "2019-07-30"
+        },
+        {
+          "allergenId": "1149",
+          "name": "Cha f 10",
+          "biochemicalName": "Fructose bisphosphate aldolase",
+          "molecularMass": "41 kDa",
+          "sourceSpecies": "Charybdis feriata",
+          "commonName": "Crucifix crab",
+          "exposure": "food",
+          "allergenicity": "99 sera from shellfish-allergic patients, as diagnosed by convincing history of allergic reactions after shellfish ingestion, positive SPT with shellfish extract mix and crab ImmunoCAP > 0.7 kUA/L, were tested. Of those, 13 sera (13%) had IgE to recombinant Cha f 10.0101 as measured by ELISA.",
+          "isoallergens": [
+            {
+              "id": "1648",
+              "name": "Cha f 10.0101",
+              "allergenicity": "99 sera from shellfish-allergic patients, as diagnosed by convincing history of allergic reactions after shellfish ingestion, positive SPT with shellfish extract mix and crab ImmunoCAP > 0.7 kUA/L, were tested. Of those, 13 sera (13%) had IgE to recombinant Cha f 10.0101 as measured by ELISA.",
+              "nucleotideAccession": "PP526952",
+              "proteinAccession": "WXT82172",
+              "updatedAt": "2024-05-17"
+            }
+          ],
+          "officialUrl": "https://allergen.org/viewallergen.php?aid=1149",
+          "updatedAt": "2024-09-17"
+        },
+        {
+          "allergenId": "1162",
+          "name": "Por t 4",
+          "biochemicalName": "Sarcoplasmic Ca-binding protein (SCP)",
+          "molecularMass": "22 kDa",
+          "sourceSpecies": "Portunus trituberculatus",
+          "commonName": "Gazami crab",
+          "exposure": "food",
+          "allergenicity": "Sera from 15 crab-allergic patients (reported symptoms after ingestion of gazami crab + positive ImmunoCAP to snow crab) were tested. Five sera (33%) had IgE to purified natural Por t 4 in immunoblot. The positive sera also reacted to nPor t 4 and rPor t 4.0101 in an IgE-ELISA.",
+          "allergenicityReferences": [
+            "37403834"
+          ],
+          "isoallergens": [
+            {
+              "id": "1662",
+              "name": "Por t 4.0101",
+              "allergenicity": "Sera from 15 crab-allergic patients (reported symptoms after ingestion of gazami crab + positive ImmunoCAP to snow crab) were tested. Five sera (33%) had IgE to purified natural Por t 4 in immunoblot. The positive sera also reacted to nPor t 4 and rPor t 4.0101 in an IgE-ELISA.",
+              "allergenicityReferences": [
+                "37403834"
+              ],
+              "nucleotideAccession": "ON402756",
+              "proteinAccession": "URZ88917",
+              "updatedAt": "2024-12-09"
+            }
+          ],
+          "officialUrl": "https://allergen.org/viewallergen.php?aid=1162",
+          "updatedAt": "2024-12-09"
+        },
+        {
+          "allergenId": "1053",
+          "name": "Scy p 1",
+          "biochemicalName": "Tropomyosin",
+          "molecularMass": "38 kDa",
+          "sourceSpecies": "Scylla paramamosain",
+          "commonName": "Green mud crab",
+          "exposure": "food",
+          "allergenicity": "41 of 50 Subjects allergic to crustaceans had IgE binding to recombinant and natural tropomyosin of Scylla paramyosin by dot blot, western blot, ImmunoCAP",
+          "allergenicityReferences": [
+            "30107732"
+          ],
+          "isoallergens": [
+            {
+              "id": "1516",
+              "name": "Scy p 1.0101",
+              "allergenicity": "41 of 50 crustacean shellfish allergic subjects with IgE binding to natural and recombinant tropomyosin of this species by western blot, by dot blot and by ImmunoCAP.",
+              "allergenicityReferences": [
+                "30107732"
+              ],
+              "nucleotideAccession": "EF672351.1",
+              "proteinAccession": "ABS12233.1",
+              "uniprotAccession": "A7L5V2",
+              "updatedAt": "2021-03-20"
+            }
+          ],
+          "officialUrl": "https://allergen.org/viewallergen.php?aid=1053",
+          "updatedAt": "2021-03-20"
+        },
+        {
+          "allergenId": "931",
+          "name": "Scy p 2",
+          "biochemicalName": "Arginine kinase",
+          "molecularMass": "40 kDa",
+          "sourceSpecies": "Scylla paramamosain",
+          "commonName": "Green mud crab",
+          "exposure": "food",
+          "allergenicity": "Not well characterized clinical history. 21 of 30 patients with allergy to crustaceans had IgE binding to this protein by ELISA and dot blot.",
+          "allergenicityReferences": [
+            "25728640"
+          ],
+          "isoallergens": [
+            {
+              "id": "1357",
+              "name": "Scy p 2.0101",
+              "allergenicity": "Not well characterized clinical history. 21 of 30 patients with allergy to crustaceans had IgE binding to this protein by ELISA and dot blot.",
+              "allergenicityReferences": [
+                "25728640"
+              ],
+              "nucleotideAccession": "JN828652",
+              "proteinAccession": "AFA45340",
+              "uniprotAccession": "H6VGI3",
+              "updatedAt": "2018-04-28"
+            }
+          ],
+          "officialUrl": "https://allergen.org/viewallergen.php?aid=931",
+          "updatedAt": "2019-09-07"
+        },
+        {
+          "allergenId": "1054",
+          "name": "Scy p 3",
+          "biochemicalName": "Myosin light chain",
+          "molecularMass": "18 kDa",
+          "sourceSpecies": "Scylla paramamosain",
+          "commonName": "Green mud crab",
+          "exposure": "food",
+          "allergenicity": "19 of 35 subjects allergic to crustaceans were positive in IgE binding to recombinant and natural protein by ImmunoCAP, ELISA and dot blot",
+          "allergenicityReferences": [
+            "31469568"
+          ],
+          "isoallergens": [
+            {
+              "id": "1517",
+              "name": "Scy p 3.0101",
+              "allergenicity": "19 of thirty five subjects allergic to crustaceans had IgE binding to natural and recombinant protein by ImmunoCAP, ELISA and Dot Blot.",
+              "allergenicityReferences": [
+                "31469568"
+              ],
+              "nucleotideAccession": "MK749844.1",
+              "proteinAccession": "QDH76468.1",
+              "uniprotAccession": "A0A514C9K9",
+              "updatedAt": "2024-06-11"
+            }
+          ],
+          "officialUrl": "https://allergen.org/viewallergen.php?aid=1054",
+          "updatedAt": "2021-03-20"
+        },
+        {
+          "allergenId": "932",
+          "name": "Scy p 4",
+          "biochemicalName": "Sarcoplasmic Ca+ binding protein",
+          "molecularMass": "20 kDa",
+          "sourceSpecies": "Scylla paramamosain",
+          "commonName": "Green mud crab",
+          "exposure": "food",
+          "allergenicity": "Sera from 22 crustacean allergic subjects were tested and more. IgE binding was by ELISA and Dot blot. 24 of 61 patients were positive.",
+          "allergenicityReferences": [
+            "28692255"
+          ],
+          "isoallergens": [
+            {
+              "id": "1358",
+              "name": "Scy p 4.0101",
+              "allergenicity": "24 of 61 crutacean allergic subjects had IgE binding to this protein by ELISA and dot blot.",
+              "allergenicityReferences": [
+                "28692255"
+              ],
+              "nucleotideAccession": "JQ860424",
+              "proteinAccession": "AFJ80778",
+              "uniprotAccession": "I2DDG2",
+              "updatedAt": "2018-04-29"
+            }
+          ],
+          "officialUrl": "https://allergen.org/viewallergen.php?aid=932",
+          "updatedAt": "2019-09-07"
+        },
+        {
+          "allergenId": "933",
+          "name": "Scy p 8",
+          "biochemicalName": "Triosephosphate isomerase",
+          "molecularMass": "28 kDa",
+          "sourceSpecies": "Scylla paramamosain",
+          "commonName": "Green mud crab",
+          "exposure": "food",
+          "allergenicity": "Unclear history of crustacean shellfish allergy. Six of 30 subject's sera bound IgE to this protein by ELISA and dot blot",
+          "isoallergens": [
+            {
+              "id": "1359",
+              "name": "Scy p 8.0101",
+              "allergenicity": "Unclear history of crustacean shellfish allergy. Six of 30 subject's sera bound IgE to this protein by ELISA and dot blot.",
+              "nucleotideAccession": "KX083344",
+              "proteinAccession": "APP94292",
+              "uniprotAccession": "A0A1L5YRA2",
+              "updatedAt": "2024-06-06"
+            }
+          ],
+          "officialUrl": "https://allergen.org/viewallergen.php?aid=933",
+          "updatedAt": "2024-06-06"
+        },
+        {
+          "allergenId": "1055",
+          "name": "Scy p 9",
+          "biochemicalName": "Filamin C",
+          "molecularMass": "90 kDa",
+          "sourceSpecies": "Scylla paramamosain",
+          "commonName": "Green mud crab",
+          "exposure": "food",
+          "allergenicity": "30 of 100 subjects allergic to crustaceans had IgE binding to natural and recombinant protein by western blot, dot blot and ELISA",
+          "allergenicityReferences": [
+            "32267266"
+          ],
+          "isoallergens": [
+            {
+              "id": "1518",
+              "name": "Scy p 9.0101",
+              "allergenicity": "30 subjects with crustacean allergy had IgE binding to natural and recombinant filamin C from this species",
+              "allergenicityReferences": [
+                "32267266"
+              ],
+              "nucleotideAccession": "MK747241",
+              "proteinAccession": "QFI57017",
+              "updatedAt": "2024-07-12"
+            }
+          ],
+          "officialUrl": "https://allergen.org/viewallergen.php?aid=1055",
+          "updatedAt": "2024-12-04"
+        }
+      ]
+    },
+    {
+      "allergen": "shrimp",
+      "code": 9,
+      "proteins": [
+        {
+          "allergenId": "411",
+          "name": "Lit v 1",
+          "biochemicalName": "Tropomyosin",
+          "molecularMass": "36 kDa",
+          "sourceSpecies": "Litopenaeus vannamei",
+          "commonName": "White shrimp",
+          "exposure": "food",
+          "allergenicity": "15 of 15 (100%) shrimp allergic patients (confirmed by positive oral food challenge and SPTs) recognized Lit v 1 by peptide microarray analysis.",
+          "allergenicityReferences": [
+            "22192087"
+          ],
+          "isoallergens": [
+            {
+              "id": "644",
+              "name": "Lit v 1.0101",
+              "nucleotideAccession": "EU410072",
+              "proteinAccession": "ACB38288",
+              "uniprotAccession": "B4YAH6",
+              "updatedAt": "2019-08-29"
+            }
+          ],
+          "officialUrl": "https://allergen.org/viewallergen.php?aid=411",
+          "updatedAt": "2019-08-29"
+        },
+        {
+          "allergenId": "412",
+          "name": "Lit v 2",
+          "biochemicalName": "Arginine kinase",
+          "molecularMass": "40 kDa",
+          "sourceSpecies": "Litopenaeus vannamei",
+          "commonName": "White shrimp",
+          "exposure": "food",
+          "allergenicity": "5 of 5 (100%) shrimp-allergic patients were tested positive by ELISA against purified L. vannamei arginine kinase.",
+          "allergenicityReferences": [
+            "17496423"
+          ],
+          "isoallergens": [
+            {
+              "id": "645",
+              "name": "Lit v 2.0101",
+              "nucleotideAccession": "DQ975203",
+              "proteinAccession": "ABI98020",
+              "uniprotAccession": "Q004B5",
+              "updatedAt": "2016-10-11"
+            }
+          ],
+          "officialUrl": "https://allergen.org/viewallergen.php?aid=412",
+          "updatedAt": "2019-08-29"
+        },
+        {
+          "allergenId": "413",
+          "name": "Lit v 3",
+          "biochemicalName": "Myosin, light chain 2",
+          "molecularMass": "20 kDa",
+          "sourceSpecies": "Litopenaeus vannamei",
+          "commonName": "White shrimp",
+          "exposure": "food",
+          "allergenicity": "Recognized by 21/38 (55%)of shrimp allergic subjects by Western blot analysis and by a pool of 10 sera in 2d blot. The rLit v 3 was recognized by 10/13 shrimp allergic subjects.",
+          "allergenicityReferences": [
+            "18760458"
+          ],
+          "isoallergens": [
+            {
+              "id": "646",
+              "name": "Lit v 3.0101",
+              "nucleotideAccession": "EU449515",
+              "proteinAccession": "ACC76803",
+              "uniprotAccession": "B7SNI3",
+              "updatedAt": "2016-10-11"
+            }
+          ],
+          "officialUrl": "https://allergen.org/viewallergen.php?aid=413",
+          "updatedAt": "2019-08-29"
+        },
+        {
+          "allergenId": "414",
+          "name": "Lit v 4",
+          "biochemicalName": "Sarcoplasmic calcium-binding protein",
+          "molecularMass": "20 kDa",
+          "sourceSpecies": "Litopenaeus vannamei",
+          "commonName": "White shrimp",
+          "exposure": "food",
+          "allergenicity": "52 adult and pediatric shellfish-allergic subjects with a history of immediate allergic reactions after ingestion of shrimp and positive serum IgE to shrimp by Immuno CAP (Phadia) were tested for IgE reactivity to boiled L. vannamei extract. 31 of them recognized a protein of approximately 20 kDa. The protein of interest was analysed by MS/MS from 2D gels and identified as shrimp sarcoplasmic calcium-binding protein.",
+          "allergenicityReferences": [
+            "19523674"
+          ],
+          "isoallergens": [
+            {
+              "id": "647",
+              "name": "Lit v 4.0101",
+              "allergenicity": "Recombinant Lit v 4.0101 was run on SDS-PAGE and tested by Western blot with sera from the 31 subjects that recognized the 20 kDa protein in L. vannamei extracts on 1D gels. Recombinant SCP was recognized by 20/31 subjects tested with marked intensity.",
+              "nucleotideAccession": "FJ184279",
+              "proteinAccession": "ACM89179",
+              "uniprotAccession": "C7A639",
+              "updatedAt": "2016-10-11"
+            }
+          ],
+          "officialUrl": "https://allergen.org/viewallergen.php?aid=414",
+          "updatedAt": "2019-08-29"
+        },
+        {
+          "allergenId": "1079",
+          "name": "Lit v 13",
+          "biochemicalName": "Cytosolic fatty acid binding protein",
+          "molecularMass": "15 kDa",
+          "sourceSpecies": "Litopenaeus vannamei",
+          "commonName": "White shrimp",
+          "exposure": "food",
+          "allergenicity": "10 of 36 shrimp allergic subjects with Dr. diagnosis tested positive for IgE for IgE binding to recombinant protein, by ELISA using recombinant FABP on plate, and 5 were SPT psitive to extract and 3 were SPT positive to protein by basophil activation by flow cytometry.",
+          "allergenicityReferences": [
+            "34695231"
+          ],
+          "isoallergens": [
+            {
+              "id": "1549",
+              "name": "Lit v 13.0101",
+              "allergenicity": "10 of 36 subjects with suspected shrimp allergy were positive in IgE binding to ELISA with recombinant protein. There were 18 negative controls. 5 of 15 subjects were positive in SPT with recombinant FABP (Lit v 13) and 3 of 4 were positive in patient basophil activity by Flow Cytometry with recombinant protein.",
+              "allergenicityReferences": [
+                "34695231"
+              ],
+              "nucleotideAccession": "HM535967",
+              "proteinAccession": "ADK66280",
+              "uniprotAccession": "E2IH93",
+              "updatedAt": "2024-09-12"
+            }
+          ],
+          "officialUrl": "https://allergen.org/viewallergen.php?aid=1079",
+          "updatedAt": "2024-10-09"
+        },
+        {
+          "allergenId": "443",
+          "name": "Met e 1",
+          "biochemicalName": "Tropomyosin",
+          "molecularMass": "34 kDa",
+          "sourceSpecies": "Metapenaeus ensis",
+          "commonName": "Shrimp",
+          "exposure": "food",
+          "allergenicity": "Serum antibodies from patients with shrimp allergy demonstrated positive IgE reactivity by immunoblotting to a protein encoded by the clone Met e I",
+          "allergenicityReferences": [
+            "7963157"
+          ],
+          "isoallergens": [
+            {
+              "id": "712",
+              "name": "Met e 1.0101",
+              "nucleotideAccession": "U08008",
+              "proteinAccession": "AAA60330",
+              "uniprotAccession": "Q25456",
+              "updatedAt": "2016-10-11"
+            }
+          ],
+          "officialUrl": "https://allergen.org/viewallergen.php?aid=443",
+          "updatedAt": "2019-08-30"
+        },
+        {
+          "allergenId": "474",
+          "name": "Pen a 1",
+          "biochemicalName": "Tropomyosin",
+          "molecularMass": "36 kDa",
+          "sourceSpecies": "Penaeus aztecus",
+          "commonName": "Brown shrimp",
+          "exposure": "food",
+          "allergenicity": "A 36-kDa allergen, demonstrated in both extracts by SDS-PAGE/Western blot analysis, reacted with 28/34 (82%) sera from shrimp-sensitive, skin test and RAST-positive, individuals. IgE-reactive Pen a 1 peptides: medline 97276841",
+          "allergenicityReferences": [
+            "7916224"
+          ],
+          "isoallergens": [
+            {
+              "id": "754",
+              "name": "Pen a 1.0101",
+              "allergenicityReferences": [
+                "16339577"
+              ],
+              "nucleotideAccession": "DQ151457",
+              "proteinAccession": "AAZ76743",
+              "uniprotAccession": "Q3Y8M6",
+              "updatedAt": "2016-10-11"
+            }
+          ],
+          "officialUrl": "https://allergen.org/viewallergen.php?aid=474",
+          "updatedAt": "2019-09-05"
+        },
+        {
+          "allergenId": "489",
+          "name": "Pen i 1",
+          "biochemicalName": "Tropomyosin",
+          "molecularMass": "34 kDa",
+          "sourceSpecies": "Penaeus indicus",
+          "commonName": "Shrimp",
+          "exposure": "food",
+          "allergenicity": "IgE binding to Pen i 1 in ELISA. IgE binding to tryptic peptides of Pen i 1 in ELISA and dot-blot immunoassay.",
+          "allergenicityReferences": [
+            "7693809"
+          ],
+          "isoallergens": [
+            {
+              "id": "769",
+              "name": "Pen i 1.0101",
+              "updatedAt": "2020-10-08"
+            }
+          ],
+          "officialUrl": "https://allergen.org/viewallergen.php?aid=489",
+          "updatedAt": "2019-09-05"
+        },
+        {
+          "allergenId": "490",
+          "name": "Pen m 1",
+          "biochemicalName": "tropomyosin",
+          "molecularMass": "38 kDa",
+          "sourceSpecies": "Penaeus monodon",
+          "commonName": "Black tiger shrimp",
+          "exposure": "food",
+          "allergenicity": "11 of 16 shrimp-allergic patients had IgE that reacted with natural Pen m 1 in immunoblot.",
+          "allergenicityReferences": [
+            "24420734"
+          ],
+          "isoallergens": [
+            {
+              "id": "770",
+              "name": "Pen m 1.0101",
+              "allergenicity": "Data from Melbourne, Australia: 7 of 16 shrinp-allergic patients had IgE that reacted with recombinant Pen m 1.0101 expressed in <i>E. coli</i> in immunoblot.",
+              "allergenicityReferences": [
+                "17263503"
+              ],
+              "nucleotideAccession": "AY827100, AB270629, HM486525",
+              "proteinAccession": "AAX37288, BAF47262, ADM34184",
+              "uniprotAccession": "A1KYZ2 , E1A682",
+              "updatedAt": "2019-09-05"
+            }
+          ],
+          "officialUrl": "https://allergen.org/viewallergen.php?aid=490",
+          "updatedAt": "2019-09-05"
+        },
+        {
+          "allergenId": "491",
+          "name": "Pen m 2",
+          "biochemicalName": "arginine kinase",
+          "molecularMass": "40 kDa",
+          "sourceSpecies": "Penaeus monodon",
+          "commonName": "Black tiger shrimp",
+          "exposure": "food",
+          "allergenicity": "27% (5 of 18) of shrimp allergic sera showed significant IgE binding to Pen m 2 from the crude P. monodon extract on immunoblot.",
+          "allergenicityReferences": [
+            "12496430"
+          ],
+          "isoallergens": [
+            {
+              "id": "771",
+              "name": "Pen m 2.0101",
+              "nucleotideAccession": "AF479772",
+              "proteinAccession": "AAO15713",
+              "uniprotAccession": "Q8I9P7",
+              "updatedAt": "2016-10-11"
+            }
+          ],
+          "officialUrl": "https://allergen.org/viewallergen.php?aid=491",
+          "updatedAt": "2019-09-05"
+        },
+        {
+          "allergenId": "692",
+          "name": "Pen m 3",
+          "biochemicalName": "Myosin light chain 2",
+          "molecularMass": "20 kDa",
+          "sourceSpecies": "Penaeus monodon",
+          "commonName": "Black tiger shrimp",
+          "exposure": "food",
+          "isoallergens": [
+            {
+              "id": "1039",
+              "name": "Pen m 3.0101",
+              "allergenicity": "Data from Chennai, India: 7 of 10 shrimp allergic patients had IgE that reacted in immunoblot and ELISA with recombinant Pen m 3.0101 produced in <i>E. coli</i> (pET32a). Data from Melbourne, Australia: 5 of 16 shrimp allergic patients had IgE that reacted in immunoblot with recombinant Pen m 3.0101 produced in <i>E. coli</i>.",
+              "nucleotideAccession": "HM034314, HM486526",
+              "proteinAccession": "ADV17342, ADM34185",
+              "uniprotAccession": "E1A683",
+              "updatedAt": "2016-10-11"
+            }
+          ],
+          "officialUrl": "https://allergen.org/viewallergen.php?aid=692",
+          "updatedAt": "2019-09-05"
+        },
+        {
+          "allergenId": "688",
+          "name": "Pen m 4",
+          "biochemicalName": "Sarcoplasmic calcium binding protein",
+          "molecularMass": "20 kDa",
+          "sourceSpecies": "Penaeus monodon",
+          "commonName": "Black tiger shrimp",
+          "exposure": "food",
+          "allergenicity": "8 of 16 (50%) crustacean-allergic sera reacted to purified Pen m 4 by fluorescence ELISA.",
+          "allergenicityReferences": [
+            "18204275"
+          ],
+          "isoallergens": [
+            {
+              "id": "1035",
+              "name": "Pen m 4.0101",
+              "allergenicity": "14 of 20 shrimp-allergic patients had IgE that reacted in ELISA with the recombinant purified Pen m 4.0101.",
+              "nucleotideAccession": "HM034315",
+              "proteinAccession": "ADV17343",
+              "uniprotAccession": "E7CGC4",
+              "updatedAt": "2016-10-11"
+            }
+          ],
+          "officialUrl": "https://allergen.org/viewallergen.php?aid=688",
+          "updatedAt": "2019-09-05"
+        },
+        {
+          "allergenId": "694",
+          "name": "Pen m 6",
+          "biochemicalName": "Troponin C",
+          "molecularMass": "16.8 kDa",
+          "sourceSpecies": "Penaeus monodon",
+          "commonName": "Black tiger shrimp",
+          "exposure": "food",
+          "allergenicity": "8 of 35 shrimp allergic individuals had IgE that reacted in immunoblot and ELISA with recombinant Pen m 6.0101 produced in E. coli (pET32a).",
+          "isoallergens": [
+            {
+              "id": "1040",
+              "name": "Pen m 6.0101",
+              "allergenicity": "8 of 35 shrimp allergic individuals had IgE that reacted in immunoblot and ELISA with recombinant Pen m 6.0101 produced in E. coli (pET32a).",
+              "nucleotideAccession": "HM034316",
+              "proteinAccession": "ADV17344",
+              "uniprotAccession": "E7CGC5",
+              "updatedAt": "2023-04-04"
+            }
+          ],
+          "officialUrl": "https://allergen.org/viewallergen.php?aid=694",
+          "updatedAt": "2023-04-04"
+        },
+        {
+          "allergenId": "1072",
+          "name": "Pen m 7",
+          "biochemicalName": "Hemocyanin",
+          "molecularMass": "76 kDa",
+          "sourceSpecies": "Penaeus monodon",
+          "commonName": "Black tiger shrimp",
+          "exposure": "food",
+          "allergenicity": "Seven of 32 subjects with apparent food allergy to shrimp had IgE binding by ELISA to recombinant protein expressed in bacculovirus",
+          "isoallergens": [
+            {
+              "id": "1542",
+              "name": "Pen m 7.01",
+              "allergenicity": "Eight of 137 Subjects were food allergic to shrimp, 167 of 287 were positive in IgE ELISA to this protein. Great difference in food and airway sensitization, from a shellfish processing workers. Listing this as airway allergic due to the study",
+              "proteinAccession": "AEB77775.1",
+              "updatedAt": "2024-07-12"
+            },
+            {
+              "id": "1541",
+              "name": "Pen m 7.0101",
+              "allergenicity": "Seven of 32 subjects with allergic reactions within 2 hours of eating the shrimp within the last 5 years",
+              "allergenicityReferences": [
+                "35567339"
+              ],
+              "nucleotideAccession": "JF357966.1",
+              "proteinAccession": "AEB77775.1",
+              "uniprotAccession": "G1AP69",
+              "updatedAt": "2024-10-09"
+            }
+          ],
+          "officialUrl": "https://allergen.org/viewallergen.php?aid=1072",
+          "updatedAt": "2021-08-30"
+        },
+        {
+          "allergenId": "1041",
+          "name": "Pen m 8",
+          "biochemicalName": "Triosephosphate isomerase",
+          "molecularMass": "27 kDa",
+          "sourceSpecies": "Penaeus monodon",
+          "commonName": "Black tiger shrimp",
+          "exposure": "food",
+          "allergenicity": "12 of 30 subjects with histories of allergy to consumption of shrimp (P. monodon) by mouth itch, rashes, urticaria or anaphylaxis with adult and paediatric subjects, were positive in IgE binding using ELISA to recombinant protein. Two of the 12 were positive in a basophil activation test with Buhlmann flow CAST",
+          "allergenicityReferences": [
+            "35567339"
+          ],
+          "isoallergens": [
+            {
+              "id": "1503",
+              "name": "Pen m 8.0101",
+              "allergenicity": "12 of 30 subjects with histories of allergy to consumption of shrimp (P. monodon) by mouth itch, rashes, urticaria or anaphylaxis with adult and paediatric subjects, were positive in IgE binding using ELISA to recombinant protein. Two of the 12 were positive in a basophil activation test with Buhlmann flow CAST",
+              "allergenicityReferences": [
+                "35567339"
+              ],
+              "nucleotideAccession": "GQ328754",
+              "proteinAccession": "ADG86240",
+              "uniprotAccession": "F8QN77",
+              "updatedAt": "2023-04-04"
+            }
+          ],
+          "officialUrl": "https://allergen.org/viewallergen.php?aid=1041",
+          "updatedAt": "2023-04-04"
+        },
+        {
+          "allergenId": "1042",
+          "name": "Pen m 13",
+          "biochemicalName": "Cytoplasmic fatty acid binding protein",
+          "molecularMass": "20 kDa",
+          "sourceSpecies": "Penaeus monodon",
+          "commonName": "Black tiger shrimp",
+          "exposure": "food",
+          "allergenicity": "Twenty of 30 adult and paediatric subjects with reported clinical history of oral allergy to consumption of shrimp (P. monodon) were positive in DBPCFC, and positive in IgE binding by ELISA. Seven of 12 were positive to Buhlmann flow CAST to recombinant protein",
+          "allergenicityReferences": [
+            "35567339"
+          ],
+          "isoallergens": [
+            {
+              "id": "1504",
+              "name": "Pen m 13.0101",
+              "allergenicity": "Twenty of 30 adult and paediatric subjects with history of allergy to consumption of shrimp (P. monodon) were DBPCFC + and were positive in IgE binding by ELISA. Seven of 12 were positive in Buhlmann flow CAST to recombinant protein",
+              "allergenicityReferences": [
+                "35567339"
+              ],
+              "nucleotideAccession": "JN572542",
+              "proteinAccession": "AEP84100",
+              "uniprotAccession": "Q1KS35",
+              "updatedAt": "2023-04-04"
+            }
+          ],
+          "officialUrl": "https://allergen.org/viewallergen.php?aid=1042",
+          "updatedAt": "2023-04-04"
+        },
+        {
+          "allergenId": "1084",
+          "name": "Pen m 14",
+          "biochemicalName": "Glycogen phosphorylase-like protein",
+          "molecularMass": "95 kDa",
+          "sourceSpecies": "Penaeus monodon",
+          "commonName": "Black tiger shrimp",
+          "exposure": "food",
+          "allergenicity": "Eight of 17 people allergic to shrimp had IgE positivity by ELISA and 3 of 17 were positive by basophil activation (Buhlmann flow cast). A total of 20 people were tested and 3 negative by ELISA. Four people tested for BHA were negative. Subjects were tested by SPT with extract. Subjects were positive to ingestion of food.",
+          "allergenicityReferences": [
+            "35567339"
+          ],
+          "isoallergens": [
+            {
+              "id": "1555",
+              "name": "Pen m 14.0101",
+              "allergenicity": "Eight of 17 people with allergy to shrimp were positive by ELISA. Three non-allergic were negative. Three subjects were positive in basophil activation test out of seven subjects.",
+              "allergenicityReferences": [
+                "35567339"
+              ],
+              "nucleotideAccession": "OM156460",
+              "proteinAccession": "URW11955",
+              "updatedAt": "2023-04-03"
+            }
+          ],
+          "officialUrl": "https://allergen.org/viewallergen.php?aid=1084",
+          "updatedAt": "2023-04-03"
+        }
+      ]
+    },
+    {
+      "allergen": "pork",
+      "code": 10,
+      "proteins": [
+        {
+          "allergenId": "854",
+          "name": "Sus s 1",
+          "biochemicalName": "Serum albumin",
+          "molecularMass": "60 kDa",
+          "sourceSpecies": "Sus scrofa",
+          "commonName": "Domestic pig",
+          "exposure": "food",
+          "allergenicity": "37 patients sensitized to cat, n=5 had IgE to Fel d 2 with n=1 having cross-reactive IgE to porcine SA (Sus s 1); 39 highly sensitized cat-allergic, n=9 had IgE to Fel d 2, all 9 had cross-reactive IgE to porcine SA (Sus s 1); 3 patients with pork-cat syndrome, all 3 had cross-reactive IgE to porcine SA (Sus s 1)",
+          "allergenicityReferences": [
+            "9105522",
+            "23352634"
+          ],
+          "isoallergens": [
+            {
+              "id": "1267",
+              "name": "Sus s 1.0101",
+              "allergenicity": "37 patients sensitized to cat, n=5 had IgE to Fel d 2 with n=1 having cross-reactive IgE to porcine SA, 39 highly sensitized cat-allergic, n=9 had IgE to Fel d 2, all 9 had cross-reactive IgE to porcine SA, 3 patients with pork-cat syndrome, all 3 had cross-reactive IgE to porcine SA,",
+              "allergenicityReferences": [
+                "9105522",
+                "23352634"
+              ],
+              "nucleotideAccession": "M36787",
+              "proteinAccession": "AAA30988.1",
+              "uniprotAccession": "P08835",
+              "updatedAt": "2016-10-11"
+            }
+          ],
+          "officialUrl": "https://allergen.org/viewallergen.php?aid=854",
+          "updatedAt": "2019-09-26"
+        }
+      ]
+    },
+    {
+      "allergen": "peach",
+      "code": 11,
+      "proteins": [
+        {
+          "allergenId": "557",
+          "name": "Pru p 1",
+          "biochemicalName": "Pathogenesis-related protein, PR-10, Bet v 1 family member",
+          "molecularMass": "18 kDa",
+          "sourceSpecies": "Prunus persica",
+          "commonName": "Peach",
+          "exposure": "food",
+          "isoallergens": [
+            {
+              "id": "877",
+              "name": "Pru p 1.0101",
+              "nucleotideAccession": "DQ251187",
+              "proteinAccession": "ABB78006",
+              "uniprotAccession": "Q2I6V8",
+              "updatedAt": "2016-10-11"
+            },
+            {
+              "id": "1214",
+              "name": "Pru p 1.0201",
+              "allergenicity": "4 out of 4 sera from Chinese subjects and 7 out of 7 from Netherlands subjects were positive by commercial ImmunoCAP experiment and were also positive by ImmunoCAP assays using recombinant protein.",
+              "nucleotideAccession": "KM350692",
+              "proteinAccession": "AJE61290",
+              "updatedAt": "2016-10-11"
+            },
+            {
+              "id": "1216",
+              "name": "Pru p 1.0301",
+              "allergenicity": "4 out of 4 sera from Chinese subjects and 6 out of 7 from Netherlands subjects were positive by commercial ImmunoCAP experiment and were also positive by ImmunoCAP assays using recombinant protein.",
+              "nucleotideAccession": "KM350693",
+              "proteinAccession": "AJE61291",
+              "updatedAt": "2016-10-11"
+            }
+          ],
+          "officialUrl": "https://allergen.org/viewallergen.php?aid=557",
+          "updatedAt": "2019-09-07"
+        },
+        {
+          "allergenId": "664",
+          "name": "Pru p 2",
+          "biochemicalName": "Thaumatin-like protein",
+          "molecularMass": "25-28 kDa",
+          "sourceSpecies": "Prunus persica",
+          "commonName": "Peach",
+          "exposure": "food",
+          "isoallergens": [
+            {
+              "id": "1013",
+              "name": "Pru p 2.0101",
+              "allergenicity": "14 of 26 peach allergic individuals had IgE that reacted with purified natural Pru p 2.0101 in ELISA. 2 of 8 peach allergic individuals had a positive SPT with purified natural Pru p 2.0101. Basophil activation tests were positive for 5 of 11 peach allergic individuals.",
+              "nucleotideAccession": "EU424259",
+              "proteinAccession": "ACE80959",
+              "uniprotAccession": "B6CQT7",
+              "updatedAt": "2016-10-11"
+            },
+            {
+              "id": "1014",
+              "name": "Pru p 2.0201",
+              "allergenicity": "17 of 26 peach allergic individuals had IgE that reacted with purified natural Pru p 2.0201 in ELISA. 6 of 8 peach allergic individuals reacted with a positive SPT to purified natural Pru p 2.0201. A positive basophil activation test was produced for 9 of 11 peach allergic individuals.",
+              "nucleotideAccession": "EU424257",
+              "proteinAccession": "ACE80957",
+              "uniprotAccession": "B6CQT5",
+              "updatedAt": "2016-10-11"
+            },
+            {
+              "id": "1015",
+              "name": "Pru p 2.0301",
+              "allergenicity": "12 of 26 peach allergic individuals had IgE that reacted with the purified recombinant Pru p 2.0301 (produced in Pichia pastoris) in ELISA. 1 of 8 peach allergic individuals reacted with a positive SPT to rPru p 2.0301. rPru p 2.0301 produced positive SPTs in 6 of 11 peach allergic individuals.",
+              "nucleotideAccession": "EU424255",
+              "proteinAccession": "ACE80955",
+              "uniprotAccession": "B6CQT3",
+              "updatedAt": "2016-10-11"
+            }
+          ],
+          "officialUrl": "https://allergen.org/viewallergen.php?aid=664",
+          "updatedAt": "2019-09-07"
+        },
+        {
+          "allergenId": "558",
+          "name": "Pru p 3",
+          "biochemicalName": "Non-specific lipid transfer protein type 1 (nsLTP1)",
+          "molecularMass": "10 kDa",
+          "sourceSpecies": "Prunus persica",
+          "commonName": "Peach",
+          "exposure": "food",
+          "allergenicity": "- Of 29 peach-allergic patients, 14 had positive skin prick test in response to purified Pru d 3. - In immunoblot of peach extract, all 15 sera of patients with OAS to peach tested, showed IgE binding to Pru p 3 (verified by N-terminal sequencing): medline 99169150. - Basophil activation and induction of sulphidoleukotriene production by both natural and rPru p 3 in 9 of 10 patients tested. Histamine release was induced in at least half of the patients: medline 22529215",
+          "allergenicityReferences": [
+            "10614824"
+          ],
+          "isoallergens": [
+            {
+              "id": "878",
+              "name": "Pru p 3.0101",
+              "proteinAccession": "P81402",
+              "uniprotAccession": "P81402",
+              "updatedAt": "2016-10-11"
+            },
+            {
+              "id": "1162",
+              "name": "Pru p 3.0102",
+              "allergenicity": "rPru p 3.0102 abolished binding of IgE from a pool of peach-allergic patients' to nPru p 3 and vice versa.",
+              "allergenicityReferences": [
+                "12002744"
+              ],
+              "nucleotideAccession": "AJ277163",
+              "proteinAccession": "CAB96876",
+              "uniprotAccession": "Q9LED1",
+              "pdbAccession": "2ALG,2B5S",
+              "updatedAt": "2019-09-07"
+            }
+          ],
+          "officialUrl": "https://allergen.org/viewallergen.php?aid=558",
+          "updatedAt": "2025-04-10"
+        },
+        {
+          "allergenId": "559",
+          "name": "Pru p 4",
+          "biochemicalName": "Profilin",
+          "molecularMass": "14 kDa",
+          "sourceSpecies": "Prunus persica",
+          "commonName": "Peach",
+          "exposure": "food",
+          "allergenicity": "- Of 29 sera from peach-allergic patients (clinical history and positive SPT), 15 showed IgE binding to rPru p 4.01 on immunoblot - Peach profilin was not recognized on immunoblot of peach extract, probed with a pool of sera from patients with high IgE titers against peach allergens: medline 92378047.",
+          "allergenicityReferences": [
+            "12823124"
+          ],
+          "isoallergens": [
+            {
+              "id": "879",
+              "name": "Pru p 4.0101",
+              "nucleotideAccession": "AJ491881",
+              "proteinAccession": "CAD37201",
+              "uniprotAccession": "Q8GT40",
+              "updatedAt": "2016-10-11"
+            },
+            {
+              "id": "880",
+              "name": "Pru p 4.0201",
+              "nucleotideAccession": "AJ491882",
+              "proteinAccession": "CAD37202",
+              "uniprotAccession": "Q8GT39",
+              "updatedAt": "2016-10-11"
+            }
+          ],
+          "officialUrl": "https://allergen.org/viewallergen.php?aid=559",
+          "updatedAt": "2019-09-07"
+        },
+        {
+          "allergenId": "761",
+          "name": "Pru p 7",
+          "biochemicalName": "Gibberellin-regulated protein (PF02704)",
+          "molecularMass": "6910.84 Da (mass spectrometry, mature protein)",
+          "sourceSpecies": "Prunus persica",
+          "commonName": "Peach",
+          "exposure": "food",
+          "allergenicity": "14 of 33 peach allergic individuals had a positive skin test reaction when tested with purified natural Pru p 7. Sera from 9 of 33 individuals had IgE that reacted with purified natural Pru p 7 in an allergen micro-beads array.",
+          "isoallergens": [
+            {
+              "id": "1131",
+              "name": "Pru p 7.0101",
+              "allergenicity": "Seven subjects with described food allergy to Japanese apricots (Prunus mume) were positive in serum IgE binding to peach Gibberellin regulated protein. Also five of them were positive by SPT to natural Pru p 7, and sequence is identical to peach Pru p 7.",
+              "allergenicityReferences": [
+                "28685994",
+                "25130872"
+              ],
+              "proteinAccession": "P86888",
+              "uniprotAccession": "P86888",
+              "updatedAt": "2019-08-08"
+            }
+          ],
+          "officialUrl": "https://allergen.org/viewallergen.php?aid=761",
+          "updatedAt": "2019-09-07"
+        },
+        {
+          "allergenId": "947",
+          "name": "Pru p 9",
+          "biochemicalName": "Pathogenesis-related protein PR-1",
+          "molecularMass": "18 kDa",
+          "sourceSpecies": "Prunus persica",
+          "commonName": "Peach",
+          "exposure": "airway",
+          "allergenicity": "Nine of 24 subjects with allergy to peach pollen as shown by symptoms, SPT and, in some, nasal challenges were positive in IgE tests of western blots, 2 negative controls were negative. 24 of 129 patients were SPT positive to pollen extract.",
+          "allergenicityReferences": [
+            "32191737"
+          ],
+          "isoallergens": [
+            {
+              "id": "1375",
+              "name": "Pru p 9.0101",
+              "allergenicity": "Nine of 24 subjects with allergy to peach pollen as shown by symptoms, SPT and, in some patients, nasal challenges were positive in IgE tests of western blots, 2 negative controls were negative. 24 of 129 patients were SPT Positive to pollen extract.",
+              "allergenicityReferences": [
+                "32191737"
+              ],
+              "proteinAccession": "XP_007199020.1",
+              "updatedAt": "2024-07-12"
+            }
+          ],
+          "officialUrl": "https://allergen.org/viewallergen.php?aid=947",
+          "updatedAt": "2025-08-25"
+        },
+        {
+          "allergenId": "1080",
+          "name": "Pru p 10",
+          "biochemicalName": "Polygalacturonase",
+          "molecularMass": "46 kDa",
+          "sourceSpecies": "Prunus persica",
+          "commonName": "Peach",
+          "exposure": "airway",
+          "allergenicity": "Seven of eight subjects with inhalation allergy to peach pollen were positive to natural, purified protein. There were two negative controls. The protein was purified from PBS extract and Cation exchange chromatography, with PBS pH 7 on FPLC.",
+          "isoallergens": [
+            {
+              "id": "1550",
+              "name": "Pru p 10.0101",
+              "allergenicity": "Nasal provocation with pollen extract 7 of 8 patients were positive with SPT also and 2 negative controls were used with western blot and ELISA",
+              "uniprotAccession": "M5X316",
+              "updatedAt": "2026-07-03"
+            }
+          ],
+          "officialUrl": "https://allergen.org/viewallergen.php?aid=1080",
+          "updatedAt": "2025-10-21"
+        }
+      ]
+    },
+    {
+      "allergen": "tomato",
+      "code": 12,
+      "proteins": [
+        {
+          "allergenId": "422",
+          "name": "Sola l 1",
+          "biochemicalName": "Profilin",
+          "molecularMass": "14 kDa",
+          "sourceSpecies": "Solanum lycopersicum (Lycopersicon esculentum)",
+          "commonName": "Tomato",
+          "exposure": "food",
+          "allergenicity": "Eleven out of 34 food-allergic patients (32%) display IgE binding to both purified profilins. Preincubation of a serum pool with either purified rCap a 2 or rSola l 1 nearly abolished IgE binding to natural Cap a 2 and Sola l 1, respectively. In addition, purified recombinant Cap a 2 was able to inhibit IgE-binding to rSola l 1 by approximately 50%, whereas rSola l 1 completely blocked IgE-binding to rCap a 2 in cross-inhibition assays.",
+          "allergenicityReferences": [
+            "12915767"
+          ],
+          "isoallergens": [
+            {
+              "id": "658",
+              "name": "Sola l 1.0101",
+              "oldNames": [
+                "Lyc e 1.0101"
+              ],
+              "nucleotideAccession": "AJ417553",
+              "proteinAccession": "CAD10377",
+              "uniprotAccession": "Q93YG7",
+              "updatedAt": "2016-10-11"
+            }
+          ],
+          "officialUrl": "https://allergen.org/viewallergen.php?aid=422",
+          "updatedAt": "2019-09-26"
+        },
+        {
+          "allergenId": "423",
+          "name": "Sola l 2",
+          "biochemicalName": "Beta-fructofuranosidase",
+          "molecularMass": "50 kDa",
+          "sourceSpecies": "Solanum lycopersicum (Lycopersicon esculentum)",
+          "commonName": "Tomato",
+          "exposure": "food",
+          "allergenicity": "In histamine release test, 4 of the 10 CCD-positive sera from patients with tomato allergy induced releases ranging from 12% to 82% with both natural Sola l 2 and recombinant Sola l 2 glycoproteins.",
+          "allergenicityReferences": [
+            "12704374"
+          ],
+          "isoallergens": [
+            {
+              "id": "659",
+              "name": "Sola l 2.0101",
+              "oldNames": [
+                "Lyc e 2.0101"
+              ],
+              "allergenicity": "In histamine release test, 4 of the 10 CCD-positive sera from patients with tomato allergy induced releases ranging from 12% to 82% with both natural Sola l 2 and recombinant Sola l 2 glycoproteins.",
+              "nucleotideAccession": "AF465612",
+              "proteinAccession": "AAL75449",
+              "uniprotAccession": "Q547Q0",
+              "updatedAt": "2016-10-11"
+            },
+            {
+              "id": "660",
+              "name": "Sola l 2.0201",
+              "oldNames": [
+                "Lyc e 2.0201"
+              ],
+              "nucleotideAccession": "AF465613",
+              "proteinAccession": "AAL75450",
+              "uniprotAccession": "Q8RVW4",
+              "updatedAt": "2016-10-11"
+            }
+          ],
+          "officialUrl": "https://allergen.org/viewallergen.php?aid=423",
+          "updatedAt": "2019-09-26"
+        },
+        {
+          "allergenId": "424",
+          "name": "Sola l 3",
+          "biochemicalName": "Non-specific lipid transfer protein type 1 (nsLTP1)",
+          "molecularMass": "9 kDa",
+          "sourceSpecies": "Solanum lycopersicum (Lycopersicon esculentum)",
+          "commonName": "Tomato",
+          "exposure": "food",
+          "allergenicity": "Sera from 10 of 35 (29%) tomato-allergic patients (symptoms, sIgE > 0.35 kUA/L) showed IgE binding to a 9 kDa band in taomto peel extract identified as nsLTP1 by N-terminal sequencing. Cross-reactivity with Pru av 3 from cherry was shown by IgE immunoblot inhibition.",
+          "allergenicityReferences": [
+            "17177799"
+          ],
+          "isoallergens": [
+            {
+              "id": "661",
+              "name": "Sola l 3.0101",
+              "oldNames": [
+                "Lyc e 3.0101"
+              ],
+              "allergenicityReferences": [
+                "17177799"
+              ],
+              "nucleotideAccession": "U81996",
+              "proteinAccession": "AAB42069",
+              "uniprotAccession": "P93224",
+              "updatedAt": "2024-03-08"
+            }
+          ],
+          "officialUrl": "https://allergen.org/viewallergen.php?aid=424",
+          "updatedAt": "2024-03-08"
+        },
+        {
+          "allergenId": "695",
+          "name": "Sola l 4",
+          "biochemicalName": "Pathogenesis-related protein, PR-10, Bet v 1 family member, TSI-1",
+          "molecularMass": "20 kDa",
+          "sourceSpecies": "Solanum lycopersicum (Lycopersicon esculentum)",
+          "commonName": "Tomato",
+          "exposure": "food",
+          "allergenicity": "ImmunoCAP data revealed prevalence of specific IgE to Sola l 4 in 76% of 42 birch pollen allergic patients with allergy to fresh tomato fruits.",
+          "allergenicityReferences": [
+            "24510486"
+          ],
+          "isoallergens": [
+            {
+              "id": "1042",
+              "name": "Sola l 4.0101",
+              "oldNames": [
+                "Lyc e 4.0101"
+              ],
+              "nucleotideAccession": "KF682291",
+              "proteinAccession": "AHC08073",
+              "uniprotAccession": "K4CWC5",
+              "updatedAt": "2019-09-26"
+            },
+            {
+              "id": "1164",
+              "name": "Sola l 4.0201",
+              "nucleotideAccession": "NM_001288651",
+              "proteinAccession": "NP_001275580",
+              "uniprotAccession": "K4CWC4",
+              "updatedAt": "2019-09-26"
+            }
+          ],
+          "officialUrl": "https://allergen.org/viewallergen.php?aid=695",
+          "updatedAt": "2019-09-26"
+        },
+        {
+          "allergenId": "783",
+          "name": "Sola l 5",
+          "biochemicalName": "Cyclophilin",
+          "molecularMass": "19 kDa",
+          "sourceSpecies": "Solanum lycopersicum (Lycopersicon esculentum)",
+          "commonName": "Tomato",
+          "exposure": "food",
+          "allergenicityReferences": [
+            "23762294"
+          ],
+          "isoallergens": [
+            {
+              "id": "1165",
+              "name": "Sola l 5.0101",
+              "allergenicity": "Tests performed using purified recombinant protein and tomato allergic subjects (UNPUBLISHED, PhD thesis): In vitro (ELISA) 5 of 6 positive; basophil activation, 2 of 9 positive; skin prick test 1 of 9 positive.",
+              "allergenicityReferences": [
+                "23762294"
+              ],
+              "nucleotideAccession": "M55019",
+              "proteinAccession": "AAA63543",
+              "uniprotAccession": "P21568",
+              "updatedAt": "2016-10-11"
+            }
+          ],
+          "officialUrl": "https://allergen.org/viewallergen.php?aid=783",
+          "updatedAt": "2024-07-09"
+        },
+        {
+          "allergenId": "821",
+          "name": "Sola l 6",
+          "biochemicalName": "Non-specific lipid transfer protein type 2 (nsLTP2)",
+          "molecularMass": "7 kDa",
+          "sourceSpecies": "Solanum lycopersicum (Lycopersicon esculentum)",
+          "commonName": "Tomato",
+          "exposure": "food",
+          "allergenicity": "The majority of 20 tomato allergic Italian subjects showed IgE binding to Sola l 6 by ISAC",
+          "allergenicityReferences": [
+            "25791776",
+            "26840232"
+          ],
+          "isoallergens": [
+            {
+              "id": "1220",
+              "name": "Sola l 6.0101",
+              "allergenicity": "Protein from seeds of tomato, 20 subjects with case history consistent with allergy to ingestion of tomato fruit were tested by SPT and serum IgE measured. 17 of 20 had specific IgE to the 7kDa protein in microarray. 4 of 5 were positive by SPT.",
+              "proteinAccession": "XP_004232333",
+              "uniprotAccession": "A0A3Q7F7X3",
+              "updatedAt": "2024-09-13"
+            }
+          ],
+          "officialUrl": "https://allergen.org/viewallergen.php?aid=821",
+          "updatedAt": "2024-06-28"
+        },
+        {
+          "allergenId": "832",
+          "name": "Sola l 7",
+          "biochemicalName": "Non-specific lipid transfer protein type 1 (nsLTP1)",
+          "molecularMass": "12.5 kDa (SDS PAGE reducing)",
+          "sourceSpecies": "Solanum lycopersicum (Lycopersicon esculentum)",
+          "commonName": "Tomato",
+          "exposure": "food",
+          "allergenicity": "16 of 28 subjects with clinical history of allergy to tomato had IgE binding to natural, purified nsLTP1 by western blot and ELISA, 5 of 7 were SPT+ to pure protein and 5 of 7 positive by BAT. Congress presentation, XXXVII SEBBM, Granada Spain, 2014. Authors L. Martin-Pedraza, M. Gonzalez, JC Lopez-Rodriguez, E. Batanero, R Barderas, M Blanca, R Rodriguez, M Villalba",
+          "allergenicityReferences": [
+            "26840232"
+          ],
+          "isoallergens": [
+            {
+              "id": "1235",
+              "name": "Sola l 7.0101",
+              "allergenicity": "See primary entry",
+              "proteinAccession": "NP_001316123",
+              "updatedAt": "2024-09-12"
+            }
+          ],
+          "officialUrl": "https://allergen.org/viewallergen.php?aid=832",
+          "updatedAt": "2025-04-10"
+        }
+      ]
+    },
+    {
+      "allergen": "sulfites",
+      "code": 13,
+      "proteins": []
+    },
+    {
+      "allergen": "walnut",
+      "code": 14,
+      "proteins": [
+        {
+          "allergenId": "388",
+          "name": "Jug r 1",
+          "biochemicalName": "2S albumin seed storage protein",
+          "molecularMass": "15-16 kDa",
+          "sourceSpecies": "Juglans regia",
+          "commonName": "English walnut",
+          "exposure": "food",
+          "allergenicity": "12 of 16 patients with systemic allergic reactions to walnuts (75%) showed IgE binding to Jug r 1 (as a fusion protein with GST) in immunoblots of purified recombinant Jug r 1. epitope mapping of Jug r 1: medline 21657228",
+          "allergenicityReferences": [
+            "9648708"
+          ],
+          "isoallergens": [
+            {
+              "id": "610",
+              "name": "Jug r 1.0101",
+              "allergenicity": "12 of 16 patients with systemic allergic reactions to walnuts (75%) showed IgE binding to Jug r 1 (as a fusion protein with GST) in immunoblots of purified recombinant Jug r 1. epitope mapping of Jug r 1: medline 21657228",
+              "allergenicityReferences": [
+                "9648708"
+              ],
+              "nucleotideAccession": "U66866",
+              "proteinAccession": "AAB41308",
+              "uniprotAccession": "P93198",
+              "updatedAt": "2016-10-11"
+            }
+          ],
+          "officialUrl": "https://allergen.org/viewallergen.php?aid=388",
+          "updatedAt": "2019-08-28"
+        },
+        {
+          "allergenId": "389",
+          "name": "Jug r 2",
+          "biochemicalName": "Vicilin (7S globulin) seed storage protein containing N-terminal alpha-hairpinin peptides",
+          "molecularMass": "44 kDa",
+          "sourceSpecies": "Juglans regia",
+          "commonName": "English walnut",
+          "exposure": "food",
+          "allergenicity": "A recombinant GST-fusion protein of full-length Jug r 2.0101 was shown to bind serum IgE from 9 of 15 patients tested",
+          "allergenicityReferences": [
+            "10589017"
+          ],
+          "isoallergens": [
+            {
+              "id": "611",
+              "name": "Jug r 2.0101",
+              "allergenicity": "A recombinant GST-fusion protein of the full-length Jug r 2.0101 was shown to bind serum IgE from 9 of 15 patients tested",
+              "allergenicityReferences": [
+                "10589017"
+              ],
+              "nucleotideAccession": "AF066055",
+              "proteinAccession": "AAF18269",
+              "uniprotAccession": "Q9SEW4",
+              "updatedAt": "2022-06-22"
+            },
+            {
+              "id": "1455",
+              "name": "Jug r 2.0101 (1-173)",
+              "allergenicity": "24 of 28 subjects with convincing history of food allergy to walnut had positive IgE binding to natural protein and to peptide microarray. 23 controls were negative.",
+              "allergenicityReferences": [
+                "35139305"
+              ],
+              "nucleotideAccession": "AF066055 (1-519)",
+              "proteinAccession": "AAF18269 (1-173)",
+              "uniprotAccession": "Q9SEW4 (1-173)",
+              "updatedAt": "2022-06-22"
+            },
+            {
+              "id": "1592",
+              "name": "Jug r 2.0102",
+              "allergenicity": "Sera from 106 patients with suspected walnut allergy and positive walnut ImmunoCAP were tested by ImmunoCAP for IgE to recombinant vicilin_N peptides and recombinant mature vicilin.. Of those, 49 (46%) had IgE to the N-terminal part and 56 (53%) to the mature vicilin. In total, 78 sera (74%) had IgE to one or both allergens.",
+              "allergenicityReferences": [
+                "32916320"
+              ],
+              "nucleotideAccession": "XM_018956626",
+              "proteinAccession": "XP_018812171",
+              "uniprotAccession": "A0A2I4DYF1",
+              "updatedAt": "2025-04-30"
+            },
+            {
+              "id": "1593",
+              "name": "Jug r 2.0102 (27-367)",
+              "allergenicity": "Sera from 106 patients with suspected walnut allergy and positive walnut ImmunoCAP were tested by ImmunoCAP for IgE to recombinant vicilin_N peptides and recombinant mature vicilin.. Of those, 49 (46%) had IgE to the N-terminal part.",
+              "allergenicityReferences": [
+                "32916320"
+              ],
+              "proteinAccession": "XP_018812171 (27-367)",
+              "uniprotAccession": "A0A2I4DYF1 (27-367)",
+              "updatedAt": "2025-04-30"
+            },
+            {
+              "id": "1594",
+              "name": "Jug r 2.0102 (368-789)",
+              "allergenicity": "Sera from 106 patients with suspected walnut allergy and positive walnut ImmunoCAP were tested by ImmunoCAP for IgE to recombinant vicilin_N peptides and recombinant mature vicilin.. Of those, 56 (53%) had IgE to the the mature vicilin.",
+              "allergenicityReferences": [
+                "32916320"
+              ],
+              "proteinAccession": "XP_018812171 (368-789)",
+              "uniprotAccession": "A0A2I4DYF1 (368-789)",
+              "updatedAt": "2025-04-30"
+            }
+          ],
+          "officialUrl": "https://allergen.org/viewallergen.php?aid=389",
+          "updatedAt": "2025-04-30"
+        },
+        {
+          "allergenId": "390",
+          "name": "Jug r 3",
+          "biochemicalName": "Non-specific lipid transfer protein type 1 (nsLTP1)",
+          "molecularMass": "9 kDa",
+          "sourceSpecies": "Juglans regia",
+          "commonName": "English walnut",
+          "exposure": "food",
+          "allergenicity": "42 of 46 (91.3%) of walnut allergic patients showed IgE binding to lipid transfer protein in walnut extract by immunoblotting.",
+          "allergenicityReferences": [
+            "15480333"
+          ],
+          "isoallergens": [
+            {
+              "id": "612",
+              "name": "Jug r 3.0101",
+              "allergenicity": "42 of 46 (91.3%) of walnut allergic patients showed IgE binding to lipid transfer protein in walnut extract by immunoblotting.",
+              "allergenicityReferences": [
+                "15480333"
+              ],
+              "nucleotideAccession": "EU780670",
+              "proteinAccession": "ACI47547",
+              "uniprotAccession": "C5H617",
+              "updatedAt": "2016-10-11"
+            }
+          ],
+          "officialUrl": "https://allergen.org/viewallergen.php?aid=390",
+          "updatedAt": "2019-08-28"
+        },
+        {
+          "allergenId": "391",
+          "name": "Jug r 4",
+          "biochemicalName": "11S globulin seed storage protein",
+          "molecularMass": "58.1 kDa",
+          "sourceSpecies": "Juglans regia",
+          "commonName": "English walnut",
+          "exposure": "food",
+          "allergenicity": "Serum IgE from 21 of 37 (57%) walnut allergic patients bound the rJug r 4 fusion protein on immunoblot.",
+          "allergenicityReferences": [
+            "17032053"
+          ],
+          "isoallergens": [
+            {
+              "id": "613",
+              "name": "Jug r 4.0101",
+              "nucleotideAccession": "AY692446",
+              "proteinAccession": "AAW29810",
+              "uniprotAccession": "Q2TPW5",
+              "updatedAt": "2016-10-11"
+            }
+          ],
+          "officialUrl": "https://allergen.org/viewallergen.php?aid=391",
+          "updatedAt": "2019-08-28"
+        },
+        {
+          "allergenId": "876",
+          "name": "Jug r 5",
+          "biochemicalName": "PR-10",
+          "molecularMass": "20 kDa",
+          "sourceSpecies": "Juglans regia",
+          "commonName": "English walnut",
+          "exposure": "food",
+          "allergenicity": "Based on case history of allergy to English walnut, for those with + IgE binding by ImmunoCAP to recombinant E. coli produced protein (Walnut specific Immunocap to PR-10) and SPT (used Alyostal, Stallergens). Food challenges with DBPCFC 9 positive, open food challenge, 5 positive were both done using raw walnut from a local food market. seems to be due to primary sensitization to birch pollen allergy. But they have evidence this PR-10 is expressed in the nut and it was able to inhibit bindign to a 20 kDa IgE binding band in walnut extract.",
+          "isoallergens": [
+            {
+              "id": "1294",
+              "name": "Jug r 5.0101",
+              "nucleotideAccession": "KX034087.1",
+              "proteinAccession": "APD76154.1",
+              "updatedAt": "2016-12-01"
+            }
+          ],
+          "officialUrl": "https://allergen.org/viewallergen.php?aid=876",
+          "updatedAt": "2019-08-28"
+        },
+        {
+          "allergenId": "895",
+          "name": "Jug r 6",
+          "biochemicalName": "7S globulin seed storage protein, vicilin-like protein",
+          "molecularMass": "47 kDa",
+          "sourceSpecies": "Juglans regia",
+          "commonName": "English walnut",
+          "exposure": "food",
+          "allergenicity": "Sera from nineteen of 76 walnut sensitized subjects demonstrated IgE binding to natural purified protein of 47 kDa, identified as a vicilin-like sugar binding protein. Horse radish peroxidase was used as a CCD inhibiting protein in blocking as there is a glycan sequon. That did not inhibit binding significantly. Extract of hazelnut and natural Cor a 11 as well as Pistachio extract and sesame extract had high inhibition for a few sera by ELISA.",
+          "allergenicityReferences": [
+            "30054513"
+          ],
+          "isoallergens": [
+            {
+              "id": "1314",
+              "name": "Jug r 6.0101",
+              "allergenicityReferences": [
+                "30054513"
+              ],
+              "nucleotideAccession": "XM_018959147",
+              "proteinAccession": "XP_018814692",
+              "uniprotAccession": "A0A2I4E5L6",
+              "updatedAt": "2022-04-29"
+            }
+          ],
+          "officialUrl": "https://allergen.org/viewallergen.php?aid=895",
+          "updatedAt": "2022-04-29"
+        },
+        {
+          "allergenId": "912",
+          "name": "Jug r 7",
+          "biochemicalName": "Profilin",
+          "molecularMass": "13 kDa",
+          "sourceSpecies": "Juglans regia",
+          "commonName": "English walnut",
+          "exposure": "food",
+          "allergenicity": "48 of 217 subjects from EuroPreval sensitive to walnut had IgE binding to recombinant (experimental ImmunoCAP). 97 of 217 were positive to walnut extract by SPT. Five negative controls.",
+          "allergenicityReferences": [
+            "32916320"
+          ],
+          "isoallergens": [
+            {
+              "id": "1336",
+              "name": "Jug r 7.0101",
+              "allergenicity": "48 positive of 217 walnut sensitive subjects, negative in 5 controls.",
+              "allergenicityReferences": [
+                "32916320"
+              ],
+              "nucleotideAccession": "MG366484",
+              "proteinAccession": "AVD53651",
+              "uniprotAccession": "A0A2I4DNN6",
+              "updatedAt": "2025-05-07"
+            }
+          ],
+          "officialUrl": "https://allergen.org/viewallergen.php?aid=912",
+          "updatedAt": "2025-05-07"
+        },
+        {
+          "allergenId": "924",
+          "name": "Jug r 8",
+          "biochemicalName": "Non-specific lipid transfer protein type 2 (nsLTP2)",
+          "molecularMass": "9 kDa",
+          "sourceSpecies": "Juglans regia",
+          "commonName": "English walnut",
+          "exposure": "food",
+          "allergenicity": "Four of 10 walnut allergic subjects were positive in IgE binding to either natural or recombinant protein, expressed in Pichia.",
+          "isoallergens": [
+            {
+              "id": "1349",
+              "name": "Jug r 8.0101",
+              "allergenicity": "four of 10 walnut allergic subjects were positive in IgE binding to this ns-LTP-2",
+              "nucleotideAccession": "XM_018961116",
+              "proteinAccession": "XP_018816661",
+              "uniprotAccession": "A0A2I4EB91",
+              "updatedAt": "2024-09-12"
+            },
+            {
+              "id": "1350",
+              "name": "Jug r 8.0201",
+              "allergenicity": "Four of 10 walnut allergic subjects were positive in IgE binding to the recombinant or native protein.",
+              "nucleotideAccession": "XM_018991569",
+              "proteinAccession": "XP_018847114",
+              "uniprotAccession": "A0A2I4GT96",
+              "updatedAt": "2024-09-12"
+            }
+          ],
+          "officialUrl": "https://allergen.org/viewallergen.php?aid=924",
+          "updatedAt": "2025-04-10"
+        },
+        {
+          "allergenId": "1183",
+          "name": "Jug r 9",
+          "biochemicalName": "Phospholipase D alpha 1",
+          "molecularMass": "92 kDa",
+          "sourceSpecies": "Juglans regia",
+          "commonName": "English walnut",
+          "exposure": "food",
+          "allergenicity": "Sera from 21 children with positive open oral food challenge with walnut and positive ImmunoCAP with walnut and Jug r 1 were tested. Of those, 5 (24%) had IgE to rJug r 9.0101 as determined by ELISA.",
+          "allergenicityReferences": [
+            "41622977"
+          ],
+          "isoallergens": [
+            {
+              "id": "1684",
+              "name": "Jug r 9.0101",
+              "allergenicity": "Sera from 21 children with positive open oral food challenge with walnut and positive ImmunoCAP with walnut and Jug r 1 were tested. Of those, 5 (24%) had IgE to rJug r 9.0101 as determined by ELISA.",
+              "allergenicityReferences": [
+                "41622977"
+              ],
+              "nucleotideAccession": "XM_018996162",
+              "proteinAccession": "XP_018851707",
+              "uniprotAccession": "A0A2I4H6D4",
+              "updatedAt": "2026-02-02"
+            }
+          ],
+          "officialUrl": "https://allergen.org/viewallergen.php?aid=1183",
+          "updatedAt": "2026-02-02"
+        }
+      ]
+    },
+    {
+      "allergen": "chicken",
+      "code": 15,
+      "proteins": [
+        {
+          "allergenId": "339",
+          "name": "Gal d 5",
+          "biochemicalName": "Serum albumin, alpha-livetin",
+          "molecularMass": "69 kDa",
+          "sourceSpecies": "Gallus domesticus (G. gallus)",
+          "commonName": "Chicken",
+          "exposure": "food",
+          "allergenicity": "All 8 patients with food allergy to egg yolk and who suffered from respiratory symptoms upon exposure to birds, had positive skin responses to egg yolk and purified Gal d 5. In bronchial provocation test, Gal d 5 elicited early asthmatic responses in all 6 patients tested. 2 patients were positive in oral challenge test with Gal d 5. All 8 patients showed IgE binding to Gal d 5 in ELISA, and 7 on immunoblot of Gal d 5.",
+          "allergenicityReferences": [
+            "11488669"
+          ],
+          "isoallergens": [
+            {
+              "id": "537",
+              "name": "Gal d 5.0101",
+              "nucleotideAccession": "X60688",
+              "proteinAccession": "CAA43098",
+              "uniprotAccession": "P19121",
+              "updatedAt": "2016-10-11"
+            }
+          ],
+          "officialUrl": "https://allergen.org/viewallergen.php?aid=339",
+          "updatedAt": "2025-08-25"
+        },
+        {
+          "allergenId": "829",
+          "name": "Gal d 7",
+          "biochemicalName": "Myosin light chain 1f",
+          "molecularMass": "22 kDa",
+          "sourceSpecies": "Gallus domesticus (G. gallus)",
+          "commonName": "Chicken",
+          "exposure": "food",
+          "allergenicity": "45 subjects with food allergy to ingestion of chicken by case history were tested for IgE binding in vitro, 23 of them had IgE binding to recombinant Myosin light chain by ELISA and 7 of 7 had IgE binding to reducing immunoblot. Poster presentation at the OGMBT annual meeting in Vienna, Austria. Poster PP-IA-07 C in 2014. Authors: Christoph Klug, Wolfgang Hemmer, Margit Focke, Santiago Quirce, Erwin Gaubitzer and Ines Swoboda",
+          "allergenicityReferences": [
+            "27340614"
+          ],
+          "isoallergens": [
+            {
+              "id": "1232",
+              "name": "Gal d 7.0101",
+              "allergenicity": "45 subjects with food allergy to ingestion of chicken by case history were tested for IgE binding in vitro, 23 of them had IgE binding to recombinant Myosin light chain by ELISA and 7 of 7 had IgE binding to reducing immunoblot. Poster presentation at the OGMBT annual meeting in Vienna, Austria. Poster PP-IA-07 C in 2014. Authors: Christoph Klug, Wolfgang Hemmer, Margit Focke, Santiago Quirce, Erwin Gaubitzer and Ines Swoboda",
+              "nucleotideAccession": "AH002460S1",
+              "proteinAccession": "K02608.1, K02609.1 and K02610.1",
+              "uniprotAccession": "P02604",
+              "updatedAt": "2016-10-11"
+            }
+          ],
+          "officialUrl": "https://allergen.org/viewallergen.php?aid=829",
+          "updatedAt": "2019-08-27"
+        },
+        {
+          "allergenId": "865",
+          "name": "Gal d 8",
+          "biochemicalName": "alpha-parvalbumin",
+          "molecularMass": "11.8 kDa",
+          "sourceSpecies": "Gallus domesticus (G. gallus)",
+          "commonName": "Chicken",
+          "exposure": "food",
+          "allergenicity": "Case history, in vitro IgE binding. E coli expressed protein. 22 of 36 were positive by in vitro IgE binding. 18/29 fish/chicken-allergic patients had IgE reacting to Gal d 8 (61%).",
+          "allergenicityReferences": [
+            "19772518",
+            "27344988"
+          ],
+          "isoallergens": [
+            {
+              "id": "1281",
+              "name": "Gal d 8.0101",
+              "allergenicity": "Case history, in vitro IgE binding. E coli expressed protein. 22 of 36 were positive by in vitro IgE binding",
+              "allergenicityReferences": [
+                "19772518"
+              ],
+              "nucleotideAccession": "FM994924",
+              "proteinAccession": "CAX32963",
+              "uniprotAccession": "C1L370",
+              "updatedAt": "2017-08-07"
+            }
+          ],
+          "officialUrl": "https://allergen.org/viewallergen.php?aid=865",
+          "updatedAt": "2020-05-15"
+        },
+        {
+          "allergenId": "864",
+          "name": "Gal d 9",
+          "biochemicalName": "Beta-enolase",
+          "molecularMass": "50 kDa",
+          "sourceSpecies": "Gallus domesticus (G. gallus)",
+          "commonName": "Chicken",
+          "exposure": "food",
+          "allergenicity": "Case history for chicken and IgE tests and SPT. 27 of 26 subjects positive, and 4 of 5 by SPT with natural protein. 22/29 fish/chicken-allergic patients had IgE reacting to Gal d 9 (75%)",
+          "allergenicityReferences": [
+            "27344988"
+          ],
+          "isoallergens": [
+            {
+              "id": "1280",
+              "name": "Gal d 9.0101",
+              "allergenicity": "Case history for chicken and IgE tests and SPT. 27 of 26 subjects positive, and 4 of 5 by SPT with natural protein.",
+              "allergenicityReferences": [
+                "27344988"
+              ],
+              "proteinAccession": "NP_990450",
+              "uniprotAccession": "P07322",
+              "updatedAt": "2017-08-07"
+            }
+          ],
+          "officialUrl": "https://allergen.org/viewallergen.php?aid=864",
+          "updatedAt": "2020-05-15"
+        },
+        {
+          "allergenId": "863",
+          "name": "Gal d 10",
+          "biochemicalName": "Aldolase",
+          "sourceSpecies": "Gallus domesticus (G. gallus)",
+          "commonName": "Chicken",
+          "exposure": "food",
+          "allergenicity": "Sera from 36 chicken allergic subjects: Defined by case history and in vitro IgE and SPT. 30 of 36 positive by IgE ELISA, 4 of 5 positive by SPT. 24/29 fish/chicken-allergic patients had IgE reacting to Gal d 10 (83%).",
+          "allergenicityReferences": [
+            "27344988"
+          ],
+          "isoallergens": [
+            {
+              "id": "1279",
+              "name": "Gal d 10.0101",
+              "allergenicity": "Sera from 36 chicken allergic subjects: Defined by case history and in vitro IgE and SPT. 30 of 36 positive by IgE ELISA, 4 of 5 positive by SPT.",
+              "allergenicityReferences": [
+                "27344988"
+              ],
+              "updatedAt": "2017-08-07"
+            }
+          ],
+          "officialUrl": "https://allergen.org/viewallergen.php?aid=863",
+          "updatedAt": "2020-05-15"
+        }
+      ]
+    },
+    {
+      "allergen": "beef",
+      "code": 16,
+      "proteins": [
+        {
+          "allergenId": "164",
+          "name": "Bos d 6",
+          "biochemicalName": "Serum albumin",
+          "molecularMass": "67 kDa",
+          "sourceSpecies": "Bos domesticus (Bos taurus)",
+          "commonName": "Domestic cattle",
+          "exposure": "food",
+          "allergenicity": ">90% of cowmilk allergic patients showed IgE binding to Bos d 6 in CRIE",
+          "allergenicityReferences": [
+            "3485933"
+          ],
+          "isoallergens": [
+            {
+              "id": "228",
+              "name": "Bos d 6.0101",
+              "nucleotideAccession": "M73993",
+              "proteinAccession": "AAA51411",
+              "uniprotAccession": "P02769",
+              "updatedAt": "2019-07-11"
+            }
+          ],
+          "officialUrl": "https://allergen.org/viewallergen.php?aid=164",
+          "updatedAt": "2019-07-19"
+        },
+        {
+          "allergenId": "1011",
+          "name": "Bos d 13",
+          "biochemicalName": "Myosin light chain",
+          "molecularMass": "21 kDa",
+          "sourceSpecies": "Bos domesticus (Bos taurus)",
+          "commonName": "Domestic cattle",
+          "exposure": "food",
+          "allergenicity": "Thirty-one allergic patients sensitized to beef (ImmunoCAP) were tested, of which 16 reported allergic symptoms after consumption of red meat. Nine subjects showed IgE binding to a 20 kDa protein in IgE immunoblots with cooked beef extract. When tested by ELISA with recombinant Bos d 13, 8/9 subjects (5 allergic and 3 sensitized) and 5/9 subjects (4 allergic and 1 sensitized) had IgE to Bos d 13.0101 and Bos d 13.0201, respectively.",
+          "allergenicityReferences": [
+            "37173826"
+          ],
+          "isoallergens": [
+            {
+              "id": "1452",
+              "name": "Bos d 13.0101",
+              "allergenicity": "Thirty-one allergic patients sensitized to beef (ImmunoCAP) were tested, of which 16 reported allergic symptoms after consumption of red meat. Nine subjects showed IgE binding to a 20 kDa protein in IgE immunoblots with cooked beef extract. When tested by ELISA with recombinant Bos d 13, 8 of 9 subjects (5 allergic and 3 sensitized) had IgE to Bos d 13.0101.",
+              "allergenicityReferences": [
+                "37173826"
+              ],
+              "nucleotideAccession": "NM_001079578,BC126716",
+              "proteinAccession": "AAI26717",
+              "uniprotAccession": "A0JNJ5",
+              "updatedAt": "2023-05-15"
+            },
+            {
+              "id": "1453",
+              "name": "Bos d 13.0201",
+              "allergenicity": "Thirty-one allergic patients sensitized to beef (ImmunoCAP) were tested, of which 16 reported allergic symptoms after consumption of red meat. Nine subjects showed IgE binding to a 20 kDa protein in IgE immunoblots with cooked beef extract. When tested by ELISA with recombinant Bos d 13, 5 of 9 subjects (4 allergic and 1 sensitized) had IgE to Bos d 13.0201.",
+              "allergenicityReferences": [
+                "37173826"
+              ],
+              "nucleotideAccession": "NM_001076501.2",
+              "proteinAccession": "NP_001069969",
+              "uniprotAccession": "P85100",
+              "updatedAt": "2023-05-15"
+            }
+          ],
+          "officialUrl": "https://allergen.org/viewallergen.php?aid=1011",
+          "updatedAt": "2023-05-15"
+        }
+      ]
+    },
+    {
+      "allergen": "squid",
+      "code": 17,
+      "proteins": [
+        {
+          "allergenId": "616",
+          "name": "Tod p 1",
+          "biochemicalName": "Tropomyosin",
+          "molecularMass": "38 kDa",
+          "sourceSpecies": "Todarodes pacificus",
+          "commonName": "Japanese flying squid",
+          "exposure": "food",
+          "allergenicity": "All 11 patients tested (selection based on squid and/or shrimp-sensitivity), showed IgE binding to purified Tod p 1 in ELISA.",
+          "allergenicityReferences": [
+            "8939158"
+          ],
+          "isoallergens": [
+            {
+              "id": "950",
+              "name": "Tod p 1.0101",
+              "updatedAt": "2016-10-11"
+            }
+          ],
+          "officialUrl": "https://allergen.org/viewallergen.php?aid=616",
+          "updatedAt": "2019-09-26"
+        }
+      ]
+    },
+    {
+      "allergen": "shellfish",
+      "code": 18,
+      "proteins": [
+        {
+          "allergenId": "902",
+          "name": "Cra g 1",
+          "biochemicalName": "tropomyosin",
+          "molecularMass": "38 kDa",
+          "sourceSpecies": "Crassostrea gigas [Magallana gigas]",
+          "commonName": "Pacific oyster",
+          "exposure": "food",
+          "allergenicity": "Serum donors reported allergic symptoms when eating molluscs or crustaceans, were tested by SPT with extract of source, serum IgE by western blot, 5 positive IgE binders out of 10 subjects, and 3 negative controls, using natural and recombinant protein made in E. coli.",
+          "isoallergens": [
+            {
+              "id": "1323",
+              "name": "Cra g 1.0101",
+              "nucleotideAccession": "KY549366.1",
+              "proteinAccession": "ARX70262.1",
+              "updatedAt": "2018-06-26"
+            },
+            {
+              "id": "1324",
+              "name": "Cra g 1.0102",
+              "allergenicity": "Five subjects with allergy to molluscs or crustaceans were tested for IgE binding to 37 kDa protein from extracts of shellfish including the \"Japanese\" oyster, Crassostrea gigas.",
+              "nucleotideAccession": "AB444943.1",
+              "proteinAccession": "BAH10152.1",
+              "updatedAt": "2025-08-25"
+            }
+          ],
+          "officialUrl": "https://allergen.org/viewallergen.php?aid=902",
+          "updatedAt": "2025-08-25"
+        },
+        {
+          "allergenId": "348",
+          "name": "Hal m 1",
+          "biochemicalName": "Biochemical name not listed",
+          "molecularMass": "49 kDa",
+          "sourceSpecies": "Haliotis midae",
+          "commonName": "Perlemoen abalone",
+          "exposure": "food",
+          "allergenicity": "On immunoblots of abalone extract, a 49 kD protein was recognized by 5 out of 17 sera from abalone-sensitive patients with a positive RAST to abalone extract.",
+          "allergenicityReferences": [
+            "9389294"
+          ],
+          "isoallergens": [
+            {
+              "id": "556",
+              "name": "Hal m 1.0101",
+              "updatedAt": "2016-10-11"
+            }
+          ],
+          "officialUrl": "https://allergen.org/viewallergen.php?aid=348",
+          "updatedAt": "2019-08-27"
+        },
+        {
+          "allergenId": "354",
+          "name": "Hel as 1",
+          "biochemicalName": "Tropomyosin",
+          "molecularMass": "36 kDa",
+          "sourceSpecies": "Helix aspersa [Cornu aspersum]",
+          "commonName": "Brown garden snail",
+          "exposure": "food",
+          "allergenicity": "Both natural and recombinant purified Hel as 1 were recognized by IgE in 4 of 22 (18%) sera of patients with positive skin prick test and IgE to brown garden snail.",
+          "allergenicityReferences": [
+            "12065908"
+          ],
+          "isoallergens": [
+            {
+              "id": "562",
+              "name": "Hel as 1.0101",
+              "nucleotideAccession": "Y14855",
+              "proteinAccession": "CAB3804",
+              "uniprotAccession": "O97192",
+              "updatedAt": "2016-10-11"
+            }
+          ],
+          "officialUrl": "https://allergen.org/viewallergen.php?aid=354",
+          "updatedAt": "2019-08-27"
+        }
+      ]
+    },
+    {
+      "allergen": "pine-nut",
+      "code": 19,
+      "proteins": [
+        {
+          "allergenId": "842",
+          "name": "Pin p 1",
+          "biochemicalName": "2S albumin",
+          "molecularMass": "6 kDa (reducing) and 15 kDa (non-reducing)",
+          "sourceSpecies": "Pinus pinea",
+          "commonName": "Stone pine",
+          "exposure": "food",
+          "allergenicity": "6 out of 8 pine nut-allergic patients tested positive for IgE binding using IgE Immunoblot and IgE ELISA. 3 out of 4 patients tested positive for basophil activation test.",
+          "allergenicityReferences": [
+            "27211622"
+          ],
+          "isoallergens": [
+            {
+              "id": "1246",
+              "name": "Pin p 1.0101",
+              "allergenicity": "6 out of 8 pine nut-allergic patients tested positive for IgE binding using IgE Immunoblot and IgE ELISA. 3 out of 4 patients tested positive for basophil activation test.",
+              "allergenicityReferences": [
+                "27211622"
+              ],
+              "nucleotideAccession": "LN876267",
+              "proteinAccession": "CTQ87571.1",
+              "uniprotAccession": "A0A0K3AVY3",
+              "updatedAt": "2021-06-23"
+            }
+          ],
+          "officialUrl": "https://allergen.org/viewallergen.php?aid=842",
+          "updatedAt": "2021-06-23"
+        }
+      ]
+    }
+  ]
+}

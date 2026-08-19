@@ -1,0 +1,45 @@
+export const MENUGEN_XML_FIXTURE = `<?xml version="1.0" encoding="UTF-8"?>
+<response>
+  <header>
+    <result_Code>200</result_Code>
+    <result_Msg>정상 처리되었습니다.</result_Msg>
+  </header>
+  <body>
+    <items>
+      <item>
+        <fd_Code>FD-FIXTURE-001</fd_Code>
+        <upper_Fd_Grupp_Nm>부식</upper_Fd_Grupp_Nm>
+        <fd_Grupp_Nm>전류</fd_Grupp_Nm>
+        <fd_Nm>해물파전</fd_Nm>
+        <fd_Wght>220</fd_Wght>
+        <food_Cnt>7</food_Cnt>
+        <food_List>
+          <food><food_Code>F-001</food_Code><food_Nm>밀가루</food_Nm><food_Wght>80</food_Wght><allrgy_Info>밀</allrgy_Info></food>
+          <food><food_Code>F-002</food_Code><food_Nm>달걀</food_Nm><food_Wght>30</food_Wght><allrgy_Info>난류</allrgy_Info></food>
+          <food><food_Code>F-003</food_Code><food_Nm>오징어</food_Nm><food_Wght>35</food_Wght><allrgy_Info>오징어</allrgy_Info></food>
+          <food><food_Code>F-004</food_Code><food_Nm>새우</food_Nm><food_Wght>20</food_Wght><allrgy_Info>새우</allrgy_Info></food>
+          <food><food_Code>F-005</food_Code><food_Nm>실파</food_Nm><food_Wght>35</food_Wght><allrgy_Info></allrgy_Info></food>
+          <food><food_Code>F-006</food_Code><food_Nm>간장</food_Nm><food_Wght>10</food_Wght><allrgy_Info>대두, 밀</allrgy_Info></food>
+          <food><food_Code>F-007</food_Code><food_Nm>식용유</food_Nm><food_Wght>10</food_Wght><allrgy_Info></allrgy_Info></food>
+        </food_List>
+      </item>
+      <item>
+        <fd_Code>FD-FIXTURE-002</fd_Code>
+        <upper_Fd_Grupp_Nm>부식</upper_Fd_Grupp_Nm>
+        <fd_Grupp_Nm>찌개류</fd_Grupp_Nm>
+        <fd_Nm>된장찌개</fd_Nm>
+        <fd_Wght>300</fd_Wght>
+        <food_Cnt>4</food_Cnt>
+        <food_List>
+          <food><food_Code>F-010</food_Code><food_Nm>된장</food_Nm><food_Wght>25</food_Wght><allrgy_Info>대두</allrgy_Info></food>
+          <food><food_Code>F-011</food_Code><food_Nm>두부</food_Nm><food_Wght>60</food_Wght><allrgy_Info>대두</allrgy_Info></food>
+          <food><food_Code>F-012</food_Code><food_Nm>애호박</food_Nm><food_Wght>40</food_Wght></food>
+          <food><food_Code>F-013</food_Code><food_Nm>바지락</food_Nm><food_Wght>35</food_Wght><allrgy_Info>조개류</allrgy_Info></food>
+        </food_List>
+      </item>
+    </items>
+    <numOfRows>10</numOfRows>
+    <pageNo>1</pageNo>
+    <totalCount>2</totalCount>
+  </body>
+</response>`;
