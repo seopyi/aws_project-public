@@ -1,8 +1,10 @@
-import { ALLERGEN_BY_CODE, ALLERGEN_BY_ID, ALLERGEN_TAXONOMY, allergensMentionedIn } from "@/data/allergens";
+import { ALLERGEN_BY_ID, ALLERGEN_TAXONOMY, allergensMentionedIn } from "@/data/allergens";
 import { DISH_KNOWLEDGE, findDishKnowledge } from "@/data/dish-knowledge";
 import { INGREDIENT_DB, findIngredientKnowledge } from "@/data/ingredient-db";
+import { menuGenIngredientAllergens } from "@/lib/allergen-reference";
+import { lookupStoredIngredientEvidence } from "@/lib/db/allergen-reference-repository";
 import { lookupC002 } from "@/lib/integrations/mfds-c002";
-import { lookupMenuGen, type MenuGenIngredient } from "@/lib/integrations/rda-menugen";
+import { lookupMenuGen } from "@/lib/integrations/rda-menugen";
 import { lookupIuisDetails } from "@/lib/integrations/who-iuis";
 import type { DataModeOverride } from "@/lib/integrations/common";
 import type { Allergen, AllergenAnalysis, AllergenEvidence, AllergenFinding, DataSourceStatus } from "@/lib/types";
@@ -23,21 +25,12 @@ function scoreFinding(evidence: AllergenEvidence[]): number {
   return Math.min(.98, max + Math.max(0, sourceCount - 1) * .04);
 }
 
-function menuGenAllergens(ingredient: MenuGenIngredient): Allergen[] {
-  const found = new Set(allergensMentionedIn(`${ingredient.name} ${ingredient.allergenInfo ?? ""}`));
-  for (const match of ingredient.allergenInfo?.matchAll(/(?:^|\D)(1[0-9]|[1-9])(?:\D|$)/g) ?? []) {
-    const taxon = ALLERGEN_BY_CODE.get(Number(match[1]));
-    if (taxon) found.add(taxon.id);
-  }
-  return [...found];
-}
-
 export async function analyzeAllergens(dishName: string, ingredients: string[], modeOverride?: DataModeOverride): Promise<AllergenAnalysis> {
   const evidenceMap = new Map<Allergen, AllergenEvidence[]>();
 
   for (const ingredient of ingredients) {
     for (const allergen of allergensMentionedIn(ingredient)) {
-      addEvidence(evidenceMap, allergen, { source: "vlm", label: "메뉴판 정보", detail: `VLM 추정 재료: ${ingredient}`, confidence: .66 });
+      addEvidence(evidenceMap, allergen, { source: "menu", label: "연결 메뉴 데이터", detail: `연결된 자료의 명시 재료: ${ingredient}`, confidence: .9 });
     }
     const knowledge = findIngredientKnowledge(ingredient);
     if (knowledge) for (const item of knowledge.allergens) {
@@ -51,10 +44,24 @@ export async function analyzeAllergens(dishName: string, ingredients: string[], 
   }
 
   const c002Terms = [...new Set([...ingredients.map((item) => findIngredientKnowledge(item)?.name ?? item), dishName])].slice(0, 4);
-  const [menuGen, c002] = await Promise.all([lookupMenuGen(dishName, modeOverride), lookupC002(c002Terms, modeOverride)]);
+  const [storedEvidence, menuGen, c002] = await Promise.all([
+    lookupStoredIngredientEvidence(ingredients),
+    lookupMenuGen(dishName, modeOverride),
+    lookupC002(c002Terms, modeOverride),
+  ]);
+
+  for (const item of storedEvidence) {
+    addEvidence(evidenceMap, item.allergen, {
+      source: item.source,
+      label: item.source === "rda-menugen" ? "DB 메뉴젠 재료 매핑" : "DB 식약처 C002 재료 매핑",
+      detail: item.detail,
+      confidence: item.confidence,
+      observedAt: item.observedAt,
+    });
+  }
 
   for (const dish of menuGen.dishes) for (const ingredient of dish.ingredients) {
-    for (const allergen of menuGenAllergens(ingredient)) {
+    for (const allergen of menuGenIngredientAllergens(ingredient)) {
       const quantity = ingredient.weightGrams === undefined ? "" : ` ${ingredient.weightGrams}g`;
       const allergenLabel = ingredient.allergenInfo ? ` · 알레르기 정보: ${ingredient.allergenInfo}` : "";
       addEvidence(evidenceMap, allergen, {

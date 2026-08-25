@@ -1,10 +1,20 @@
 import type { MenuItem, RuntimeState } from "@/lib/types";
+import { curatedDishKnowledge } from "@/lib/dish-knowledge";
+import { franchiseMenuItems } from "@/lib/franchise-allergen-catalog";
+import { POPULAR_DISH_KNOWLEDGE } from "@/data/popular-dish-guides";
 
 export const STORE = {
   id: "seoul-table",
   name: "홍길동 식당",
   nameEn: "Seoul Table",
   address: "서울 종로구 인사동길 12",
+};
+
+const sampleProvenance = {
+  source: "curated-demo" as const,
+  label: "관광지역 표본 데모 DB",
+  dataAsOf: "2026-08-18",
+  note: "발표용으로 선별·검수한 표본이며 전국 식당 데이터가 아닙니다.",
 };
 
 export const seedMenus: MenuItem[] = [
@@ -25,6 +35,23 @@ export const seedMenus: MenuItem[] = [
       { name: "고춧가루", nameEn: "Chili flakes" },
     ],
     crossContact: [],
+    provenance: sampleProvenance,
+    cultureGuide: {
+      taste: { ko: "새콤하고 얼큰하며 발효 김치의 깊은 감칠맛", en: "Tangy, spicy, and deeply savory from fermented kimchi" },
+      texture: { ko: "부드러운 두부와 푹 익은 김치", en: "Soft tofu with tender, simmered kimchi" },
+      similarTo: { ko: "매콤하고 진한 사워크라우트 스튜", en: "A spicy, richer sauerkraut-style stew" },
+      similarToByRegion: {
+        us: { ko: "새콤한 사워크라우트에 고추와 돼지고기를 넣어 끓인 진한 스튜", en: "A tangy sauerkraut stew made richer with chili and pork" },
+        jp: { ko: "돼지김치를 국물 있게 오래 끓인 맛", en: "Like buta-kimchi simmered into a hearty soup", ja: "豚キムチを汁物にして、じっくり煮込んだような味" },
+        cn: { ko: "동북식 산채 돼지고기 탕보다 더 맵고 발효 향이 진한 느낌", en: "Like a spicier, more fermented suancai pork stew", zh: "像更辣、发酵味更浓的酸菜炖猪肉" },
+      },
+      howToEat: [
+        { ko: "밥에 국물을 조금씩 얹어 먹어요.", en: "Spoon a little stew over rice as you eat." },
+        { ko: "반찬을 번갈아 곁들이면 매운맛이 부드러워져요.", en: "Alternate with side dishes to balance the heat." },
+      ],
+      pairing: { ko: "흰쌀밥과 달걀말이", en: "Steamed rice and rolled omelet" },
+      orderTip: { ko: "오래 익은 김치일수록 신맛이 강할 수 있어요.", en: "Well-fermented kimchi can taste noticeably sour." },
+    },
     verifiedBy: "홍길동 사장님",
     verifiedAt: "2026-08-18T03:20:00.000Z",
   },
@@ -44,10 +71,29 @@ export const seedMenus: MenuItem[] = [
       { name: "애호박", nameEn: "Zucchini" },
     ],
     crossContact: [],
+    provenance: sampleProvenance,
+    cultureGuide: {
+      taste: { ko: "짭짤하고 구수한 발효 콩의 감칠맛", en: "Earthy, salty, and savory from fermented soybean paste" },
+      texture: { ko: "부드러운 두부와 아삭한 채소", en: "Soft tofu with lightly crisp vegetables" },
+      similarTo: { ko: "일본 미소시루보다 더 진하고 건더기가 많은 스튜", en: "A thicker, heartier cousin of Japanese miso soup" },
+      similarToByRegion: {
+        us: { ko: "짭짤한 발효 콩으로 만든 건더기 많은 빈 스튜", en: "A hearty fermented-bean stew, deeper and saltier than bean soup" },
+        jp: { ko: "미소시루보다 훨씬 진하고 건더기가 많은 찌개", en: "A thicker, more ingredient-packed version of miso soup", ja: "味噌汁よりずっと濃く、具だくさんの煮込み料理" },
+        cn: { ko: "황두장 향이 나는 진한 두부 채소 탕", en: "A thick tofu-and-vegetable soup with fermented soybean paste", zh: "像加入黄豆酱的浓郁豆腐蔬菜汤" },
+      },
+      howToEat: [
+        { ko: "밥 한 숟갈과 찌개 한 숟갈을 번갈아 먹어요.", en: "Alternate spoonfuls of rice and stew." },
+        { ko: "찌개는 보통 함께 나눠 먹으니 개인 그릇에 덜어도 좋아요.", en: "It is often shared, so feel free to ladle it into your bowl." },
+      ],
+      pairing: { ko: "흰쌀밥과 구운 생선", en: "Steamed rice and grilled fish" },
+      orderTip: { ko: "채식이라면 멸치·고기 육수 사용 여부를 물어보세요.", en: "Vegetarians should ask whether anchovy or meat stock is used." },
+    },
     verificationClaim: {
       key: "anchovy-broth",
       questionKo: "된장찌개에 멸치 육수를 사용하시나요?",
       questionEn: "Does the soybean paste stew use anchovy broth?",
+      questionJa: "テンジャンチゲに煮干しだしを使っていますか？",
+      questionZh: "大酱汤使用小鱼干高汤吗？",
       ingredientIfYes: { name: "멸치 육수", nameEn: "Anchovy broth", violates: ["vegetarian", "vegan"] },
     },
   },
@@ -67,6 +113,22 @@ export const seedMenus: MenuItem[] = [
       { name: "참기름", nameEn: "Sesame oil" },
     ],
     crossContact: [],
+    provenance: sampleProvenance,
+    cultureGuide: {
+      taste: { ko: "달콤하고 짭짤한 간장 양념의 감칠맛", en: "Sweet, salty, and savory soy-based marinade" },
+      texture: { ko: "얇고 부드러운 소고기와 촉촉한 양파", en: "Thin, tender beef with juicy onions" },
+      similarTo: { ko: "일본 규동의 고기나 달콤한 바비큐 비프", en: "Similar to gyudon beef or sweet barbecue beef" },
+      similarToByRegion: {
+        us: { ko: "간장과 설탕으로 재운 부드러운 바비큐 비프", en: "Tender barbecue beef in a sweet soy marinade" },
+        jp: { ko: "규동의 달콤한 소고기와 야키니쿠의 중간", en: "Between sweet gyudon beef and yakiniku", ja: "甘めの牛丼の具と焼肉の中間のような味" },
+        cn: { ko: "달콤한 간장 양념의 얇은 구운 소고기", en: "Thin grilled beef with a sweet soy glaze", zh: "像用偏甜酱油腌制的薄片烤牛肉" },
+      },
+      howToEat: [
+        { ko: "고기와 양파를 밥 위에 함께 올려 먹어요.", en: "Place the beef and onions over rice." },
+        { ko: "상추가 나오면 고기와 마늘을 싸서 한입에 먹어요.", en: "If lettuce is served, wrap beef and garlic into one bite." },
+      ],
+      pairing: { ko: "흰쌀밥과 상추쌈", en: "Steamed rice and lettuce wraps" },
+    },
     verifiedBy: "홍길동 사장님",
     verifiedAt: "2026-08-18T03:20:00.000Z",
   },
@@ -87,6 +149,23 @@ export const seedMenus: MenuItem[] = [
       { name: "밀가루", nameEn: "Flour", allergens: ["wheat"] },
     ],
     crossContact: ["같은 팬에서 다른 전을 조리합니다"],
+    provenance: sampleProvenance,
+    cultureGuide: {
+      taste: { ko: "담백한 반죽에 해산물의 짭짤한 감칠맛", en: "Mild batter with briny, savory seafood" },
+      texture: { ko: "가장자리는 바삭하고 가운데는 쫀득해요", en: "Crisp edges with a chewy, tender center" },
+      similarTo: { ko: "해산물을 넣은 두꺼운 파전 또는 짭짤한 팬케이크", en: "A thick scallion pancake filled with seafood" },
+      similarToByRegion: {
+        us: { ko: "가장자리가 바삭한 두꺼운 해산물 스캘리언 팬케이크", en: "A thick seafood scallion pancake with crisp, fritter-like edges" },
+        jp: { ko: "오코노미야키보다 얇고 파가 많은 바삭한 해산물 전", en: "A thinner, scallion-heavy seafood pancake compared with okonomiyaki", ja: "お好み焼きより薄く、ねぎが多い、縁の香ばしい海鮮チヂミ" },
+        cn: { ko: "해산물을 넣은 두껍고 바삭한 총유빙", en: "A thicker, crisp scallion pancake filled with seafood", zh: "像加入海鲜、更加厚实酥脆的葱油饼" },
+      },
+      howToEat: [
+        { ko: "젓가락으로 한 조각씩 떼어 간장에 살짝 찍어요.", en: "Tear off a piece with chopsticks and lightly dip it in soy sauce." },
+        { ko: "여럿이 가운데 놓고 나눠 먹는 메뉴예요.", en: "It is usually placed in the center and shared." },
+      ],
+      pairing: { ko: "막걸리와 양파 간장", en: "Makgeolli and onion soy dipping sauce" },
+      orderTip: { ko: "보통 2~3명이 나눠 먹기 좋은 크기예요.", en: "One order is commonly shared by two or three people." },
+    },
     verifiedBy: "홍길동 사장님",
     verifiedAt: "2026-08-18T03:20:00.000Z",
   },
@@ -107,6 +186,23 @@ export const seedMenus: MenuItem[] = [
       { name: "소고기", nameEn: "Beef", allergens: ["beef"], violates: ["vegetarian", "vegan", "no-beef"] },
     ],
     crossContact: [],
+    provenance: sampleProvenance,
+    cultureGuide: {
+      taste: { ko: "고소한 나물과 매콤달콤한 고추장", en: "Nutty vegetables with sweet-spicy gochujang" },
+      texture: { ko: "부드러운 밥에 여러 나물의 식감이 섞여요", en: "Soft rice with varied textures from seasoned vegetables" },
+      similarTo: { ko: "여러 토핑을 한 그릇에 섞는 라이스 볼", en: "A mixed rice bowl with many seasoned toppings" },
+      similarToByRegion: {
+        us: { ko: "여러 토핑과 매콤한 소스를 섞는 커스터마이즈 라이스 볼", en: "A customizable grain bowl mixed with vegetables and a spicy sauce" },
+        jp: { ko: "여러 반찬을 올린 돈부리를 소스와 함께 전부 비벼 먹는 느낌", en: "Like mixing a loaded donburi completely with sauce", ja: "具だくさんの丼を、たれと一緒に全体を混ぜて食べる感じ" },
+        cn: { ko: "여러 가지 반찬과 밥을 매콤한 장과 함께 비비는 반판", en: "Rice and assorted seasoned vegetables mixed with a spicy paste", zh: "像把多种拌菜、米饭和辣酱一起拌匀的拌饭" },
+      },
+      howToEat: [
+        { ko: "고추장은 처음부터 전부 넣지 말고 조금씩 넣어요.", en: "Add gochujang gradually instead of all at once." },
+        { ko: "숟가락으로 밥과 나물을 색이 고르게 될 때까지 비벼요.", en: "Mix rice and toppings with a spoon until evenly coated." },
+      ],
+      pairing: { ko: "된장국과 김치", en: "Soybean paste soup and kimchi" },
+      orderTip: { ko: "채식이라면 고기와 달걀을 빼달라고 요청할 수 있어요.", en: "Vegetarians can ask to omit the beef and egg." },
+    },
     verifiedBy: "홍길동 사장님",
     verifiedAt: "2026-08-18T03:20:00.000Z",
   },
@@ -125,16 +221,41 @@ export const seedMenus: MenuItem[] = [
       { name: "고추장", nameEn: "Gochujang", allergens: ["soy", "wheat"] },
     ],
     crossContact: ["어묵과 같은 조리 도구를 사용할 수 있습니다"],
+    provenance: sampleProvenance,
+    cultureGuide: {
+      taste: { ko: "매콤달콤하고 고추장의 진한 감칠맛", en: "Sweet, spicy, and richly savory from gochujang" },
+      texture: { ko: "쌀떡은 쫄깃하고 소스는 걸쭉해요", en: "Chewy rice cakes in a thick sauce" },
+      similarTo: { ko: "아주 쫄깃한 뇨키를 매콤달콤한 소스에 조린 느낌", en: "Like extra-chewy gnocchi in a sweet-spicy sauce" },
+      similarToByRegion: {
+        us: { ko: "아주 쫄깃한 뇨키를 달고 매운 칠리 소스에 버무린 느낌", en: "Extra-chewy gnocchi coated in a sweet, hot chili sauce" },
+        jp: { ko: "떡을 매콤달콤하고 진한 소스에 조린 느낌", en: "Chewy mochi-like rice cakes in a thick sweet-spicy sauce", ja: "もちに近い弾力のある餅を、濃い甘辛だれで煮たような料理" },
+        cn: { ko: "아주 쫄깃한 녠가오에 진한 달콤매콤 소스를 입힌 느낌", en: "Very chewy rice cakes coated in a thick sweet-spicy sauce", zh: "像把很有嚼劲的年糕裹上浓郁甜辣酱" },
+      },
+      howToEat: [
+        { ko: "떡과 어묵을 포크나 젓가락으로 함께 먹어요.", en: "Pick up rice cake and fish cake with a fork or chopsticks." },
+        { ko: "튀김이 있으면 남은 소스에 찍어 먹어요.", en: "Dip fried snacks into the remaining sauce." },
+      ],
+      pairing: { ko: "튀김과 김밥", en: "Korean fried snacks and gimbap" },
+      orderTip: { ko: "한국의 보통맛도 맵게 느껴질 수 있어 순한맛을 확인하세요.", en: "Even regular spice can feel hot, so ask if a mild option is available." },
+    },
     verificationClaim: {
       key: "fish-cake",
       questionKo: "떡볶이 양념이나 육수에 어묵 성분이 들어가나요?",
       questionEn: "Does the tteokbokki sauce or broth contain fish cake?",
+      questionJa: "トッポッキのたれやスープに練り物の成分が入っていますか？",
+      questionZh: "炒年糕的酱汁或汤底中含鱼糕成分吗？",
       ingredientIfYes: { name: "어묵", nameEn: "Fish cake", violates: ["vegetarian", "vegan"] },
     },
   },
 ];
 
 export const createSeedState = (): RuntimeState => ({
-  menus: structuredClone(seedMenus),
+  menus: structuredClone([...seedMenus, ...franchiseMenuItems()]),
   questions: [],
+  placeReports: [],
+  dishKnowledge: [
+    ...seedMenus.map((menu) => curatedDishKnowledge(menu, sampleProvenance.dataAsOf)),
+    ...structuredClone(POPULAR_DISH_KNOWLEDGE),
+  ],
+  scanObservations: [],
 });

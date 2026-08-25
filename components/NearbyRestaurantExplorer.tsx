@@ -1,26 +1,30 @@
 "use client";
 
-import { FormEvent, useEffect, useMemo, useRef, useState } from "react";
+import { FormEvent, PointerEvent as ReactPointerEvent, useCallback, useEffect, useMemo, useRef, useState } from "react";
+import { useI18n } from "@/components/I18nProvider";
+import { PlaceAnswerHistory } from "@/components/PlaceAnswerHistory";
+import { StaffCommunicationCard } from "@/components/StaffCommunicationCard";
 import { ALLERGEN_BY_ID } from "@/data/allergens";
 import { FOOD_ALLERGEN_BY_ID } from "@/data/food-allergens";
-import type { Profile } from "@/lib/types";
-import type { KakaoPlace, RestaurantRecommendation, RestaurantRecommendationResponse } from "@/lib/restaurant-types";
+import { RISK_LEVEL_META, allergenLabelKo, assessPlaceRisk, dietLabelKo, type PlaceRiskAssessment } from "@/lib/cuisine-risk";
+import type { TranslationKey } from "@/lib/i18n";
+import { buildPlaceCommunication } from "@/lib/menu-experience";
+import type { AppLanguage, MenuDisclosureSourceType, Profile } from "@/lib/types";
+import type { KakaoPlace, RestaurantRecommendation, RestaurantRecommendationResponse, SeoulTourismMenuPreview } from "@/lib/restaurant-types";
 
-type DemoMode = "fixture" | "live";
 type Coordinates = { latitude: number; longitude: number };
+type ListSheetSnap = "collapsed" | "peek" | "expanded";
 
 type KakaoPosition = object;
-type KakaoMapInstance = { panTo(position: KakaoPosition): void; setBounds(bounds: object): void; relayout(): void };
+type KakaoMapInstance = { panTo(position: KakaoPosition): void; relayout(): void };
 type KakaoMarkerInstance = { setMap(map: KakaoMapInstance | null): void };
-type KakaoOverlayInstance = { setMap(map: KakaoMapInstance | null): void };
-type KakaoBoundsInstance = { extend(position: KakaoPosition): void };
+type KakaoOverlayInstance = { setMap(map: KakaoMapInstance | null): void; setZIndex(zIndex: number): void };
 type KakaoMapsApi = {
   load(callback: () => void): void;
   LatLng: new (latitude: number, longitude: number) => KakaoPosition;
   Map: new (element: HTMLElement, options: { center: KakaoPosition; level: number }) => KakaoMapInstance;
   Marker: new (options: { map: KakaoMapInstance; position: KakaoPosition; title: string; clickable?: boolean }) => KakaoMarkerInstance;
   CustomOverlay: new (options: { map: KakaoMapInstance; position: KakaoPosition; content: HTMLElement; xAnchor: number; yAnchor: number; zIndex: number }) => KakaoOverlayInstance;
-  LatLngBounds: new () => KakaoBoundsInstance;
   event: { addListener(target: object, event: string, listener: () => void): void };
 };
 
@@ -31,17 +35,23 @@ declare global {
 const DEFAULT_COORDINATES: Coordinates = { latitude: 37.497942, longitude: 127.027621 };
 let kakaoScriptPromise: Promise<KakaoMapsApi> | undefined;
 
-function loadKakaoMaps(javascriptKey: string): Promise<KakaoMapsApi> {
+function loadKakaoMaps(javascriptKey: string, errorMessage: string): Promise<KakaoMapsApi> {
   if (window.kakao?.maps) return new Promise((resolve) => window.kakao!.maps.load(() => resolve(window.kakao!.maps)));
   if (kakaoScriptPromise) return kakaoScriptPromise;
   kakaoScriptPromise = new Promise((resolve, reject) => {
     const script = document.createElement("script");
     script.src = `https://dapi.kakao.com/v2/maps/sdk.js?appkey=${encodeURIComponent(javascriptKey)}&autoload=false`;
     script.async = true;
-    script.onload = () => window.kakao?.maps.load(() => resolve(window.kakao!.maps));
-    script.onerror = () => reject(new Error("카카오 지도 스크립트를 불러오지 못했습니다."));
+    // 카카오맵 서비스가 꺼져 있거나 도메인이 미등록이면 sdk.js 대신 오류 JSON이 내려와 window.kakao가 비어 있다.
+    script.onload = () => {
+      if (!window.kakao?.maps) { reject(new Error(errorMessage)); return; }
+      window.kakao.maps.load(() => resolve(window.kakao!.maps));
+    };
+    script.onerror = () => reject(new Error(errorMessage));
     document.head.appendChild(script);
   });
+  // 실패한 프로미스를 캐시에 남기면 재시도가 영구히 막힌다.
+  kakaoScriptPromise.catch(() => { kakaoScriptPromise = undefined; });
   return kakaoScriptPromise;
 }
 
@@ -49,34 +59,85 @@ function distanceLabel(meters: number) {
   return meters >= 1000 ? `${(meters / 1000).toFixed(1)}km` : `${Math.round(meters)}m`;
 }
 
-function priceLabel(price: number) {
-  return new Intl.NumberFormat("ko-KR").format(price) + "원";
-}
-
 function allergyName(id: string) {
   return ALLERGEN_BY_ID.get(id as Parameters<typeof ALLERGEN_BY_ID.get>[0])?.labelKo ?? id;
 }
 
-function DemoFocusMap({ places, selectedId, onSelect }: { places: KakaoPlace[]; selectedId: string | null; onSelect(id: string): void }) {
-  return <div className="demo-focus-map" aria-label="목데이터 데모 지도">
-    <div className="demo-road horizontal one"/><div className="demo-road horizontal two"/><div className="demo-road vertical one"/><div className="demo-road vertical two"/>
-    <span className="current-location-pin" title="현재 위치"><i/>내 위치</span>
-    {places.map((place, index) => <button
-      className={`demo-place-pin ${selectedId === place.id ? "selected" : ""}`}
-      style={{ left: `${18 + (index % 3) * 30}%`, top: `${22 + (index % 2) * 40}%` }}
-      type="button"
-      onClick={() => onSelect(place.id)}
-      aria-label={`${place.placeName} 지도에서 선택`}
-      key={place.id}
-    ><span>{index + 1}</span><small>{place.placeName}</small></button>)}
-    <span className="map-mode-ribbon">KAKAO PLACE · MOCK MAP</span>
+function localizedPublicMenu(menu: SeoulTourismMenuPreview, language: AppLanguage) {
+  if (language === "en") return { name: menu.nameEn ?? menu.nameKo, description: menu.descriptionEn ?? menu.descriptionKo };
+  if (language === "ja") return { name: menu.nameJa ?? menu.nameEn ?? menu.nameKo, description: menu.descriptionJa ?? menu.descriptionEn ?? menu.descriptionKo };
+  if (language === "zh") return { name: menu.nameZhCn ?? menu.nameZhTw ?? menu.nameEn ?? menu.nameKo, description: menu.descriptionZhCn ?? menu.descriptionZhTw ?? menu.descriptionEn ?? menu.descriptionKo };
+  return { name: menu.nameKo, description: menu.descriptionKo };
+}
+
+type RiskMap = Map<string, PlaceRiskAssessment>;
+
+const riskLabelKeys: Record<PlaceRiskAssessment["level"], TranslationKey> = {
+  "few-checks": "nearby.risk.few",
+  "many-checks": "nearby.risk.many",
+  "avoid-suggested": "nearby.risk.avoid",
+};
+
+const riskHelperKeys: Record<PlaceRiskAssessment["level"], TranslationKey> = {
+  "few-checks": "nearby.risk.fewHelp",
+  "many-checks": "nearby.risk.manyHelp",
+  "avoid-suggested": "nearby.risk.avoidHelp",
+};
+
+type RestaurantBasis = {
+  kind: "official" | "provided" | "menu-known" | "ai";
+  icon: string;
+  titleKey: TranslationKey;
+  bodyKey: TranslationKey;
+};
+
+function isOfficialDisclosureType(sourceType: MenuDisclosureSourceType) {
+  return sourceType === "official-url"
+    || sourceType === "official-capture"
+    || sourceType === "official-provided-workbook";
+}
+
+function restaurantBasis(recommendation: RestaurantRecommendation): RestaurantBasis {
+  if (recommendation.evidence.level === "restaurant-verified" || recommendation.evidence.level === "official-brand") {
+    return { kind: "official", icon: "✓", titleKey: "nearby.evidenceGuideOfficial", bodyKey: "nearby.evidenceBasisOfficialBody" };
+  }
+  if (recommendation.evidence.level === "brand-reference-unverified") {
+    return { kind: "provided", icon: "DB", titleKey: "nearby.evidenceGuideProvided", bodyKey: "nearby.evidenceBasisProvidedBody" };
+  }
+  if (recommendation.linkStatus === "seoul-tourism-exact" || recommendation.linkStatus === "kakao-place-id") {
+    return { kind: "menu-known", icon: "≡", titleKey: "nearby.evidenceGuidePublic", bodyKey: "nearby.evidenceBasisMenuBody" };
+  }
+  return { kind: "ai", icon: "AI", titleKey: "nearby.evidenceGuideReference", bodyKey: "nearby.evidenceBasisAiBody" };
+}
+
+function RiskLegend() {
+  const { t } = useI18n();
+  return <div className="risk-legend" aria-label={t("nearby.pinLegend")}>
+    {(Object.keys(RISK_LEVEL_META) as (keyof typeof RISK_LEVEL_META)[]).map((level) => <span className={level} key={level}><i>{RISK_LEVEL_META[level].icon}</i>{t(riskLabelKeys[level])}</span>)}
+    <small>{t("nearby.legendHelp")}</small>
   </div>;
 }
 
-function LiveKakaoMap({ places, selectedId, center, onSelect }: { places: KakaoPlace[]; selectedId: string | null; center: Coordinates; onSelect(id: string): void }) {
+function EvidenceGuide() {
+  const { t } = useI18n();
+  return <aside className="restaurant-evidence-guide" aria-label={t("nearby.evidenceGuideTitle")}>
+    <strong>{t("nearby.evidenceGuideTitle")}</strong>
+    <div>
+      <span className="official"><i>✓</i>{t("nearby.evidenceGuideOfficial")}</span>
+      <span className="provided"><i>DB</i>{t("nearby.evidenceGuideProvided")}</span>
+      <span className="menu-known"><i>≡</i>{t("nearby.evidenceGuidePublic")}</span>
+      <span className="ai"><i>AI</i>{t("nearby.evidenceGuideReference")}</span>
+    </div>
+    <small>{t("nearby.evidenceGuideDisclaimer")}</small>
+  </aside>;
+}
+
+function LiveKakaoMap({ places, risks, selectedId, center, onSelect }: { places: KakaoPlace[]; risks: RiskMap; selectedId: string | null; center: Coordinates; onSelect(id: string): void }) {
+  const { t } = useI18n();
   const mapElement = useRef<HTMLDivElement>(null);
   const [api, setApi] = useState<KakaoMapsApi | null>(null);
   const [status, setStatus] = useState<"loading" | "ready" | "unconfigured" | "error">("loading");
+  const [errorReason, setErrorReason] = useState("");
 
   useEffect(() => {
     let active = true;
@@ -87,89 +148,142 @@ function LiveKakaoMap({ places, selectedId, center, onSelect }: { places: KakaoP
           if (active) setStatus("unconfigured");
           return;
         }
-        const maps = await loadKakaoMaps(config.javascriptKey);
+        const maps = await loadKakaoMaps(config.javascriptKey, t("nearby.mapErrorBody"));
         if (active) { setApi(maps); setStatus("ready"); }
       })
-      .catch(() => { if (active) setStatus("error"); });
+      .catch((cause: unknown) => {
+        if (!active) return;
+        setErrorReason(cause instanceof Error ? cause.message : "");
+        setStatus("error");
+      });
     return () => { active = false; };
   }, []);
+
+  const mapInstance = useRef<KakaoMapInstance | null>(null);
+  const pins = useRef(new Map<string, { pin: HTMLButtonElement; overlay: KakaoOverlayInstance; position: KakaoPosition }>());
+  // 지도가 화면 위에 고정돼 있으므로 선택할 때마다 지도를 다시 만들면 매번 깜빡인다. 콜백은 ref로 넘겨 생성 효과에서 뺀다.
+  const selectHandler = useRef(onSelect);
+  useEffect(() => { selectHandler.current = onSelect; }, [onSelect]);
 
   useEffect(() => {
     if (!api || !mapElement.current || places.length === 0) return;
     mapElement.current.replaceChildren();
-    const selected = places.find((place) => place.id === selectedId) ?? places[0];
-    const selectedPosition = new api.LatLng(selected.latitude, selected.longitude);
-    const map = new api.Map(mapElement.current, { center: selectedPosition, level: 4 });
-    const markers: KakaoMarkerInstance[] = [];
-    const bounds = new api.LatLngBounds();
+    const map = new api.Map(mapElement.current, { center: new api.LatLng(places[0].latitude, places[0].longitude), level: 4 });
+    mapInstance.current = map;
+    const markers: KakaoMarkerInstance[] = [new api.Marker({ map, position: new api.LatLng(center.latitude, center.longitude), title: t("nearby.currentLocation") })];
 
-    const currentPosition = new api.LatLng(center.latitude, center.longitude);
-    bounds.extend(currentPosition);
-    markers.push(new api.Marker({ map, position: currentPosition, title: "현재 위치" }));
-
+    // 기본 마커 대신 커스텀 오버레이를 쓰는 이유는 확인 항목 등급을 핀 자체에 색으로 얹기 위해서다.
+    const created = new Map<string, { pin: HTMLButtonElement; overlay: KakaoOverlayInstance; position: KakaoPosition }>();
     for (const place of places) {
       const position = new api.LatLng(place.latitude, place.longitude);
-      bounds.extend(position);
-      const marker = new api.Marker({ map, position, title: place.placeName, clickable: true });
-      api.event.addListener(marker, "click", () => onSelect(place.id));
-      markers.push(marker);
+      const risk = risks.get(place.id);
+      const meta = risk ? RISK_LEVEL_META[risk.level] : undefined;
+      const pin = document.createElement("button");
+      pin.type = "button";
+      pin.className = `kakao-risk-pin ${risk?.level ?? "unknown"}`;
+      pin.setAttribute("aria-label", `${place.placeName}${meta ? ` · ${t(riskLabelKeys[risk!.level])}` : ""}`);
+      const icon = document.createElement("i");
+      icon.textContent = meta?.icon ?? "?";
+      const name = document.createElement("small");
+      name.textContent = place.placeName;
+      pin.append(icon, name);
+      pin.addEventListener("click", () => selectHandler.current(place.id));
+      created.set(place.id, { pin, overlay: new api.CustomOverlay({ map, position, content: pin, xAnchor: .5, yAnchor: 1, zIndex: 4 }), position });
     }
+    pins.current = created;
 
-    const label = document.createElement("div");
-    label.className = "kakao-active-label";
-    label.textContent = selected.placeName;
-    const overlay = new api.CustomOverlay({ map, position: selectedPosition, content: label, xAnchor: .5, yAnchor: 1.65, zIndex: 5 });
-    map.panTo(selectedPosition);
     window.setTimeout(() => map.relayout(), 0);
-    return () => { markers.forEach((marker) => marker.setMap(null)); overlay.setMap(null); };
-  }, [api, center.latitude, center.longitude, onSelect, places, selectedId]);
+    return () => {
+      markers.forEach((marker) => marker.setMap(null));
+      created.forEach(({ overlay }) => overlay.setMap(null));
+      pins.current = new Map();
+      mapInstance.current = null;
+    };
+  }, [api, center.latitude, center.longitude, places, risks]);
 
-  if (status === "unconfigured") return <div className="map-unavailable"><span>🗺️</span><strong>실제 카카오 지도를 표시하려면 JavaScript 키가 필요해요.</strong><p>식당 목록의 ‘카카오맵에서 보기’는 계속 사용할 수 있습니다.</p></div>;
-  if (status === "error") return <div className="map-unavailable error"><span>!</span><strong>카카오 지도를 불러오지 못했어요.</strong><p>등록 도메인과 JavaScript 키를 확인해 주세요.</p></div>;
-  return <div className="live-kakao-map" ref={mapElement} aria-label="카카오 주변 식당 지도">{status === "loading" && <div className="map-loading">카카오 지도를 준비하고 있어요…</div>}</div>;
+  // 선택 반영은 지도를 다시 만들지 않고 핀 상태와 시점만 바꾼다.
+  useEffect(() => {
+    const map = mapInstance.current;
+    const activeId = pins.current.has(selectedId ?? "") ? selectedId : places[0]?.id;
+    if (!map || !activeId) return;
+    pins.current.forEach(({ pin, overlay }, id) => {
+      pin.classList.toggle("selected", id === activeId);
+      overlay.setZIndex(id === activeId ? 8 : 4);
+    });
+    const active = pins.current.get(activeId);
+    if (active) map.panTo(active.position);
+  }, [places, selectedId]);
+
+  if (status === "unconfigured") return <div className="map-unavailable"><span>🗺️</span><strong>{t("nearby.mapKeyTitle")}</strong><p>{t("nearby.mapKeyBody")}</p></div>;
+  if (status === "error") return <div className="map-unavailable error"><span>!</span><strong>{t("nearby.mapErrorTitle")}</strong><p>{errorReason || t("nearby.mapErrorBody")}</p></div>;
+  return <div className="live-kakao-map" ref={mapElement} aria-label={t("nearby.mapAria")}>{status === "loading" && <div className="map-loading">{t("nearby.mapLoading")}</div>}</div>;
 }
 
-function RestaurantMap({ mode, recommendations, selectedId, center, onSelect }: { mode: DemoMode; recommendations: RestaurantRecommendation[]; selectedId: string | null; center: Coordinates; onSelect(id: string): void }) {
-  const places = recommendations.map((recommendation) => recommendation.place);
-  return mode === "fixture"
-    ? <DemoFocusMap places={places} selectedId={selectedId} onSelect={onSelect}/>
-    : <LiveKakaoMap places={places} selectedId={selectedId} center={center} onSelect={onSelect}/>;
+function RestaurantMap({ recommendations, risks, selectedId, center, onSelect }: { recommendations: RestaurantRecommendation[]; risks: RiskMap; selectedId: string | null; center: Coordinates; onSelect(id: string): void }) {
+  // 지도 생성 효과가 매 렌더마다 다시 돌지 않도록 배열 신원을 유지한다.
+  const places = useMemo(() => recommendations.map((recommendation) => recommendation.place), [recommendations]);
+  return <LiveKakaoMap places={places} risks={risks} selectedId={selectedId} center={center} onSelect={onSelect}/>;
 }
 
-export function NearbyRestaurantExplorer({ profile, demoMode, onModeChange, onEditAllergies }: { profile: Profile; demoMode: DemoMode; onModeChange(mode: DemoMode): void; onEditAllergies(): void }) {
-  const [query, setQuery] = useState("우유랑 땅콩 알레르기 있는데 파스타 먹고 싶어");
+export function NearbyRestaurantExplorer({ profile, locationSharingAllowed, onAllowLocationSharing, onEditAllergies }: {
+  profile: Profile;
+  locationSharingAllowed: boolean;
+  onAllowLocationSharing(): void;
+  onEditAllergies(): void;
+}) {
+  const { t, currency, date, language } = useI18n();
+  const [query, setQuery] = useState("");
   const [coordinates, setCoordinates] = useState<Coordinates>(DEFAULT_COORDINATES);
-  const [locationLabel, setLocationLabel] = useState("강남역 데모 위치");
+  const [usingCurrentLocation, setUsingCurrentLocation] = useState(false);
   const [response, setResponse] = useState<RestaurantRecommendationResponse | null>(null);
   const [selectedId, setSelectedId] = useState<string | null>(null);
+  const [datasetRestaurantByPlace, setDatasetRestaurantByPlace] = useState<Record<string, string>>({});
   const [loading, setLoading] = useState(false);
   const [locating, setLocating] = useState(false);
   const [error, setError] = useState("");
+  const [placeCardId, setPlaceCardId] = useState<string | null>(null);
+  const [reportRevision, setReportRevision] = useState(0);
+  // 지도를 고정한 뒤로는 상세를 목록 아래에 이어 붙이지 않고 목록 위에 덮는 서랍으로 띄운다.
+  // 그래서 지도 포커스(selectedId)와 서랍 열림(sheetId)을 분리한다. 검색 직후에는 목록이 가려지면 안 된다.
+  const [sheetId, setSheetId] = useState<string | null>(null);
+  const [listSheetSnap, setListSheetSnap] = useState<ListSheetSnap>("collapsed");
+  const listElement = useRef<HTMLDivElement>(null);
+  const listSheetDragStart = useRef<number | null>(null);
+  const listSheetDidDrag = useRef(false);
 
-  async function search(options?: { mode?: DemoMode; coordinates?: Coordinates; query?: string }) {
-    const activeMode = options?.mode ?? demoMode;
+  async function search(options?: { coordinates?: Coordinates; query?: string; revealResults?: boolean }) {
     const activeCoordinates = options?.coordinates ?? coordinates;
     const activeQuery = options?.query ?? query;
     setLoading(true);
     setError("");
     try {
-      const params = new URLSearchParams({
-        mode: activeMode,
-        query: activeQuery,
-        lat: String(activeCoordinates.latitude),
-        lng: String(activeCoordinates.longitude),
-        allergies: profile.allergies.join(","),
-        foodAllergens: (profile.foodAllergens ?? []).join(","),
+      const apiResponse = await fetch("/api/restaurants/recommend", {
+        method: "POST",
+        cache: "no-store",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          query: activeQuery,
+          latitude: activeCoordinates.latitude,
+          longitude: activeCoordinates.longitude,
+          allergies: profile.allergies,
+          foodAllergens: profile.foodAllergens ?? [],
+        }),
       });
-      const apiResponse = await fetch(`/api/restaurants/recommend?${params.toString()}`, { cache: "no-store" });
       const data = (await apiResponse.json()) as RestaurantRecommendationResponse & { error?: string };
-      if (!apiResponse.ok) throw new Error(data.error ?? "주변 식당을 불러오지 못했습니다.");
+      if (!apiResponse.ok) throw new Error(data.error ?? t("nearby.fetchFailed"));
       setResponse(data);
       setSelectedId(data.recommendations[0]?.place.id ?? null);
+      setDatasetRestaurantByPlace({});
+      setSheetId(null);
+      if (options?.revealResults) setListSheetSnap("peek");
+      listElement.current?.scrollTo({ top: 0 });
     } catch (reason) {
       setResponse(null);
       setSelectedId(null);
-      setError(reason instanceof Error ? reason.message : "주변 식당을 불러오지 못했습니다.");
+      setDatasetRestaurantByPlace({});
+      setSheetId(null);
+      if (options?.revealResults) setListSheetSnap("peek");
+      setError(reason instanceof Error ? reason.message : t("nearby.fetchFailed"));
     } finally {
       setLoading(false);
     }
@@ -179,96 +293,266 @@ export function NearbyRestaurantExplorer({ profile, demoMode, onModeChange, onEd
 
   function submit(event: FormEvent) {
     event.preventDefault();
-    void search();
-  }
-
-  function switchMode(mode: DemoMode) {
-    onModeChange(mode);
-    void search({ mode });
+    void search({ revealResults: true });
   }
 
   function useCurrentLocation() {
+    if (!locationSharingAllowed) {
+      if (!window.confirm(t("nearby.locationConfirm"))) return;
+      onAllowLocationSharing();
+    }
     if (!navigator.geolocation) {
-      setError("이 브라우저는 현재 위치를 지원하지 않습니다.");
+      setError(t("nearby.locationUnsupported"));
       return;
     }
     setLocating(true);
     navigator.geolocation.getCurrentPosition((position) => {
       const next = { latitude: position.coords.latitude, longitude: position.coords.longitude };
       setCoordinates(next);
-      setLocationLabel("내 현재 위치");
+      setUsingCurrentLocation(true);
       setLocating(false);
-      void search({ coordinates: next });
+      void search({ coordinates: next, revealResults: true });
     }, () => {
       setLocating(false);
-      setError("위치 권한을 확인하지 못해 강남역 데모 위치를 유지합니다.");
+      setError(t("nearby.locationFailed"));
     }, { enableHighAccuracy: true, timeout: 8000, maximumAge: 300000 });
   }
 
-  const selected = response?.recommendations.find((recommendation) => recommendation.place.id === selectedId) ?? null;
+  const openPlace = useCallback((id: string) => { setSelectedId(id); setSheetId(id); }, []);
+
+  function startListSheetDrag(event: ReactPointerEvent<HTMLButtonElement>) {
+    listSheetDragStart.current = event.clientY;
+    listSheetDidDrag.current = false;
+    event.currentTarget.setPointerCapture(event.pointerId);
+  }
+
+  function shiftListSheetByDrag(distance: number) {
+    if (distance < 0) {
+      setListSheetSnap((snap) => snap === "collapsed" ? "peek" : "expanded");
+    } else {
+      setListSheetSnap((snap) => snap === "expanded" ? "peek" : "collapsed");
+    }
+  }
+
+  function moveListSheetDrag(event: ReactPointerEvent<HTMLButtonElement>) {
+    const start = listSheetDragStart.current;
+    if (start === null) return;
+    const distance = event.clientY - start;
+    if (Math.abs(distance) <= 28) return;
+    listSheetDidDrag.current = true;
+    listSheetDragStart.current = null;
+    shiftListSheetByDrag(distance);
+  }
+
+  function finishListSheetDrag(event: ReactPointerEvent<HTMLButtonElement>) {
+    const start = listSheetDragStart.current;
+    listSheetDragStart.current = null;
+    if (start === null) return;
+    const distance = event.clientY - start;
+    listSheetDidDrag.current = Math.abs(distance) > 8;
+    if (Math.abs(distance) > 28) shiftListSheetByDrag(distance);
+  }
+
+  function cancelListSheetDrag() {
+    listSheetDragStart.current = null;
+    listSheetDidDrag.current = false;
+  }
+
+  function toggleListSheet() {
+    if (listSheetDidDrag.current) {
+      listSheetDidDrag.current = false;
+      return;
+    }
+    setListSheetSnap((snap) => snap === "collapsed" ? "peek" : snap === "peek" ? "expanded" : "peek");
+  }
+
+  const focused = response?.recommendations.find((recommendation) => recommendation.place.id === selectedId) ?? null;
+  const selected = response?.recommendations.find((recommendation) => recommendation.place.id === sheetId) ?? null;
+  const selectedDatasetCandidate = selected?.datasetMatch?.candidates.find((candidate) =>
+    candidate.sourceRestaurantId === datasetRestaurantByPlace[selected.place.id])
+    ?? selected?.datasetMatch?.candidates[0]
+    ?? null;
   const allergyLabels = useMemo(() => [...new Set([
     ...(response?.intent.allergies ?? profile.allergies).map((allergen) => allergyName(allergen)),
     ...(response?.intent.foodAllergens ?? profile.foodAllergens ?? []).map((sourceId) => FOOD_ALLERGEN_BY_ID.get(sourceId)?.labelKo ?? sourceId),
   ])], [profile.allergies, profile.foodAllergens, response]);
 
-  return <section className="nearby-layout">
-    <header className="nearby-hero">
-      <div><span className="eyebrow">NEARBY FOOD MATCH</span><h1>지금 근처에서<br/><em>먹을 후보 찾기</em></h1></div>
-      <button className="location-button" type="button" onClick={useCurrentLocation} disabled={locating}><span>⌖</span><small>현재 위치</small><strong>{locating ? "확인 중…" : locationLabel}</strong></button>
-    </header>
+  // 자연어 검색에서 이번 검색에만 감지한 알레르기도 상세 등급과 질문 카드에 동일하게 반영한다.
+  const activeProfile = useMemo<Profile>(() => ({
+    ...profile,
+    allergies: response?.intent.allergies ?? profile.allergies,
+    foodAllergens: response?.intent.foodAllergens ?? profile.foodAllergens ?? [],
+  }), [profile, response]);
 
-    <div className="recommendation-pipeline" aria-label="추천 데이터 흐름">
-      <span><i>⌖</i>현재 위치</span><b>+</b><span><i>♡</i>내 알레르기</span><b>+</b><span><i>K</i>카카오 식당</span><b>+</b><span><i>DB</i>실제 메뉴</span><b>→</b><strong>추천</strong>
-    </div>
+  // 카카오 카테고리만으로 만드는 입장 전 스크리닝 레이어. 매장 레시피 확인이 아니므로 회피·확인만 말한다.
+  const risks = useMemo<RiskMap>(() => new Map((response?.recommendations ?? []).map((recommendation) => [recommendation.place.id, assessPlaceRisk(recommendation.place, activeProfile)])), [activeProfile, response]);
+  const selectedRisk = selected ? risks.get(selected.place.id) ?? null : null;
+  const selectedBasis = selected ? restaurantBasis(selected) : null;
+  const placeCardTarget = placeCardId ? response?.recommendations.find((recommendation) => recommendation.place.id === placeCardId) ?? null : null;
+  const placeCard = useMemo(() => {
+    const risk = placeCardTarget ? risks.get(placeCardTarget.place.id) : undefined;
+    return placeCardTarget && risk ? buildPlaceCommunication(placeCardTarget.place, risk, activeProfile) : null;
+  }, [activeProfile, placeCardTarget, risks]);
+  const riskSummary = (risk: PlaceRiskAssessment) => {
+    if (!risk.rule) return t("nearby.risk.unknown");
+    if (risk.checkCount === 0) return t("nearby.risk.noOverlap", { category: risk.rule.labelKo });
+    const items = [...new Set([...risk.conflictingAllergens.map(allergenLabelKo), ...risk.conflictingDiets.map(dietLabelKo)])].join("·");
+    return items ? t("nearby.risk.needsCheck", { category: risk.rule.labelKo, items }) : t("nearby.risk.categoryCheck", { category: risk.rule.labelKo });
+  };
 
-    <div className="nearby-control-card">
-      <div className="nearby-mode-switch" role="group" aria-label="주변 식당 데이터 모드">
-        <button className={demoMode === "fixture" ? "selected" : ""} type="button" onClick={() => switchMode("fixture")}>🧪 목데이터</button>
-        <button className={demoMode === "live" ? "selected live" : ""} type="button" onClick={() => switchMode("live")}>📡 카카오 실연동</button>
-      </div>
+  return <section className="nearby-layout" data-list-sheet={listSheetSnap}>
+    {/* 지도는 화면 전체에 유지하고 결과 목록은 지도 위로 올라오는 스냅형 패널로 겹친다. */}
+    <div className="nearby-pinned">
+      <header className="nearby-hero">
+        <div><span className="eyebrow">NEARBY FOOD MATCH</span><h1>{t("nearby.title")}</h1></div>
+        <button className="location-button" type="button" onClick={useCurrentLocation} disabled={locating}><span>⌖</span><small>{t("nearby.currentLocation")}</small><strong>{locating ? t("nearby.locating") : t(usingCurrentLocation ? "nearby.myLocation" : "nearby.demoLocation")}</strong></button>
+      </header>
+
       <form className="restaurant-search" onSubmit={submit}>
         <span aria-hidden="true">⌕</span>
-        <input value={query} onChange={(event) => setQuery(event.target.value)} aria-label="먹고 싶은 음식과 알레르기 검색" placeholder="예: 우유 알레르기 있는데 파스타 먹고 싶어"/>
-        <button type="submit" disabled={loading}>{loading ? "검색 중" : "검색"}</button>
+        <input value={query} onChange={(event) => setQuery(event.target.value)} aria-label={t("nearby.searchAria")} placeholder={t("nearby.searchPlaceholder")}/>
+        <button type="submit" disabled={loading}>{t(loading ? "common.searching" : "common.search")}</button>
       </form>
-      <div className="active-allergy-row">
-        <div><small>적용 중인 알레르기</small>{allergyLabels.length ? allergyLabels.map((label) => <span key={label}>{label}</span>) : <span className="empty">선택 없음</span>}</div>
-        <button type="button" onClick={onEditAllergies}>내 조건 수정</button>
+
+      <div className="nearby-map-frame">
+        {response && response.recommendations.length > 0
+          ? <RestaurantMap recommendations={response.recommendations} risks={risks} selectedId={selectedId} center={response.center} onSelect={openPlace}/>
+          : <div className="map-placeholder">{t(loading ? "nearby.mapFinding" : "nearby.mapEmpty")}</div>}
+        {focused && <span className="map-focus-chip"><strong>{focused.place.placeName}</strong>{distanceLabel(focused.place.distanceMeters)}</span>}
+        <RiskLegend/>
       </div>
-      {response?.intent.inferredAllergies.length ? <p className="intent-note">문장에서 {response.intent.inferredAllergies.map((allergen) => allergyName(allergen)).join("·")} 알레르기를 감지해 이번 검색에만 추가했어요. 검색 음식: <strong>{response.intent.keyword}</strong></p> : null}
     </div>
 
-    {error && <div className="nearby-error" role="alert"><span>!</span><div><strong>추천을 만들지 못했어요.</strong><p>{error}</p></div></div>}
-
-    {response && <>
-      <div className="recommendation-heading"><div><span className={`source-signal ${response.source.mode}`}>{response.source.mode === "live" ? "LIVE" : "MOCK"}</span><h2>{response.intent.keyword} 식당 {response.recommendations.length}개</h2></div><small>거리 + 메뉴 DB 연결률 순</small></div>
-      <div className="restaurant-recommendation-list">
-        {response.recommendations.map((recommendation, index) => {
-          const active = selectedId === recommendation.place.id;
-          return <button className={`restaurant-recommendation ${active ? "selected" : ""} ${recommendation.recommendation}`} type="button" onClick={() => setSelectedId(recommendation.place.id)} key={recommendation.place.id}>
-            <span className="restaurant-rank">{index + 1}</span>
-            <span className="restaurant-copy"><strong>{recommendation.place.placeName}<small>{distanceLabel(recommendation.place.distanceMeters)}</small></strong><i className={recommendation.linkStatus}>{recommendation.linkStatus === "kakao-place-id" ? "ID 연결 완료" : "메뉴 미연결"}</i>
-              {recommendation.linkStatus === "kakao-place-id" ? <span className="restaurant-counts"><b>확인 가능한 메뉴 {recommendation.checkableMenuCount}개</b><em>{allergyLabels.join("·") || "선택 조건"} 관련 {recommendation.excludedMenuCount}개 제외</em><strong>선택 후보 {recommendation.candidateMenuCount}개</strong>{recommendation.unknownMenuCount > 0 && <small>정보 부족 {recommendation.unknownMenuCount}개</small>}</span> : <span className="unlinked-copy">카카오에는 있지만 우리 DB에 실제 메뉴가 없어 추천하지 않아요.</span>}
-            </span>
-            <span className="focus-arrow">지도 보기 ›</span>
-          </button>;
-        })}
+    <div className="nearby-scroll" id="nearby-results-sheet" ref={listElement}>
+      <button
+        className="nearby-sheet-grabber"
+        type="button"
+        aria-expanded={listSheetSnap !== "collapsed"}
+        aria-controls="nearby-results-sheet"
+        aria-label={t("nearby.results", { keyword: response?.intent.keyword ?? query, count: response?.recommendations.length ?? 0 })}
+        onClick={toggleListSheet}
+        onPointerDown={startListSheetDrag}
+        onPointerMove={moveListSheetDrag}
+        onPointerUp={finishListSheetDrag}
+        onPointerCancel={cancelListSheetDrag}
+      ><span/><i aria-hidden="true">{listSheetSnap === "expanded" ? "⌄" : "⌃"}</i></button>
+      <div className="nearby-control-card">
+        <div className="active-allergy-row">
+          <div><small>{t("nearby.activeAllergies")}</small>{allergyLabels.length ? allergyLabels.map((label) => <span key={label}>{label}</span>) : <span className="empty">{t("common.notSelected")}</span>}</div>
+          <button type="button" onClick={onEditAllergies}>{t("nearby.editProfile")}</button>
+        </div>
+        {response?.intent.inferredAllergies.length ? <p className="intent-note">{t("nearby.inferred", { allergens: response.intent.inferredAllergies.map((allergen) => allergyName(allergen)).join("·") })} <strong>{response.intent.keyword}</strong></p> : null}
       </div>
 
-      <div className="nearby-map-card">
-        <div className="map-card-heading"><div><span>🗺️</span><div><strong>카카오맵 위치</strong><small>식당을 누르면 마커와 상세가 함께 바뀌어요.</small></div></div>{selected && <span>{distanceLabel(selected.place.distanceMeters)}</span>}</div>
-        <RestaurantMap mode={demoMode} recommendations={response.recommendations} selectedId={selectedId} center={response.center} onSelect={setSelectedId}/>
-      </div>
+      {error && <div className="nearby-error" role="alert"><span>!</span><div><strong>{t("nearby.errorTitle")}</strong><p>{error}</p></div></div>}
 
-      {selected && <article className="restaurant-bottom-sheet">
+      {response && <>
+        <div className="recommendation-heading"><div><span className="source-signal live">KAKAO</span><h2>{t("nearby.results", { keyword: response.intent.keyword, count: response.recommendations.length })}</h2></div><small>{t("nearby.sort")}</small></div>
+        <EvidenceGuide/>
+        <div className="restaurant-recommendation-list">
+          {response.recommendations.map((recommendation, index) => {
+            const active = selectedId === recommendation.place.id;
+            const risk = risks.get(recommendation.place.id);
+            const riskMeta = risk ? RISK_LEVEL_META[risk.level] : undefined;
+            const basis = restaurantBasis(recommendation);
+            const publicCandidate = recommendation.datasetMatch?.candidates[0];
+            const publicLinked = recommendation.linkStatus === "seoul-tourism-exact";
+            const brandLinked = (recommendation.linkStatus === "franchise-branch-exact" || recommendation.linkStatus === "official-brand-reference") && recommendation.brandDisclosure;
+            return <button className={`restaurant-recommendation ${active ? "selected" : ""} ${recommendation.recommendation}`} type="button" onClick={() => openPlace(recommendation.place.id)} key={recommendation.place.id}>
+              <span className={`restaurant-rank ${risk?.level ?? ""}`}>{riskMeta?.icon ?? index + 1}</span>
+              <span className="restaurant-copy"><strong>{recommendation.place.placeName}<small>{distanceLabel(recommendation.place.distanceMeters)}</small></strong>
+                {risk && riskMeta && <span className="risk-line"><i className={`risk-badge ${risk.level}`}>{t(riskLabelKeys[risk.level])}</i><em>{riskSummary(risk)}</em></span>}
+                <span className={`restaurant-source-summary ${basis.kind}`}>
+                  <i aria-hidden="true">{basis.icon}</i>
+                  <span><b>{t(basis.titleKey)}</b><small>{t(basis.bodyKey)}</small></span>
+                </span>
+                {recommendation.linkStatus === "kakao-place-id" ? <span className="restaurant-counts"><b>{t("nearby.checkable", { count: recommendation.checkableMenuCount })}</b><em>{t("nearby.excluded", { conditions: allergyLabels.join("·") || t("common.notSelected"), count: recommendation.excludedMenuCount })}</em><strong>{t("nearby.candidates", { count: recommendation.candidateMenuCount })}</strong>{recommendation.unknownMenuCount > 0 && <small>{t("nearby.unknown", { count: recommendation.unknownMenuCount })}</small>}</span>
+                  : brandLinked ? <span className="public-menu-summary"><b>{t("nearby.brandMenuCount", { count: recommendation.brandDisclosure!.totalMenuCount })}</b></span>
+                  : publicLinked && publicCandidate ? <span className="public-menu-summary"><b>{t("nearby.publicMenuCount", { count: publicCandidate.menuCount })}</b></span>
+                  : null}
+              </span>
+              <span className="focus-arrow">{t("nearby.openEvidence")}</span>
+            </button>;
+          })}
+        </div>
+        </>}
+    </div>
+
+    {selected && selectedBasis && <>
+      <button className="drawer-scrim" type="button" onClick={() => setSheetId(null)} aria-label={t("nearby.detailClose")}/>
+      <article className="restaurant-bottom-sheet drawer" aria-label={t("nearby.detailAria", { name: selected.place.placeName })}>
         <div className="sheet-handle"/>
-        <header><div><span className={`coverage-badge ${selected.linkStatus}`}>{selected.linkStatus === "kakao-place-id" ? "우리 DB 연결" : "정보 부족"}</span><h2>{selected.place.placeName}</h2><p>{selected.place.roadAddressName || selected.place.addressName}</p>{selected.place.phone && <a href={`tel:${selected.place.phone}`}>{selected.place.phone}</a>}</div><strong>{distanceLabel(selected.place.distanceMeters)}</strong></header>
+        <button className="drawer-close" type="button" onClick={() => setSheetId(null)} aria-label={t("common.close")}>×</button>
+        <header><div><h2>{selected.place.placeName}</h2><p>{selected.place.roadAddressName || selected.place.addressName}</p>{selected.place.phone && <a href={`tel:${selected.place.phone}`}>{selected.place.phone}</a>}</div><strong>{distanceLabel(selected.place.distanceMeters)}</strong></header>
+        <div className={`evidence-scope-row source-evidence ${selectedBasis.kind}`}>
+          <span aria-hidden="true">{selectedBasis.icon}</span>
+          <div><small>{t("nearby.evidenceGuideTitle")}</small><strong>{t(selectedBasis.titleKey)}</strong><p>{t(selectedBasis.bodyKey)}</p></div>
+        </div>
+        {selectedRisk && <section className={`place-risk-panel ${selectedRisk.level}`} aria-label={t("nearby.preEntry")}>
+          <header>
+            <span className="risk-dial" aria-hidden="true">{RISK_LEVEL_META[selectedRisk.level].icon}</span>
+            <div><strong>{t(riskLabelKeys[selectedRisk.level])}</strong><small>{t(riskHelperKeys[selectedRisk.level])}</small></div>
+            <b>{t("nearby.checkCount", { count: selectedRisk.checkCount })}</b>
+          </header>
+          <p className="risk-basis">{selectedRisk.basisKo}</p>
+          {selectedRisk.conflictingAllergens.length > 0 && <div className="risk-chip-row"><small>{t("nearby.overlap")}</small><div>{selectedRisk.conflictingAllergens.map((allergen) => <i className="conflict" key={allergen}>{allergenLabelKo(allergen)}</i>)}</div></div>}
+          {selectedRisk.hiddenConflicts.length > 0 && <div className="risk-chip-row"><small>{t("nearby.hidden")}</small><div>{selectedRisk.hiddenConflicts.map((allergen) => <i className="hidden-item" key={allergen}>{allergenLabelKo(allergen)}</i>)}</div></div>}
+          {selectedRisk.conflictingDiets.length > 0 && <div className="risk-chip-row"><small>{t("nearby.dietConflict")}</small><div>{selectedRisk.conflictingDiets.map((diet) => <i className="diet" key={diet}>{dietLabelKo(diet)}</i>)}</div></div>}
+          {selectedRisk.rule && <div className="risk-signature-question"><span aria-hidden="true">💬</span><p>{selectedRisk.rule.signatureQuestion.ko}</p></div>}
+          {selectedRisk.chain && <div className={`chain-record ${selectedRisk.chain.dataStatus}`}><span aria-hidden="true">{selectedRisk.chain.dataStatus === "published" ? "◫" : "◌"}</span><div><strong>{selectedRisk.chain.brand} · {t(selectedRisk.chain.dataStatus === "published" ? "nearby.hqPublished" : "nearby.hqMissing")}</strong><small>{selectedRisk.chain.sourceLabel}{selectedRisk.chain.dataAsOf ? ` · ${t("nearby.asOf", { date: selectedRisk.chain.dataAsOf })}` : ""}</small></div></div>}
+          <button className="place-card-button" type="button" onClick={() => setPlaceCardId(selected.place.id)}>💬 {t("nearby.makeCard")}</button>
+          <small className="risk-disclaimer">{t("nearby.risk.disclaimer")}</small>
+        </section>}
+        <PlaceAnswerHistory placeId={selected.place.id} revision={reportRevision}/>
         {selected.linkStatus === "kakao-place-id" ? <>
-          <div className="menu-verification-line"><span>✓</span><p><strong>{selected.menuSource}</strong>{selected.menuVerifiedAt && `${new Date(selected.menuVerifiedAt).toLocaleDateString("ko-KR")} 기준 · 카카오 식당 ID 정확히 일치`}</p></div>
-          <div className="nearby-menu-list">{selected.menus.map((menu) => <div className={`nearby-menu-row ${menu.verdict}`} key={menu.id}><span className="menu-verdict-icon">{menu.verdict === "candidate" ? "✓" : menu.verdict === "avoid" ? "!" : "?"}</span><span><strong>{menu.name}<small>{menu.nameEn}</small></strong><em>{menu.verdict === "candidate" ? "조건상 선택 후보" : menu.verdict === "avoid" ? `${[...menu.matchedAllergens.map((allergen) => allergyName(allergen)), ...menu.matchedFoodAllergens.map((id) => FOOD_ALLERGEN_BY_ID.get(id)?.labelKo ?? id)].join("·")} 포함` : "선택한 세부 식품 정보 부족"}</em></span><b>{priceLabel(menu.price)}</b></div>)}</div>
-        </> : <div className="no-menu-database"><span>?</span><div><strong>실제 메뉴·알레르겐 연결이 아직 없어요.</strong><p>카카오 장소 정보만으로는 먹을 수 있는 메뉴 수를 계산하지 않습니다.</p></div></div>}
-        <div className="restaurant-sheet-actions"><a href={selected.place.placeUrl} target="_blank" rel="noreferrer">카카오맵에서 보기 ↗</a>{selected.linkStatus === "kakao-place-id" && <span>후보도 주문 전 교차오염을 확인하세요.</span>}</div>
-      </article>}
+          <div className="menu-verification-line"><span>✓</span><p><strong>{selected.menuSource}</strong>{selected.menuVerifiedAt && t("nearby.verifiedLink", { date: date(selected.menuVerifiedAt) })}</p></div>
+          <div className="nearby-menu-list">{selected.menus.map((menu) => {
+            const verdict = menu.verdict;
+            const label = verdict === "candidate" ? t("nearby.menuCandidate")
+              : verdict === "avoid" ? t("nearby.menuContains", { items: [...menu.matchedAllergens.map((allergen) => allergyName(allergen)), ...menu.matchedFoodAllergens.map((id) => FOOD_ALLERGEN_BY_ID.get(id)?.labelKo ?? id)].join("·") })
+              : t("nearby.menuUnknown");
+            return <div className={`nearby-menu-row ${verdict}`} key={menu.id}><span className="menu-verdict-icon">{verdict === "candidate" ? "✓" : verdict === "avoid" ? "!" : "?"}</span><span><strong>{menu.name}<small>{menu.nameEn}</small></strong><em>{label}</em></span><b>{currency(menu.price)}</b></div>;
+          })}</div>
+        </> : (selected.linkStatus === "franchise-branch-exact" || selected.linkStatus === "official-brand-reference") && selected.brandDisclosure ? <>
+          <section className="public-dataset-match brand-disclosure">
+            <span aria-hidden="true">◫</span><div><strong>{t(selected.brandDisclosure.sourceType === "official-provided-workbook" ? "nearby.brandOfficialProvidedTitle" : isOfficialDisclosureType(selected.brandDisclosure.sourceType) ? "nearby.brandDataTitle" : "nearby.brandProvidedDataTitle", { brand: selected.brandDisclosure.brandName })}</strong><p>{t(selected.brandDisclosure.sourceType === "official-provided-workbook" ? "nearby.brandOfficialProvidedBody" : isOfficialDisclosureType(selected.brandDisclosure.sourceType) ? "nearby.brandDataBody" : "nearby.brandProvidedDataBody")}</p><small>{t(selected.brandDisclosure.sourceType === "official-provided-workbook" || !isOfficialDisclosureType(selected.brandDisclosure.sourceType) ? "nearby.referenceLoadedAt" : "nearby.asOf", { date: selected.brandDisclosure.dataAsOf })} · {t("nearby.brandMenuCount", { count: selected.brandDisclosure.totalMenuCount })}</small>{selected.brandDisclosure.sourceUrl && <a href={selected.brandDisclosure.sourceUrl} target="_blank" rel="noreferrer">{t("nearby.openBrandSource")}</a>}</div>
+          </section>
+          <div className="nearby-menu-list">{selected.menus.slice(0, 12).map((menu) => {
+            const label = menu.verdict === "avoid"
+              ? t("nearby.menuContains", { items: [...menu.matchedAllergens.map((allergen) => allergyName(allergen)), ...menu.matchedFoodAllergens.map((id) => FOOD_ALLERGEN_BY_ID.get(id)?.labelKo ?? id)].join("·") })
+              : t(selected.brandDisclosure!.sourceType === "official-provided-workbook" ? "nearby.brandOfficialProvidedMenuUnknown" : isOfficialDisclosureType(selected.brandDisclosure!.sourceType) ? "nearby.brandMenuUnknown" : "nearby.brandProvidedMenuUnknown");
+            return <div className={`nearby-menu-row ${menu.verdict}`} key={menu.id}><span className="menu-verdict-icon">{menu.verdict === "avoid" ? "!" : "?"}</span><span><strong>{menu.name}<small>{menu.nameEn}</small></strong><em>{label}</em></span></div>;
+          })}</div>
+          <small className="public-menu-disclaimer">{t("nearby.brandDataDisclaimer", { count: Math.min(selected.menus.length, 12), total: selected.brandDisclosure.totalMenuCount })}</small>
+        </> : selectedDatasetCandidate ? <>
+          <section className="public-dataset-match">
+            <span aria-hidden="true">◎</span><div><strong>{t(selected.datasetMatch?.status === "exact" ? "nearby.publicDataExactTitle" : "nearby.publicDataTitle")}</strong><p>{t(selected.datasetMatch?.status === "exact" ? "nearby.publicDataExactBody" : selected.datasetMatch?.status === "suggested" ? "nearby.publicDataSuggestedBody" : "nearby.publicDataAmbiguousBody")}</p><small>{selectedDatasetCandidate.regionKo}{selectedDatasetCandidate.branchKo ? ` · ${selectedDatasetCandidate.branchKo}` : ""} · {t("nearby.publicMenuCount", { count: selectedDatasetCandidate.menuCount })}{selectedDatasetCandidate.sourceDataVersion ? ` · ${t("nearby.asOf", { date: selectedDatasetCandidate.sourceDataVersion })}` : ""}</small></div>
+          </section>
+          {selected.datasetMatch?.status !== "exact" && (selected.datasetMatch?.candidates.length ?? 0) > 1 && <section className="public-candidate-picker" aria-label={t("nearby.publicCandidatesAria")}>
+            <strong>{t("nearby.publicCandidatesTitle")}</strong>
+            <div>{selected.datasetMatch!.candidates.map((candidate, index) => <button className={candidate.sourceRestaurantId === selectedDatasetCandidate.sourceRestaurantId ? "selected" : ""} type="button" onClick={() => setDatasetRestaurantByPlace((current) => ({ ...current, [selected.place.id]: candidate.sourceRestaurantId }))} key={candidate.sourceRestaurantId}><b>{index === 0 ? t("nearby.publicBest") : `${index + 1}`}</b><span>{candidate.nameKo}{candidate.branchKo ? ` · ${candidate.branchKo}` : ""}<small>{candidate.regionKo ?? t("nearby.publicRegionUnknown")} · {t("nearby.publicMenuCount", { count: candidate.menuCount })}</small></span></button>)}</div>
+          </section>}
+          <div className="public-menu-list">{selectedDatasetCandidate.menus.map((menu) => {
+            const localized = localizedPublicMenu(menu, language);
+            return <div className="public-menu-row" key={menu.sourceMenuId}><span>?</span><div><strong>{localized.name}</strong>{localized.name !== menu.nameKo && <small>{menu.nameKo}</small>}{localized.description && <p>{localized.description}</p>}</div></div>;
+          })}</div>
+          <small className="public-menu-disclaimer">{t(selected.datasetMatch?.status === "exact" ? "nearby.publicExactMenuDisclaimer" : "nearby.publicMenuDisclaimer")}</small>
+        </> : <div className="no-menu-database"><span>?</span><div><strong>{t("nearby.noMenuTitle")}</strong><p>{t("nearby.noMenuBody")}</p></div></div>}
+        <div className="restaurant-sheet-actions"><a href={selected.place.placeUrl} target="_blank" rel="noreferrer">{t("nearby.openKakao")}</a>{selected.linkStatus === "kakao-place-id" && <span>{t("nearby.crossContact")}</span>}</div>
+      </article>
     </>}
+
+    {placeCard && placeCardTarget && <StaffCommunicationCard
+      card={placeCard}
+      profile={activeProfile}
+      headerLabel={t("nearby.showStaff")}
+      reporting={{
+        placeId: placeCardTarget.place.id,
+        placeName: placeCardTarget.place.placeName,
+        sourceMode: "live",
+        onSaved: () => setReportRevision((value) => value + 1),
+      }}
+      onClose={() => setPlaceCardId(null)}
+    />}
   </section>;
 }

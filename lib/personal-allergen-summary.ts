@@ -15,7 +15,6 @@ export interface PersonalAllergenSummary {
 function selectedOfficialAllergens(profile: Profile): Set<Allergen> {
   return new Set([
     ...profile.allergies,
-    ...(profile.iuisAllergens ?? []).map((item) => item.allergen),
     ...(profile.foodAllergens ?? []).flatMap((sourceId) => {
       const official = FOOD_ALLERGEN_BY_ID.get(sourceId)?.officialAllergen;
       return official ? [official] : [];
@@ -25,9 +24,7 @@ function selectedOfficialAllergens(profile: Profile): Set<Allergen> {
 
 function hasAllergySetting(profile: Profile): boolean {
   return profile.allergies.length > 0
-    || (profile.foodAllergens?.length ?? 0) > 0
-    || (profile.foodProteins?.length ?? 0) > 0
-    || (profile.iuisAllergens?.length ?? 0) > 0;
+    || (profile.foodAllergens?.length ?? 0) > 0;
 }
 
 export function summarizePersonalAllergenRisk(

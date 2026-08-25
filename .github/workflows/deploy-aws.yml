@@ -1,0 +1,139 @@
+name: Verify and deploy AWS
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  id-token: write
+
+concurrency:
+  group: eatsafe-demo-deploy
+  cancel-in-progress: false
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    services:
+      postgres:
+        image: postgres:16-alpine
+        env:
+          POSTGRES_DB: eatsafe
+          POSTGRES_USER: eatsafe
+          POSTGRES_PASSWORD: eatsafe
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd "pg_isready -U eatsafe -d eatsafe"
+          --health-interval 3s
+          --health-timeout 3s
+          --health-retries 20
+    env:
+      DATABASE_URL: postgresql://eatsafe:eatsafe@127.0.0.1:5432/eatsafe
+      DATABASE_SSL: disable
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v7
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v7
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: |
+            package-lock.json
+            infra/package-lock.json
+
+      - name: Install application dependencies
+        run: npm ci
+
+      - name: Install infrastructure dependencies
+        run: npm ci --prefix infra
+
+      - name: Migrate and seed PostgreSQL
+        run: npm run db:setup
+
+      - name: Check application
+        run: npm run check
+
+      - name: Run PostgreSQL integration tests
+        run: npm run db:test
+
+      - name: Build application
+        run: npm run build
+
+      - name: Check and synthesize infrastructure
+        run: |
+          npm run infra:check
+          npm run infra:synth
+
+      - name: Build deployment image
+        run: docker build --tag eatsafe-korea:ci .
+
+  deploy:
+    needs: verify
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    environment: demo
+    env:
+      AWS_REGION: ${{ vars.AWS_REGION || 'ap-northeast-2' }}
+      BEDROCK_MODEL_ID: ${{ vars.BEDROCK_MODEL_ID || 'global.amazon.nova-2-lite-v1:0' }}
+      GITHUB_OIDC_PROVIDER_ARN: ${{ vars.GITHUB_OIDC_PROVIDER_ARN }}
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v7
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v7
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: infra/package-lock.json
+
+      - name: Install infrastructure dependencies
+        run: npm ci --prefix infra
+
+      - name: Authenticate to AWS with GitHub OIDC
+        uses: aws-actions/configure-aws-credentials@v6
+        with:
+          role-to-assume: ${{ vars.AWS_ROLE_ARN }}
+          aws-region: ${{ env.AWS_REGION }}
+
+      - name: Deploy CDK stacks
+        working-directory: infra
+        shell: bash
+        run: |
+          oidc_context=()
+          if [[ -n "${GITHUB_OIDC_PROVIDER_ARN}" ]]; then
+            oidc_context=(-c "githubOidcProviderArn=${GITHUB_OIDC_PROVIDER_ARN}")
+          fi
+          npx cdk deploy \
+            EatSafeCicdStack \
+            EatSafeApplicationStack \
+            --require-approval never \
+            -c region="${AWS_REGION}" \
+            -c environment=demo \
+            -c githubRepository=${{ github.repository }} \
+            -c githubBranch=main \
+            -c bedrockModelId="${BEDROCK_MODEL_ID}" \
+            "${oidc_context[@]}"
+
+      - name: Smoke test deployed application
+        shell: bash
+        run: |
+          website_url="$(aws cloudformation describe-stacks \
+            --stack-name EatSafeApplicationStack \
+            --query "Stacks[0].Outputs[?OutputKey=='WebsiteUrl'].OutputValue | [0]" \
+            --output text)"
+          echo "Checking ${website_url}/api/health"
+          for attempt in {1..12}; do
+            if curl --fail --silent --show-error --max-time 10 "${website_url}/api/health"; then
+              exit 0
+            fi
+            echo "Attempt ${attempt}/12 failed; retrying in 10 seconds"
+            sleep 10
+          done
+          exit 1

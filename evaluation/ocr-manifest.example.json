@@ -1,0 +1,15 @@
+{
+  "cases": [
+    {
+      "id": "menu-board-001",
+      "imagePath": "./photos/menu-board-001.jpg",
+      "expectedMenus": [
+        { "name": "김치찌개", "price": 9000 },
+        { "name": "된장찌개", "price": 8000 }
+      ],
+      "expectedRestaurantHints": {
+        "nameText": "예시식당"
+      }
+    }
+  ]
+}

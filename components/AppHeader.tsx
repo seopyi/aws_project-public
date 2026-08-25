@@ -1,25 +1,26 @@
 import Link from "next/link";
+import { APP_LANGUAGES } from "@/lib/app-language";
+import { translate } from "@/lib/i18n";
+import type { AppLanguage } from "@/lib/types";
+import { EatSafeIcon } from "@/components/ui/EatSafeIcons";
 
 type Props = {
-  accessibility?: boolean;
-  onAccessibility?: () => void;
   partner?: boolean;
+  language?: AppLanguage;
+  onLanguageChange?: (language: AppLanguage) => void;
 };
 
-export function AppHeader({ accessibility = false, onAccessibility, partner = false }: Props) {
+export function AppHeader({ partner = false, language, onLanguageChange }: Props) {
+  const activeLanguage = language ?? "ko";
   return (
     <header className="topbar">
-      <Link className="brand" href="/" aria-label="먹어도돼 홈">
-        <img src="/logo-mark.svg" alt="" width="42" height="42" />
-        <span><strong>먹어도돼</strong><small>EatSafe Korea</small></span>
+      <Link className="brand" href="/" aria-label={translate(activeLanguage, "header.brandHome")}>
+        <img src="/logo-mark.svg" alt="" width="40" height="40" data-pixel />
+        <span><strong className="es-apptitle">먹어도돼</strong><small className="es-apptitle__en">EatSafe Korea</small></span>
       </Link>
-      <nav aria-label="주요 메뉴">
-        {onAccessibility && (
-          <button className={`nav-button ${accessibility ? "active" : ""}`} type="button" onClick={onAccessibility} aria-pressed={accessibility}>
-            <span aria-hidden="true">◉</span> 큰 글씨·음성
-          </button>
-        )}
-        <Link className="nav-link" href={partner ? "/" : "/partner"}>{partner ? "손님 화면" : "사장님 포털"}</Link>
+      <nav aria-label={translate(activeLanguage, "header.mainMenu")}>
+        {language && onLanguageChange && <label className="language-control"><EatSafeIcon name="language" size={16}/><select className="language-select" aria-label="Language" value={language} onChange={(event) => onLanguageChange(event.target.value as AppLanguage)}>{APP_LANGUAGES.map((option) => <option value={option.id} key={option.id}>{option.shortLabel}</option>)}</select></label>}
+        {partner && <Link className="nav-link" href="/">{translate(activeLanguage, "header.customerView")}</Link>}
       </nav>
     </header>
   );

@@ -1,8 +1,10 @@
 node_modules/
 .next/
 runtime/
+tmp/
 .env
 .env.local
 *api*.txt
 npm-debug.log*
 *.tsbuildinfo
+infra/cdk.out/

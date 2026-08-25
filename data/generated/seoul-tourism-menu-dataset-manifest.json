@@ -1,0 +1,73 @@
+{
+  "datasetKey": "seoul-tourism-menu-explanation-2022",
+  "sourceName": "서울관광재단 다국어 메뉴 설명 정보",
+  "sourceUrl": "https://www.data.go.kr/data/15097004/fileData.do",
+  "sourceVersion": "2023-01-11",
+  "importedAt": "2026-08-21T04:42:51.111Z",
+  "databaseImportId": 1,
+  "files": {
+    "ko": {
+      "fileName": "DATAGO_SEOUL_2022.MENU_EXPLN_INFO_KOREAN.csv",
+      "sha256": "ed729d9c7401d28fd2319050726d1fa96bfdb8d7eda86bd844172fbf9170bdec"
+    },
+    "en": {
+      "fileName": "DATAGO_SEOUL_2022.MENU_EXPLN_INFO_ENG.csv",
+      "sha256": "485fe0a8d1ab17e21a75b739fddb4f4073d7fe997abae2a276cf2ae7f8832676"
+    },
+    "ja": {
+      "fileName": "DATAGO_SEOUL_2022.MENU_EXPLN_INFO_JPNSE.csv",
+      "sha256": "454f0154db3eb87d4bdcd16f04de7e16d43589f2fee3ca8c8cb798becce508e2"
+    },
+    "zh_cn": {
+      "fileName": "DATAGO_SEOUL_2022.MENU_EXPLN_INFO_CHCHR.csv",
+      "sha256": "757457500fe97baaec9209ce2d275e23e7d4f522562133fd4deac49f4f421433"
+    },
+    "zh_tw": {
+      "fileName": "DATAGO_SEOUL_2022.MENU_EXPLN_INFO_TAIWAN.csv",
+      "sha256": "d811ec4b454bd8d5b50c6b32ae1b9fd418f7efdc23d20b2115246d60daf0e339"
+    }
+  },
+  "localeRowCounts": {
+    "ko": 873117,
+    "en": 873117,
+    "ja": 873117,
+    "zh_cn": 873117,
+    "zh_tw": 873117
+  },
+  "restaurantCount": 32250,
+  "menuCount": 873117,
+  "referenceLinkCount": 72953,
+  "quality": {
+    "ko": {
+      "missingNames": 0,
+      "missingDescriptions": 134791,
+      "missingMajorCategories": 366425,
+      "missingMinorCategories": 449673
+    },
+    "en": {
+      "missingNames": 48,
+      "missingDescriptions": 134923,
+      "missingMajorCategories": 366425,
+      "missingMinorCategories": 450429
+    },
+    "ja": {
+      "missingNames": 39,
+      "missingDescriptions": 134923,
+      "missingMajorCategories": 366425,
+      "missingMinorCategories": 450429
+    },
+    "zh_cn": {
+      "missingNames": 15,
+      "missingDescriptions": 134923,
+      "missingMajorCategories": 366425,
+      "missingMinorCategories": 450429
+    },
+    "zh_tw": {
+      "missingNames": 16,
+      "missingDescriptions": 134923,
+      "missingMajorCategories": 366425,
+      "missingMinorCategories": 450429
+    }
+  },
+  "safetyBoundary": "메뉴 설명과 일반 음식명 연결은 참고 정보이며 특정 식당의 전체 재료·교차접촉·알레르기 안전을 보증하지 않습니다."
+}

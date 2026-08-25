@@ -1,10 +1,32 @@
 import { ALLERGEN_BY_ID, ALLERGEN_TAXONOMY } from "@/data/allergens";
 import { RESTAURANT_MENU_DB_BY_KAKAO_ID } from "@/data/restaurant-menu-db";
 import { FOOD_ALLERGEN_BY_ID, FOOD_ALLERGEN_CATALOG } from "@/data/food-allergens";
+import { evidenceAssessment } from "@/lib/evidence-policy";
+import { franchiseDisclosureForBrandId, franchiseDisclosureForPlaceName } from "@/lib/franchise-allergen-catalog";
 import type { Allergen } from "@/lib/types";
-import type { KakaoPlace, RecommendedRestaurantMenu, RestaurantRecommendation, RestaurantSearchIntent } from "@/lib/restaurant-types";
+import type { EvidenceAssessment } from "@/lib/types";
+import type { KakaoPlace, PlaceDataLink, RecommendedRestaurantMenu, RestaurantRecommendation, RestaurantSearchIntent, SeoulTourismPlaceMatch } from "@/lib/restaurant-types";
 
 const FOOD_KEYWORDS = ["알리오올리오", "크림파스타", "토마토파스타", "순두부", "돈까스", "돈카츠", "파스타", "스파게티", "중식", "중국집", "짜장면", "짬뽕", "한식"];
+const ALLERGY_CONTEXT_PATTERN = /알레르|못\s*먹|먹으면|피하|빼고|제외|없이|안\s*먹|금지/;
+
+function hasAllergyContext(text: string): boolean {
+  return ALLERGY_CONTEXT_PATTERN.test(text.toLocaleLowerCase());
+}
+
+function escapedPattern(value: string): string {
+  return value.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+}
+
+function hasStandaloneMention(text: string, aliases: string[]): boolean {
+  const normalized = text.normalize("NFC").toLocaleLowerCase();
+  return aliases.some((alias) => {
+    const value = alias.normalize("NFC").toLocaleLowerCase().replace(/\s+/g, "");
+    if (!value) return false;
+    const pattern = new RegExp(`(?:^|[^가-힣a-z0-9])${escapedPattern(value)}(?:은|는|이|가|을|를|와|과|랑|도|만)?(?=$|[^가-힣a-z0-9])`, "u");
+    return pattern.test(normalized);
+  });
+}
 
 function inferAllergensFromNaturalText(text: string): Allergen[] {
   const normalized = text.toLowerCase().replace(/\s+/g, "");
@@ -51,8 +73,15 @@ function inferFoodAllergensFromNaturalText(text: string): string[] {
 
 export function parseRestaurantIntent(input: string, profileAllergies: Allergen[], profileFoodAllergens: string[] = []): RestaurantSearchIntent {
   const original = input.trim();
-  const inferredAllergies = inferAllergensFromNaturalText(original);
-  const inferredFoodAllergens = inferFoodAllergensFromNaturalText(original);
+  const inferenceText = hasAllergyContext(original) ? original : "";
+  const inferredAllergies = inferAllergensFromNaturalText(inferenceText).filter((allergen) => {
+    const taxon = ALLERGEN_BY_ID.get(allergen);
+    return taxon ? hasStandaloneMention(inferenceText, [taxon.labelKo, ...taxon.aliases]) : false;
+  });
+  const inferredFoodAllergens = inferFoodAllergensFromNaturalText(inferenceText).filter((sourceId) => {
+    const source = FOOD_ALLERGEN_BY_ID.get(sourceId);
+    return source ? hasStandaloneMention(inferenceText, [source.labelKo, ...source.aliasesKo]) : false;
+  });
   const foodAllergens = [...new Set([...profileFoodAllergens, ...inferredFoodAllergens])];
   const allergies = [...new Set([
     ...profileAllergies,
@@ -63,57 +92,162 @@ export function parseRestaurantIntent(input: string, profileAllergies: Allergen[
     }),
   ])];
   const keyword = FOOD_KEYWORDS.find((candidate) => original.replaceAll(" ", "").includes(candidate)) ?? original
-    .replace(/나는?|제가?|저는?|내가?|알레르기(가|는|도)?|있는데|있고|있어요|있어|먹고\s*싶어(요)?|먹고싶다|관련|빼고|제외|랑|하고|와|과/gi, " ")
+    .replace(/나는?|제가?|저는?|내가?|알레르기(가|는|도)?|있는데|인데|있고|있어요|있어|먹고\s*싶어(요)?|먹고싶다|관련|빼고|제외|랑|하고|와|과/gi, " ")
     .split(/\s+/)
     .filter((token) => token
-      && !ALLERGEN_TAXONOMY.some((taxon) => [taxon.labelKo, ...taxon.aliases].some((alias) => token.includes(alias)))
-      && !FOOD_ALLERGEN_CATALOG.sources.some((source) => [source.labelKo, ...source.aliasesKo].some((alias) => token.includes(alias))))
+      && !ALLERGEN_TAXONOMY.some((taxon) => inferredAllergies.includes(taxon.id)
+        && [taxon.labelKo, ...taxon.aliases].some((alias) => token.toLocaleLowerCase() === alias.toLocaleLowerCase().replace(/\s+/g, "")))
+      && !FOOD_ALLERGEN_CATALOG.sources.some((source) => inferredFoodAllergens.includes(source.id)
+        && [source.labelKo, ...source.aliasesKo].some((alias) => token.toLocaleLowerCase() === alias.toLocaleLowerCase().replace(/\s+/g, ""))))
     .join(" ")
     .trim();
   return { original, keyword: keyword || "음식점", allergies, inferredAllergies, foodAllergens, inferredFoodAllergens };
 }
 
-function evaluateMenu(allergies: Allergen[], foodAllergens: string[], menu: RecommendedRestaurantMenu): RecommendedRestaurantMenu {
+function evaluateMenu(
+  allergies: Allergen[],
+  foodAllergens: string[],
+  menu: RecommendedRestaurantMenu,
+  evidence: EvidenceAssessment,
+  branchAvailabilityConfirmed = true,
+): RecommendedRestaurantMenu {
   const matchedAllergens = menu.allergens.filter((allergen) => allergies.includes(allergen));
   const matchedFoodAllergens = (menu.foodAllergens ?? []).filter((sourceId) => foodAllergens.includes(sourceId));
   const needsExtendedCoverage = foodAllergens.some((sourceId) => !FOOD_ALLERGEN_BY_ID.get(sourceId)?.officialAllergen);
+  const hasConflict = matchedAllergens.length > 0 || matchedFoodAllergens.length > 0;
   return {
     ...menu,
     matchedAllergens,
     matchedFoodAllergens,
-    verdict: matchedAllergens.length > 0 || matchedFoodAllergens.length > 0
+    verdict: hasConflict && evidence.capabilities.canCompareKnownConflicts
       ? "avoid"
-      : menu.coverage === "complete" && (!needsExtendedCoverage || menu.foodAllergenCoverage === "complete") ? "candidate" : "unknown",
+      : evidence.capabilities.canSuggestCandidate
+        && branchAvailabilityConfirmed
+        && menu.coverage === "complete"
+        && (!needsExtendedCoverage || menu.foodAllergenCoverage === "complete") ? "candidate" : "unknown",
   };
 }
 
 function recommendationRank(value: RestaurantRecommendation): number {
-  return value.linkStatus === "kakao-place-id" ? 0 : 1;
+  if (value.linkStatus === "kakao-place-id") return 0;
+  if (value.linkStatus === "franchise-branch-exact") return 1;
+  if (value.linkStatus === "official-brand-reference") return 2;
+  if (value.linkStatus === "seoul-tourism-exact") return 3;
+  if (value.linkStatus === "seoul-tourism-suggested") return 4;
+  if (value.linkStatus === "seoul-tourism-ambiguous") return 5;
+  return 6;
 }
 
-export function recommendRestaurants(places: KakaoPlace[], allergies: Allergen[], foodAllergens: string[] = []): RestaurantRecommendation[] {
+export function recommendRestaurants(
+  places: KakaoPlace[],
+  allergies: Allergen[],
+  foodAllergens: string[] = [],
+  datasetMatches: ReadonlyMap<string, SeoulTourismPlaceMatch> = new Map(),
+  franchisePlaceLinks: ReadonlyMap<string, PlaceDataLink> = new Map(),
+): RestaurantRecommendation[] {
   return places.map<RestaurantRecommendation>((place) => {
     const record = RESTAURANT_MENU_DB_BY_KAKAO_ID.get(place.id);
-    if (!record) return {
+    const datasetMatch = datasetMatches.get(place.id);
+    const franchisePlaceLink = franchisePlaceLinks.get(place.id);
+    const brandDisclosure = franchisePlaceLink
+      ? franchiseDisclosureForBrandId(franchisePlaceLink.targetId)
+      : franchiseDisclosureForPlaceName(place.placeName);
+    if (!record && brandDisclosure) {
+      const evidence = evidenceAssessment(brandDisclosure.evidenceLevel);
+      const menus = brandDisclosure.menus.map((menu) => evaluateMenu(allergies, foodAllergens, {
+        id: menu.id,
+        name: menu.name,
+        nameEn: menu.nameEn,
+        price: menu.price,
+        allergens: menu.ingredients.flatMap((ingredient) => ingredient.allergens ?? []),
+        coverage: menu.ingredients.length > 0 ? "complete" : "partial",
+        evidence: menu.provenance?.note ?? evidence.limitationKo,
+        verdict: "unknown",
+        matchedAllergens: [],
+        matchedFoodAllergens: [],
+      }, evidence, false));
+      const excludedMenuCount = menus.filter((menu) => menu.verdict === "avoid").length;
+      return {
+        place,
+        evidence,
+        linkStatus: franchisePlaceLink ? "franchise-branch-exact" : "official-brand-reference",
+        linkLabel: franchisePlaceLink
+          ? "카카오 지점 ↔ 프랜차이즈 브랜드 정확 연결 · 지점 판매 미확인"
+          : "카카오 상호 ↔ 브랜드 알레르기 자료 참고 연결",
+        placeIdentity: franchisePlaceLink ? "exact" : "candidate",
+        menuDataScope: "brand-reference",
+        ...(franchisePlaceLink ? { placeLink: franchisePlaceLink } : {}),
+        menuSource: brandDisclosure.evidenceLevel === "official-brand" ? "브랜드 공식 알레르기 자료" : "출처 미검증 브랜드 참고표",
+        menuVerifiedAt: brandDisclosure.dataAsOf,
+        brandDisclosure: {
+          brandId: brandDisclosure.brandId,
+          brandName: brandDisclosure.brandName,
+          sourceType: brandDisclosure.sourceType,
+          ...(brandDisclosure.sourceUrl ? { sourceUrl: brandDisclosure.sourceUrl } : {}),
+          dataAsOf: brandDisclosure.dataAsOf,
+          totalMenuCount: menus.length,
+        },
+        menus,
+        checkableMenuCount: menus.length,
+        candidateMenuCount: 0,
+        excludedMenuCount,
+        unknownMenuCount: menus.length - excludedMenuCount,
+        recommendation: excludedMenuCount > 0 ? "caution" : "insufficient",
+      };
+    }
+    if (!record && datasetMatch) {
+      const evidence = evidenceAssessment("public-menu-only");
+      return {
       place,
+      evidence,
+      linkStatus: datasetMatch.status === "exact"
+        ? "seoul-tourism-exact"
+        : datasetMatch.status === "suggested" ? "seoul-tourism-suggested" : "seoul-tourism-ambiguous",
+      linkLabel: datasetMatch.status === "exact"
+        ? "카카오 지점 ↔ 서울관광재단 식당 정확 연결 · 현재 판매 미확인"
+        : datasetMatch.status === "suggested" ? "서울관광재단 메뉴 1순위 후보" : "서울관광재단 동명 식당 후보 확인 필요",
+      placeIdentity: datasetMatch.status === "exact" ? "exact" : "candidate",
+      menuDataScope: "historical-public",
+      ...(datasetMatch.placeLink ? { placeLink: datasetMatch.placeLink } : {}),
+      datasetMatch,
+      menus: [],
+      checkableMenuCount: 0,
+      candidateMenuCount: 0,
+      excludedMenuCount: 0,
+      unknownMenuCount: datasetMatch.candidates[0]?.menuCount ?? 0,
+      recommendation: "insufficient",
+      };
+    }
+    if (!record) {
+      const evidence = evidenceAssessment("category-only");
+      return {
+      place,
+      evidence,
       linkStatus: "unlinked",
       linkLabel: "카카오 장소만 · 실제 메뉴 미연결",
+      placeIdentity: "unlinked",
+      menuDataScope: "none",
       menus: [],
       checkableMenuCount: 0,
       candidateMenuCount: 0,
       excludedMenuCount: 0,
       unknownMenuCount: 0,
       recommendation: "insufficient",
-    };
+      };
+    }
 
-    const menus = record.menus.map((menu) => evaluateMenu(allergies, foodAllergens, { ...menu, verdict: "unknown", matchedAllergens: [], matchedFoodAllergens: [] }));
+    const evidence = evidenceAssessment(record.evidenceLevel);
+    const menus = record.menus.map((menu) => evaluateMenu(allergies, foodAllergens, { ...menu, verdict: "unknown", matchedAllergens: [], matchedFoodAllergens: [] }, evidence));
     const candidateMenuCount = menus.filter((menu) => menu.verdict === "candidate").length;
     const excludedMenuCount = menus.filter((menu) => menu.verdict === "avoid").length;
     const unknownMenuCount = menus.filter((menu) => menu.verdict === "unknown").length;
     return {
       place,
+      evidence,
       linkStatus: "kakao-place-id",
       linkLabel: "카카오 식당 ID ↔ 우리 메뉴 DB 일치",
+      placeIdentity: "exact",
+      menuDataScope: "verified-place",
       menuSource: record.source,
       menuVerifiedAt: record.verifiedAt,
       menus,

@@ -42,6 +42,12 @@ export const KAKAO_PLACE_FIXTURES: FixturePlace[] = [
     longitude: 127.0228, latitude: 37.4948, placeUrl: "https://map.kakao.com/?q=%ED%99%8D%EC%9A%B4%EA%B0%81", distanceMeters: 700,
     keywords: ["중식", "중국집", "짜장면", "짬뽕", "음식점"],
   },
+  {
+    id: "demo-yukhoe", placeName: "자매집", categoryName: "음식점 > 한식 > 육류", phone: "",
+    addressName: "서울 종로구", roadAddressName: "서울 종로구",
+    longitude: 127.0216, latitude: 37.5702, placeUrl: "https://map.kakao.com/?q=%EC%9E%90%EB%A7%A4%EC%A7%91", distanceMeters: 1200,
+    keywords: ["육회", "한식"],
+  },
 ];
 
 export function fixtureKakaoPlaces(query: string, latitude: number, longitude: number): KakaoPlace[] {
@@ -59,7 +65,7 @@ export function fixtureKakaoPlaces(query: string, latitude: number, longitude: n
 
 export const RESTAURANT_MENU_DB: RestaurantMenuDatabaseRecord[] = [
   {
-    kakaoPlaceId: "demo-pasta-a", storeName: "오후의 파스타", source: "매장 메뉴판 + 업주 확인", verifiedAt: "2026-08-18T10:30:00.000Z",
+    kakaoPlaceId: "demo-pasta-a", storeName: "오후의 파스타", source: "매장 메뉴판 + 업주 확인", verifiedAt: "2026-08-18T10:30:00.000Z", evidenceLevel: "restaurant-verified",
     menus: [
       { id: "tomato-pasta", name: "토마토 파스타", nameEn: "Tomato Pasta", price: 14000, allergens: ["wheat", "tomato"], coverage: "complete", evidence: "업주 확인 레시피" },
       { id: "aglio-olio", name: "알리오 올리오", nameEn: "Aglio e Olio", price: 13500, allergens: ["wheat"], coverage: "complete", evidence: "업주 확인 레시피" },
@@ -69,7 +75,7 @@ export const RESTAURANT_MENU_DB: RestaurantMenuDatabaseRecord[] = [
     ],
   },
   {
-    kakaoPlaceId: "demo-pasta-b", storeName: "라구 테이블", source: "매장 공개 메뉴 + 일부 원재료표", verifiedAt: "2026-08-16T08:10:00.000Z",
+    kakaoPlaceId: "demo-pasta-b", storeName: "라구 테이블", source: "매장 공개 메뉴 + 일부 원재료표", verifiedAt: "2026-08-16T08:10:00.000Z", evidenceLevel: "restaurant-verified",
     menus: [
       { id: "rose", name: "로제 파스타", nameEn: "Rosé Pasta", price: 15500, allergens: ["milk", "wheat", "tomato"], coverage: "complete", evidence: "제품 원재료표 확인" },
       { id: "vongole", name: "봉골레", nameEn: "Vongole", price: 16000, allergens: ["wheat", "shellfish"], coverage: "partial", evidence: "공개 메뉴 설명만 확인" },
@@ -77,7 +83,7 @@ export const RESTAURANT_MENU_DB: RestaurantMenuDatabaseRecord[] = [
     ],
   },
   {
-    kakaoPlaceId: "demo-soondubu", storeName: "강남 순두부마을", source: "업주 등록 메뉴·원재료", verifiedAt: "2026-08-17T06:20:00.000Z",
+    kakaoPlaceId: "demo-soondubu", storeName: "강남 순두부마을", source: "업주 등록 메뉴·원재료", verifiedAt: "2026-08-17T06:20:00.000Z", evidenceLevel: "restaurant-verified",
     menus: [
       { id: "plain", name: "맑은 순두부", nameEn: "Mild Soft Tofu", price: 9000, allergens: ["soy"], coverage: "complete", evidence: "업주 확인" },
       { id: "beef", name: "소고기 순두부", nameEn: "Beef Soft Tofu", price: 11000, allergens: ["soy", "beef", "egg"], coverage: "complete", evidence: "업주 확인" },
@@ -90,7 +96,7 @@ export const RESTAURANT_MENU_DB: RestaurantMenuDatabaseRecord[] = [
     ],
   },
   {
-    kakaoPlaceId: "demo-donkatsu", storeName: "정직한 돈까스", source: "매장 알레르겐 표", verifiedAt: "2026-08-18T02:40:00.000Z",
+    kakaoPlaceId: "demo-donkatsu", storeName: "정직한 돈까스", source: "매장 알레르겐 표", verifiedAt: "2026-08-18T02:40:00.000Z", evidenceLevel: "restaurant-verified",
     menus: [
       { id: "loin", name: "등심 돈까스", nameEn: "Pork Loin Cutlet", price: 12000, allergens: ["pork", "wheat", "egg"], coverage: "complete", evidence: "매장 알레르겐 표" },
       { id: "tenderloin", name: "안심 돈까스", nameEn: "Pork Tenderloin Cutlet", price: 13000, allergens: ["pork", "wheat", "egg"], coverage: "complete", evidence: "매장 알레르겐 표" },
@@ -100,7 +106,7 @@ export const RESTAURANT_MENU_DB: RestaurantMenuDatabaseRecord[] = [
     ],
   },
   {
-    kakaoPlaceId: "demo-chinese", storeName: "홍운각", source: "메뉴판 OCR + 업주 일부 확인", verifiedAt: "2026-08-12T09:00:00.000Z",
+    kakaoPlaceId: "demo-chinese", storeName: "홍운각", source: "메뉴판 OCR + 업주 일부 확인", verifiedAt: "2026-08-12T09:00:00.000Z", evidenceLevel: "restaurant-verified",
     menus: [
       { id: "jajang", name: "짜장면", nameEn: "Jajangmyeon", price: 8000, allergens: ["wheat", "soy", "pork"], coverage: "complete", evidence: "업주 확인" },
       { id: "jjamppong", name: "해물짬뽕", nameEn: "Seafood Jjamppong", price: 10000, allergens: ["wheat", "shrimp", "squid", "shellfish"], coverage: "complete", evidence: "업주 확인" },

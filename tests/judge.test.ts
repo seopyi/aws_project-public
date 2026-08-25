@@ -4,12 +4,25 @@ import { seedMenus } from "@/data/seed";
 import { judgeMenu, judgeMenus } from "@/lib/judge";
 import type { MenuItem, Profile } from "@/lib/types";
 
-const emptyProfile: Profile = { language: "ko", allergies: [], iuisAllergens: [], diets: [], accessibilityMode: false };
+const emptyProfile: Profile = { language: "ko", allergies: [], foodAllergens: [], diets: [], accessibilityMode: false };
 
 test("검증되지 않은 메뉴는 충돌이 없어도 safe가 아니다", () => {
   const unverified = seedMenus.find((menu) => menu.id === "doenjang-jjigae");
   assert.ok(unverified);
   assert.equal(judgeMenu(unverified, emptyProfile).verdict, "ask");
+});
+
+test("사진 OCR과 일반 음식 지식의 추정 재료는 알레르기 판정에 사용하지 않는다", () => {
+  const scanned: MenuItem = {
+    id: "scan-ai-estimate", storeId: "scan:test", name: "해물파전", nameEn: "Seafood Pancake",
+    price: 16000, category: "전", description: "", emoji: "🍽️", spiceLevel: 0, crossContact: [],
+    ingredients: [{ name: "새우", nameEn: "Shrimp", allergens: ["shrimp"] }],
+    provenance: { source: "ai-menu-scan", label: "현재 촬영한 메뉴판", dataAsOf: "2026-08-25", note: "일반 음식 추정" },
+  };
+  const result = judgeMenu(scanned, { ...emptyProfile, allergies: ["shrimp"] });
+  assert.equal(result.evidence.level, "generic-dish-reference");
+  assert.equal(result.evidence.capabilities.canCompareKnownConflicts, false);
+  assert.equal(result.verdict, "ask");
 });
 
 test("검증된 메뉴이면서 프로필 충돌이 없을 때만 safe다", () => {
@@ -25,32 +38,6 @@ test("검증 여부보다 명시적 알레르기 충돌을 우선해 avoid로 �
   const result = judgeMenu(seafood, profile);
   assert.equal(result.verdict, "avoid");
   assert.ok(result.reasons.some((reason) => reason.includes("새우")));
-});
-
-test("WHO/IUIS 상세만 선택해도 부모 식품 알레르기를 적용한다", () => {
-  const seafood = seedMenus.find((menu) => menu.id === "haemul-pajeon");
-  assert.ok(seafood);
-  const profile: Profile = {
-    ...emptyProfile,
-    allergies: [],
-    iuisAllergens: [{ allergen: "egg", name: "Gal d 1", biochemicalName: "Ovomucoid" }],
-  };
-  const result = judgeMenu(seafood, profile);
-  assert.equal(result.verdict, "avoid");
-  assert.ok(result.reasons.some((reason) => reason.includes("Gal d 1 (Ovomucoid)")));
-});
-
-test("WHO/IUIS 아이소알레르겐 선택명을 판정 이유에 보존한다", () => {
-  const seafood = seedMenus.find((menu) => menu.id === "haemul-pajeon");
-  assert.ok(seafood);
-  const profile: Profile = {
-    ...emptyProfile,
-    allergies: [],
-    iuisAllergens: [{ allergen: "egg", name: "Gal d 1", biochemicalName: "Ovomucoid", isoName: "Gal d 1.0101" }],
-  };
-  const result = judgeMenu(seafood, profile);
-  assert.equal(result.verdict, "avoid");
-  assert.ok(result.reasons.some((reason) => reason.includes("Gal d 1.0101 (Ovomucoid)")));
 });
 
 test("종교·채식 조건도 재료 단위로 충돌을 계산한다", () => {

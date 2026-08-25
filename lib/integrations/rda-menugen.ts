@@ -1,5 +1,6 @@
 import { XMLParser } from "fast-xml-parser";
 import { MENUGEN_XML_FIXTURE } from "@/data/fixtures/menugen";
+import { lookupStoredMenuGen } from "@/lib/db/allergen-reference-repository";
 import type { DataSourceStatus } from "@/lib/types";
 import { dataMode, withTimeout, type DataModeOverride } from "@/lib/integrations/common";
 
@@ -177,12 +178,17 @@ function menuGenTimeout(): number {
   return Number.isFinite(configured) ? Math.min(Math.max(configured, 8000), 60000) : 20000;
 }
 
-async function requestMenuGen(key: string, dishName: string, pageSize = process.env.RDA_MENUGEN_PAGE_SIZE?.trim() || "20"): Promise<ParsedMenuGenResponse> {
+async function requestMenuGen(
+  key: string,
+  dishName: string,
+  pageSize = process.env.RDA_MENUGEN_PAGE_SIZE?.trim() || "20",
+  pageNumber = 1,
+): Promise<ParsedMenuGenResponse> {
   const url = new URL(resolveEndpoint());
   url.searchParams.set("service_Type", "xml");
-  url.searchParams.set("Page_No", "1");
+  url.searchParams.set("Page_No", String(pageNumber));
   url.searchParams.set("Page_Size", pageSize);
-  url.searchParams.set("food_Name", dishName);
+  if (dishName.trim()) url.searchParams.set("food_Name", dishName.trim());
   const separator = url.search ? "&" : "?";
   const response = await fetch(`${url.toString()}${separator}serviceKey=${serviceKeyQuery(key)}`, {
     signal: withTimeout(menuGenTimeout()),
@@ -199,6 +205,18 @@ async function requestMenuGen(key: string, dishName: string, pageSize = process.
     }
   }
   return parseMenuGenXml(xml);
+}
+
+export function fetchMenuGenPage(
+  key: string,
+  pageNumber: number,
+  pageSize: number,
+  dishName = "",
+): Promise<ParsedMenuGenResponse> {
+  if (!key.trim()) throw new Error("RDA_MENUGEN_API_KEY가 설정되지 않았습니다.");
+  if (!Number.isInteger(pageNumber) || pageNumber < 1) throw new Error("메뉴젠 페이지 번호는 1 이상이어야 합니다.");
+  if (!Number.isInteger(pageSize) || pageSize < 1 || pageSize > 1000) throw new Error("메뉴젠 페이지 크기는 1~1000이어야 합니다.");
+  return requestMenuGen(key.trim(), dishName, String(pageSize), pageNumber);
 }
 
 function isSuccess(result: ParsedMenuGenResponse): boolean {
@@ -224,11 +242,22 @@ export async function lookupMenuGen(dishName: string, modeOverride?: DataModeOve
       },
     };
   }
+  const stored = await lookupStoredMenuGen(dishName);
+  if (stored.items.length > 0) return {
+    dishes: stored.items,
+    status: {
+      id: "rda-menugen", name: "농진청 메뉴젠", configured: true, reachable: true, healthy: true,
+      mode: "live", message: stored.message, recordCount: stored.items.length, checkedAt: stored.checkedAt,
+    },
+  };
   if (!key) return {
     dishes: [],
     status: {
-      id: "rda-menugen", name: "농진청 메뉴젠", configured: false, reachable: false, healthy: false,
-      mode: "live", message: "실사용 데모: RDA_MENUGEN_API_KEY가 설정되지 않았습니다.", recordCount: 0, checkedAt,
+      id: "rda-menugen", name: "농진청 메뉴젠", configured: stored.available, reachable: stored.available, healthy: stored.available,
+      mode: "live", message: stored.available
+        ? "PostgreSQL 메뉴젠 스냅샷에 일치 음식이 없고 API 키도 없습니다."
+        : "실사용 데모: RDA_MENUGEN_API_KEY가 설정되지 않았습니다.",
+      recordCount: 0, checkedAt,
     },
   };
 
@@ -258,9 +287,15 @@ export async function lookupMenuGen(dishName: string, modeOverride?: DataModeOve
 export async function checkMenuGenConnection(): Promise<DataSourceStatus> {
   const checkedAt = new Date().toISOString();
   const key = process.env.RDA_MENUGEN_API_KEY?.trim();
+  const stored = await lookupStoredMenuGen(process.env.RDA_MENUGEN_HEALTH_QUERY?.trim() || "김치찌개");
+  if (stored.items.length > 0) return {
+    id: "rda-menugen", name: "농진청 메뉴젠", configured: true, reachable: true, healthy: true,
+    mode: "live", message: stored.message, recordCount: stored.items.length, checkedAt: stored.checkedAt,
+  };
   if (!key) return {
-    id: "rda-menugen", name: "농진청 메뉴젠", configured: false, reachable: false, healthy: false,
-    mode: "fixture", message: "RDA_MENUGEN_API_KEY가 설정되지 않았습니다.", checkedAt,
+    id: "rda-menugen", name: "농진청 메뉴젠", configured: stored.available, reachable: stored.available, healthy: stored.available,
+    mode: stored.available ? "live" : "fixture",
+    message: stored.available ? "메뉴젠 DB 스냅샷은 연결됐지만 상태 확인 음식이 없습니다." : "RDA_MENUGEN_API_KEY가 설정되지 않았습니다.", checkedAt,
   };
   try {
     const result = await requestMenuGen(key, process.env.RDA_MENUGEN_HEALTH_QUERY?.trim() || "김치찌개", "1");

@@ -54,7 +54,9 @@ test("live 모드는 키가 없을 때 fixture로 조용히 대체하지 않는�
   }
 });
 
-test("scan 모드는 fixture와 live를 요청 단위로 강제한다", async () => {
+test("scan 모드는 fixture와 live를 요청 단위로 강제한다", {
+  skip: !(process.env.DATABASE_URL || process.env.PGHOST),
+}, async () => {
   const fixture = await analyzeMenu(undefined, "fixture");
   assert.equal(fixture.mode, "fixture");
   assert.equal(fixture.scanner, "fixture");

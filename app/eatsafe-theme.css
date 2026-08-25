@@ -1,0 +1,182 @@
+/* EatSafe Korea design tokens, adapted from the supplied eatsafe-design package. */
+.app-shell {
+  --hanji-50: #fbf5e9;
+  --hanji-100: #f5ecda;
+  --hanji-200: #eee1c9;
+  --hanji-300: #e2d2b4;
+  --hanji-400: #cbb58f;
+  --ink-900: #2e241b;
+  --ink-700: #4a3b2c;
+  --ink-500: #7a6a52;
+  --ink-300: #a79a82;
+  --pine-700: #4c6a34;
+  --pine-600: #5e7f41;
+  --pine-500: #6e9150;
+  --pine-100: #dce7c6;
+  --night-900: #12293e;
+  --night-800: #16344f;
+  --night-700: #1d3a5c;
+  --night-600: #2c5578;
+  --gold-600: #c8912e;
+  --gold-500: #dda63c;
+  --gold-100: #f6e4be;
+  --sky-500: #5b87a6;
+  --sky-100: #d3e1ea;
+  --brick-600: #c6483f;
+  --brick-500: #db5a4e;
+  --brick-100: #f7d8d1;
+  --safe-ink: #3e5a24;
+  --caution-ink: #9a6412;
+  --danger-ink: #a63a31;
+
+  --color-bg: var(--hanji-100);
+  --color-surface: var(--hanji-50);
+  --color-surface-sunken: var(--hanji-200);
+  --color-border: var(--hanji-300);
+  --color-border-strong: var(--hanji-400);
+  --color-text: var(--ink-900);
+  --color-text-body: var(--ink-700);
+  --color-text-muted: var(--ink-500);
+  --color-text-faint: var(--ink-300);
+  --color-primary: var(--pine-600);
+  --color-primary-hover: var(--pine-700);
+  --color-on-primary: var(--hanji-50);
+  --color-secondary: var(--night-700);
+  --color-on-secondary: var(--hanji-50);
+  --color-accent: var(--gold-500);
+  --color-accent-cool: var(--sky-500);
+  --color-nav-bg: var(--hanji-50);
+  --color-nav-border: var(--hanji-300);
+  --color-nav-icon: var(--ink-500);
+  --color-nav-icon-active: var(--pine-600);
+  --color-fab-bg: var(--pine-600);
+  --color-fab-ring: var(--hanji-50);
+  --color-on-fab: var(--hanji-50);
+  --status-safe-bg: var(--pine-100);
+  --status-safe-fg: var(--safe-ink);
+  --status-caution-bg: var(--gold-100);
+  --status-caution-fg: var(--caution-ink);
+  --status-danger-bg: var(--brick-100);
+  --status-danger-fg: var(--danger-ink);
+  --chip-bg: var(--hanji-200);
+  --chip-border: var(--hanji-300);
+  --chip-fg: var(--ink-700);
+  --tile-primary-bg: var(--pine-100);
+  --tile-accent-bg: var(--gold-100);
+  --tile-cool-bg: var(--sky-100);
+
+  --font-display: "Pretendard Variable", "Pretendard", "Noto Sans KR", "Apple SD Gothic Neo", "Malgun Gothic", "Segoe UI", system-ui, sans-serif;
+  --font-body: "Pretendard Variable", "Pretendard", "Noto Sans KR", "Apple SD Gothic Neo", "Malgun Gothic", "Segoe UI", system-ui, sans-serif;
+  --font-mono: "Galmuri9", ui-monospace, monospace;
+  --text-hero: 28px;
+  --text-title: 20px;
+  --text-lg: 17px;
+  --text-base: 15px;
+  --text-sm: 13px;
+  --text-xs: 11px;
+  --leading-tight: 1.25;
+  --leading-body: 1.5;
+  --weight-normal: 400;
+  --weight-medium: 500;
+  --weight-bold: 700;
+
+  --radius-xs: 6px;
+  --radius-sm: 10px;
+  --radius-md: 14px;
+  --radius-lg: 18px;
+  --radius-xl: 24px;
+  --radius-pill: 999px;
+  --radius-round: 50%;
+  --border-1: 1px;
+  --border-2: 2px;
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 20px;
+  --space-6: 24px;
+  --space-8: 32px;
+  --space-10: 40px;
+  --gutter: 16px;
+  --screen-max: 440px;
+  --shadow-card: 3px 3px 0 0 var(--hanji-300), 0 9px 20px -12px rgba(46, 36, 27, .34);
+  --shadow-raised: 0 5px 0 0 var(--pine-700), 0 10px 20px -10px rgba(46, 36, 27, .38);
+  --shadow-fab: 0 6px 0 0 var(--pine-700), 0 12px 22px -7px rgba(46, 36, 27, .46);
+  --shadow-chip: 0 1px 0 0 var(--hanji-300);
+  --ease-out: cubic-bezier(.2, .8, .2, 1);
+  --dur-fast: 120ms;
+  --dur-base: 200ms;
+  --img-render: pixelated;
+
+  width: min(100%, var(--screen-max));
+  min-height: 100dvh;
+  margin: 0 auto;
+  overflow-x: clip;
+  color: var(--color-text-body);
+  background-color: var(--color-bg);
+  background-image:
+    radial-gradient(circle at 1px 1px, color-mix(in srgb, var(--color-border-strong) 17%, transparent) 0 1px, transparent 1.2px),
+    repeating-linear-gradient(118deg, color-mix(in srgb, white 14%, transparent) 0 1px, transparent 1px 9px);
+  background-size: 7px 7px, 100% 11px;
+  font-family: var(--font-body);
+  font-size: var(--text-base);
+  line-height: var(--leading-body);
+  color-scheme: light;
+  -webkit-font-smoothing: antialiased;
+}
+
+.app-shell[data-theme="night"] {
+  --color-bg: var(--night-800);
+  --color-surface: #1e4066;
+  --color-surface-sunken: #183654;
+  --color-border: #2c5578;
+  --color-border-strong: #3a6a93;
+  --color-text: #f5ecda;
+  --color-text-body: #e4d9c4;
+  --color-text-muted: #a9bccf;
+  --color-text-faint: #7a93ac;
+  --color-primary: var(--pine-500);
+  --color-primary-hover: var(--pine-600);
+  --color-on-primary: var(--night-900);
+  --color-secondary: var(--gold-500);
+  --color-on-secondary: var(--night-900);
+  --color-accent: var(--gold-500);
+  --color-accent-cool: #8fb4ce;
+  --color-nav-bg: var(--night-900);
+  --color-nav-border: #2c5578;
+  --color-nav-icon: #a9bccf;
+  --color-nav-icon-active: var(--gold-500);
+  --color-fab-bg: var(--pine-500);
+  --color-fab-ring: var(--night-900);
+  --color-on-fab: var(--night-900);
+  --chip-bg: #1b3a5a;
+  --chip-border: #2c5578;
+  --chip-fg: #d6e2ed;
+  --status-safe-bg: #2e4a2a;
+  --status-safe-fg: #bfe0a6;
+  --status-caution-bg: #4a3a1a;
+  --status-caution-fg: #f2ce86;
+  --status-danger-bg: #4c2620;
+  --status-danger-fg: #f0aea4;
+  --tile-primary-bg: #2e4a2a;
+  --tile-accent-bg: #4a3a1a;
+  --tile-cool-bg: #1f3f5c;
+  --shadow-card: 0 2px 0 0 var(--night-900), 0 6px 16px -8px rgba(0, 0, 0, .5);
+  --shadow-raised: 0 3px 0 0 var(--pine-700), 0 8px 20px -8px rgba(0, 0, 0, .55);
+  --shadow-fab: 0 4px 0 0 var(--pine-700), 0 10px 22px -6px rgba(0, 0, 0, .6);
+  --shadow-chip: 0 1px 0 0 var(--night-900);
+  color-scheme: dark;
+}
+
+.app-shell :where(.es-apptitle, h1, h2, .pixel-title) {
+  font-variant-ligatures: none;
+  text-rendering: optimizeLegibility;
+}
+
+body:has(.app-shell) { background: #e4dccd; }
+
+.app-shell img.pixel,
+.app-shell .pixel img,
+.app-shell [data-pixel] {
+  image-rendering: var(--img-render);
+}

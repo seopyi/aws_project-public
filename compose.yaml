@@ -1,14 +1,79 @@
 services:
+  postgres:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_DB: ${POSTGRES_DB:-eatsafe}
+      POSTGRES_USER: ${POSTGRES_USER:-eatsafe}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-eatsafe}
+    ports:
+      - "${POSTGRES_PORT:-54329}:5432"
+    volumes:
+      - eatsafe-postgres:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${POSTGRES_USER:-eatsafe} -d ${POSTGRES_DB:-eatsafe}"]
+      interval: 3s
+      timeout: 3s
+      retries: 20
+    restart: unless-stopped
+
+  migrate:
+    build:
+      context: .
+      target: dbtools
+    environment:
+      DATABASE_URL: ${DATABASE_URL:-postgresql://eatsafe:eatsafe@postgres:5432/eatsafe}
+      DATABASE_SSL: ${DATABASE_SSL:-disable}
+    depends_on:
+      postgres:
+        condition: service_healthy
+    command: ["sh", "-c", "npm run db:migrate && npm run db:seed"]
+    restart: "no"
+
+  reference-sync:
+    profiles: ["data-sync"]
+    build:
+      context: .
+      target: dbtools
+    environment:
+      DATABASE_URL: ${DATABASE_URL:-postgresql://eatsafe:eatsafe@postgres:5432/eatsafe}
+      DATABASE_SSL: ${DATABASE_SSL:-disable}
+      RDA_MENUGEN_ENDPOINT: ${RDA_MENUGEN_ENDPOINT:-https://apis.data.go.kr/1390803/AgriFood/FdFood1/getKoreanFoodFdFoodList1}
+      RDA_MENUGEN_API_KEY: ${RDA_MENUGEN_API_KEY:-}
+      RDA_MENUGEN_TIMEOUT_MS: ${RDA_MENUGEN_TIMEOUT_MS:-60000}
+      MFDS_API_KEY: ${MFDS_API_KEY:-}
+      MENUGEN_SYNC_PAGE_SIZE: ${MENUGEN_SYNC_PAGE_SIZE:-20}
+      C002_SYNC_PAGE_SIZE: ${C002_SYNC_PAGE_SIZE:-1000}
+      REFERENCE_SYNC_CONCURRENCY: ${REFERENCE_SYNC_CONCURRENCY:-2}
+    depends_on:
+      migrate:
+        condition: service_completed_successfully
+    command: ["npm", "run", "db:sync:references"]
+    restart: "no"
+
+  adminer:
+    image: adminer:4
+    environment:
+      ADMINER_DEFAULT_SERVER: postgres
+    ports:
+      - "127.0.0.1:${ADMINER_PORT:-18080}:8080"
+    depends_on:
+      postgres:
+        condition: service_healthy
+    restart: unless-stopped
+
   eatsafe:
     build: .
     ports:
-      - "3000:3000"
+      - "${APP_PORT:-3000}:3000"
     environment:
+      DATABASE_URL: ${DATABASE_URL:-postgresql://eatsafe:eatsafe@postgres:5432/eatsafe}
+      DATABASE_SSL: ${DATABASE_SSL:-disable}
+      DATABASE_POOL_MAX: ${DATABASE_POOL_MAX:-5}
+      RUN_DB_SETUP: "false"
       SPEECH_MODE: ${SPEECH_MODE:-browser}
       AWS_REGION: ${AWS_REGION:-ap-northeast-2}
       BEDROCK_MODEL_ID: ${BEDROCK_MODEL_ID:-global.amazon.nova-2-lite-v1:0}
       NEXT_PUBLIC_BASE_URL: ${NEXT_PUBLIC_BASE_URL:-http://localhost:3000}
-      DATA_FILE: /app/runtime/state.json
       RDA_MENUGEN_ENDPOINT: ${RDA_MENUGEN_ENDPOINT:-https://apis.data.go.kr/1390803/AgriFood/FdFood1/getKoreanFoodFdFoodList1}
       RDA_MENUGEN_API_KEY: ${RDA_MENUGEN_API_KEY:-}
       RDA_MENUGEN_PAGE_SIZE: ${RDA_MENUGEN_PAGE_SIZE:-20}
@@ -21,9 +86,10 @@ services:
       KAKAO_REST_API_KEY: ${KAKAO_REST_API_KEY:-}
       KAKAO_JAVASCRIPT_KEY: ${KAKAO_JAVASCRIPT_KEY:-}
       KAKAO_SEARCH_RADIUS: ${KAKAO_SEARCH_RADIUS:-5000}
-    volumes:
-      - eatsafe-runtime:/app/runtime
+    depends_on:
+      migrate:
+        condition: service_completed_successfully
     restart: unless-stopped
 
 volumes:
-  eatsafe-runtime:
+  eatsafe-postgres:

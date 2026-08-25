@@ -1,14 +1,13 @@
 import assert from "node:assert/strict";
 import test from "node:test";
 import { summarizePersonalAllergenRisk } from "@/lib/personal-allergen-summary";
+import { evidenceAssessment } from "@/lib/evidence-policy";
 import type { Allergen, AllergenFinding, JudgedMenu, Profile } from "@/lib/types";
 
 const emptyProfile: Profile = {
   language: "ko",
   allergies: [],
   foodAllergens: [],
-  foodProteins: [],
-  iuisAllergens: [],
   diets: [],
   accessibilityMode: false,
 };
@@ -29,6 +28,7 @@ function menu(verdict: JudgedMenu["verdict"]): JudgedMenu {
     verifiedAt: verdict === "safe" ? "2026-08-19T00:00:00.000Z" : undefined,
     verdict,
     reasons: [],
+    evidence: evidenceAssessment(verdict === "safe" ? "restaurant-verified" : "unknown"),
   };
 }
 

@@ -7,8 +7,6 @@ const emptyProfile: Profile = {
   language: "ko",
   allergies: [],
   foodAllergens: [],
-  foodProteins: [],
-  iuisAllergens: [],
   diets: [],
   accessibilityMode: false,
 };

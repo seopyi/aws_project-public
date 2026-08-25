@@ -3,8 +3,8 @@ import test from "node:test";
 import { compactMenuReason } from "@/lib/menu-verdict-display";
 import type { Profile } from "@/lib/types";
 
-const profile: Pick<Profile, "allergies" | "foodAllergens" | "iuisAllergens" | "diets"> = {
-  allergies: ["squid"], foodAllergens: [], iuisAllergens: [], diets: ["vegetarian"],
+const profile: Pick<Profile, "allergies" | "foodAllergens" | "diets"> = {
+  allergies: ["squid"], foodAllergens: [], diets: ["vegetarian"],
 };
 
 test("피해야 하는 재료를 영문명 없이 짧게 표시한다", () => {
@@ -23,7 +23,7 @@ test("안전 또는 확인 필요 판정에는 보조 이유를 붙이지 않는
 });
 
 test("기존 저장 데이터의 전문 단백질 충돌도 쉬운 말로 바꾼다", () => {
-  const emptyProfile = { allergies: [], foodAllergens: [], iuisAllergens: [], diets: [] };
+  const emptyProfile = { allergies: [], foodAllergens: [], diets: [] };
   assert.equal(compactMenuReason({ verdict: "avoid", reasons: ["선택한 상세 단백질: Gly m 1"], ingredients: [] }, emptyProfile), "선택한 알레르기와 충돌");
 });
 

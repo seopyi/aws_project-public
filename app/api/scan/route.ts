@@ -1,6 +1,6 @@
 import { NextResponse } from "next/server";
 import { analyzeMenu } from "@/lib/scan";
-import { saveScannedMenus } from "@/lib/store";
+import { saveLiveScan } from "@/lib/store";
 
 export const runtime = "nodejs";
 
@@ -20,8 +20,16 @@ export async function POST(request: Request) {
       return NextResponse.json({ error: "이미지는 10MB 이하여야 합니다." }, { status: 413 });
     }
     const result = await analyzeMenu(file, requestedMode);
-    if (result.mode === "live") await saveScannedMenus(result.menus);
-    return NextResponse.json({ ...result, storeId: "seoul-table" });
+    const observation = result.mode === "live"
+      ? await saveLiveScan(result.menus, result.knowledgeRecords, result.restaurantHints)
+      : undefined;
+    const { knowledgeRecords: _knowledgeRecords, restaurantHints: _restaurantHints, ...publicResult } = result;
+    return NextResponse.json({
+      ...publicResult,
+      menus: observation?.menus ?? publicResult.menus,
+      observationId: observation?.id,
+      storeId: observation ? `scan:${observation.id}` : "seoul-table",
+    });
   } catch (error) {
     return NextResponse.json({ error: error instanceof Error ? error.message : "메뉴 분석에 실패했습니다." }, { status: 500 });
   }

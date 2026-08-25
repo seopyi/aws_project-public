@@ -9,7 +9,7 @@ const dietConflictLabels: Record<Diet, string> = {
   "no-beef": "소고기 포함",
 };
 
-type ReasonProfile = Pick<Profile, "allergies" | "diets" | "foodAllergens" | "iuisAllergens">;
+type ReasonProfile = Pick<Profile, "allergies" | "diets" | "foodAllergens">;
 
 export function compactMenuReason(
   menu: Pick<JudgedMenu, "verdict" | "reasons" | "ingredients">,
@@ -20,7 +20,6 @@ export function compactMenuReason(
   const selectedFoods = profile.foodAllergens ?? [];
   const effectiveAllergies = new Set([
     ...profile.allergies,
-    ...(profile.iuisAllergens ?? []).map((item) => item.allergen),
     ...selectedFoods.flatMap((sourceId) => {
       const official = FOOD_ALLERGEN_BY_ID.get(sourceId)?.officialAllergen;
       return official ? [official] : [];

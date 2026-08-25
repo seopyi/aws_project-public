@@ -1,8 +1,22 @@
-import type { Allergen } from "@/lib/types";
+import type { Allergen, EvidenceAssessment, EvidenceLevel, MenuDisclosureSourceType } from "@/lib/types";
 
 export type RestaurantMenuCoverage = "complete" | "partial";
 export type RestaurantMenuVerdict = "candidate" | "avoid" | "unknown";
-export type RestaurantLinkStatus = "kakao-place-id" | "unlinked";
+export type RestaurantLinkStatus = "kakao-place-id" | "franchise-branch-exact" | "official-brand-reference" | "seoul-tourism-exact" | "seoul-tourism-suggested" | "seoul-tourism-ambiguous" | "unlinked";
+export type PlaceDataTargetType = "seoul-tourism-restaurant" | "franchise-brand";
+export type PlaceDataLinkStatus = "auto-exact" | "manual-confirmed";
+export type PlaceDataMatchMethod = "name-branch-district-exact" | "name-district-unique" | "brand-alias-exact" | "manual";
+
+export interface PlaceDataLink {
+  kakaoPlaceId: string;
+  targetType: PlaceDataTargetType;
+  targetId: string;
+  linkStatus: PlaceDataLinkStatus;
+  matchMethod: PlaceDataMatchMethod;
+  matchSignals: string[];
+  sourceDataVersion?: string;
+  confirmedAt: string;
+}
 
 export interface KakaoPlace {
   id: string;
@@ -34,6 +48,7 @@ export interface RestaurantMenuDatabaseRecord {
   storeName: string;
   source: string;
   verifiedAt: string;
+  evidenceLevel: EvidenceLevel;
   menus: RestaurantMenuRecord[];
 }
 
@@ -43,12 +58,61 @@ export interface RecommendedRestaurantMenu extends RestaurantMenuRecord {
   matchedFoodAllergens: string[];
 }
 
+export interface SeoulTourismMenuPreview {
+  sourceMenuId: string;
+  nameKo: string;
+  nameEn?: string;
+  nameJa?: string;
+  nameZhCn?: string;
+  nameZhTw?: string;
+  descriptionKo?: string;
+  descriptionEn?: string;
+  descriptionJa?: string;
+  descriptionZhCn?: string;
+  descriptionZhTw?: string;
+}
+
+export interface SeoulTourismRestaurantCandidate {
+  sourceRestaurantId: string;
+  sourceDataVersion?: string;
+  nameKo: string;
+  nameEn?: string;
+  nameJa?: string;
+  nameZhCn?: string;
+  nameZhTw?: string;
+  regionKo?: string;
+  branchKo?: string;
+  menuCount: number;
+  score: number;
+  signals: string[];
+  menus: SeoulTourismMenuPreview[];
+}
+
+export interface SeoulTourismPlaceMatch {
+  status: "exact" | "suggested" | "ambiguous";
+  candidates: SeoulTourismRestaurantCandidate[];
+  placeLink?: PlaceDataLink;
+}
+
 export interface RestaurantRecommendation {
   place: KakaoPlace;
+  evidence: EvidenceAssessment;
   linkStatus: RestaurantLinkStatus;
   linkLabel: string;
+  placeIdentity: "exact" | "candidate" | "unlinked";
+  menuDataScope: "verified-place" | "historical-public" | "brand-reference" | "none";
+  placeLink?: PlaceDataLink;
   menuSource?: string;
   menuVerifiedAt?: string;
+  brandDisclosure?: {
+    brandId: string;
+    brandName: string;
+    sourceType: MenuDisclosureSourceType;
+    sourceUrl?: string;
+    dataAsOf: string;
+    totalMenuCount: number;
+  };
+  datasetMatch?: SeoulTourismPlaceMatch;
   menus: RecommendedRestaurantMenu[];
   checkableMenuCount: number;
   candidateMenuCount: number;

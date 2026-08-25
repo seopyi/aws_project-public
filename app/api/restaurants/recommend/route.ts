@@ -1,38 +1,38 @@
 import { NextResponse } from "next/server";
-import { ALLERGEN_BY_ID } from "@/data/allergens";
-import { FOOD_ALLERGEN_BY_ID } from "@/data/food-allergens";
 import { searchKakaoPlaces } from "@/lib/integrations/kakao-local";
+import { parseRestaurantRecommendationRequest } from "@/lib/restaurant-recommendation-request";
 import { parseRestaurantIntent, recommendRestaurants } from "@/lib/restaurant-recommendation";
-import type { Allergen } from "@/lib/types";
+import { matchKakaoPlacesToSeoulTourismRestaurants } from "@/lib/db/seoul-tourism-restaurant-repository";
+import { resolveFranchisePlaceDataLinks } from "@/lib/franchise-place-link";
 
 export const runtime = "nodejs";
 export const dynamic = "force-dynamic";
 
-export async function GET(request: Request) {
-  const url = new URL(request.url);
-  const mode = url.searchParams.get("mode");
-  if (mode !== "fixture" && mode !== "live") return NextResponse.json({ error: "mode는 fixture 또는 live여야 합니다." }, { status: 400 });
-
-  const query = (url.searchParams.get("query") ?? "음식점").trim().slice(0, 100);
-  const latitude = Number(url.searchParams.get("lat"));
-  const longitude = Number(url.searchParams.get("lng"));
-  if (!Number.isFinite(latitude) || latitude < -90 || latitude > 90 || !Number.isFinite(longitude) || longitude < -180 || longitude > 180) {
-    return NextResponse.json({ error: "유효한 현재 위치가 필요합니다." }, { status: 400 });
+export async function POST(request: Request) {
+  let body: unknown;
+  try {
+    body = await request.json();
+  } catch {
+    return NextResponse.json({ error: "올바른 JSON 요청 본문이 필요합니다." }, { status: 400 });
   }
 
-  const profileAllergies = (url.searchParams.get("allergies") ?? "").split(",")
-    .filter((value): value is Allergen => ALLERGEN_BY_ID.has(value as Allergen));
-  const profileFoodAllergens = (url.searchParams.get("foodAllergens") ?? "").split(",").filter((value) => FOOD_ALLERGEN_BY_ID.has(value));
-  const intent = parseRestaurantIntent(query, profileAllergies, profileFoodAllergens);
-  const lookup = await searchKakaoPlaces(intent.keyword, latitude, longitude, mode);
+  const parsed = parseRestaurantRecommendationRequest(body);
+  if (!parsed.ok) return NextResponse.json({ error: parsed.error }, { status: 400 });
+  const { query, latitude, longitude, allergies, foodAllergens } = parsed.value;
+  const intent = parseRestaurantIntent(query, allergies, foodAllergens);
+  const lookup = await searchKakaoPlaces(intent.keyword, latitude, longitude, "live");
   if (!lookup.status.healthy && lookup.places.length === 0) {
     return NextResponse.json({ error: lookup.status.message, source: lookup.status }, { status: 503 });
   }
 
+  const [datasetMatches, franchisePlaceLinks] = await Promise.all([
+    matchKakaoPlacesToSeoulTourismRestaurants(lookup.places),
+    resolveFranchisePlaceDataLinks(lookup.places),
+  ]);
   return NextResponse.json({
     intent,
-    recommendations: recommendRestaurants(lookup.places, intent.allergies, intent.foodAllergens),
+    recommendations: recommendRestaurants(lookup.places, intent.allergies, intent.foodAllergens, datasetMatches, franchisePlaceLinks),
     source: lookup.status,
     center: { latitude, longitude },
-  });
+  }, { headers: { "Cache-Control": "no-store" } });
 }

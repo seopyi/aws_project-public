@@ -5,6 +5,8 @@ runtime
 npm-debug.log*
 docs
 tests
+infra
+tmp
 .env
 .env.*
 !.env.example

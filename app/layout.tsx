@@ -1,5 +1,8 @@
 import type { Metadata, Viewport } from "next";
 import "./globals.css";
+import "./eatsafe-theme.css";
+import "./eatsafe-components.css";
+import "./customer-theme.css";
 
 export const metadata: Metadata = {
   title: "먹어도돼 · EatSafe Korea",
@@ -10,7 +13,7 @@ export const metadata: Metadata = {
 export const viewport: Viewport = {
   width: "device-width",
   initialScale: 1,
-  themeColor: "#f65f2a",
+  themeColor: "#f5ecda",
 };
 
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {

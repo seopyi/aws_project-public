@@ -1,0 +1,5132 @@
+{
+  "meta": {
+    "schemaVersion": 1,
+    "generatedAt": "2026-08-25T00:00:00Z",
+    "sourceFileName": "K프랜차이즈_알레르기DB.xlsx",
+    "selectedBrandCount": 5,
+    "menuCount": 369,
+    "scope": "출처 확인 4개 브랜드와 사용자가 공식자료로 확인한 설빙 워크북 1개 브랜드를 선별",
+    "safetyBoundary": "브랜드 공식 자료의 구조화본이며 공개 원본 URL·발행일·최신성·현재 매장 레시피·교차접촉·안전을 보증하지 않음"
+  },
+  "brands": [
+    {
+      "id": "hosigi-two-chickens",
+      "nameKo": "호식이두마리치킨",
+      "nameEn": "Hosigi Two Chickens",
+      "sourceType": "official-capture",
+      "sourceUrl": null,
+      "sourceLabels": [
+        "사용자 제공 공식 알레르기 유발물질 표 캡처 (치킨/사이드/기타 전 카테고리)"
+      ],
+      "collectedAt": "2026-08-24",
+      "menus": [
+        {
+          "id": "hosigi-two-chickens-a489de18a3d3",
+          "category": "치킨",
+          "nameKo": "딥블랙갈릭치킨",
+          "nameEn": "Deep Black Garlic Chicken",
+          "rawAllergenText": "밀, 대두, 닭고기",
+          "allergens": [
+            "soy",
+            "wheat",
+            "chicken"
+          ]
+        },
+        {
+          "id": "hosigi-two-chickens-836172d5ef8a",
+          "category": "치킨",
+          "nameKo": "깐쇼킹치킨",
+          "nameEn": "Ganshoking Chicken",
+          "rawAllergenText": "밀, 대두, 토마토, 닭고기, 쇠고기, 새우",
+          "allergens": [
+            "soy",
+            "wheat",
+            "shrimp",
+            "tomato",
+            "chicken",
+            "beef"
+          ]
+        },
+        {
+          "id": "hosigi-two-chickens-4166479dad13",
+          "category": "치킨",
+          "nameKo": "맵시크치킨",
+          "nameEn": "Maepsik Chicken",
+          "rawAllergenText": "밀, 대두, 토마토, 난류, 우유, 닭고기, 쇠고기, 조개류",
+          "allergens": [
+            "egg",
+            "milk",
+            "soy",
+            "wheat",
+            "tomato",
+            "chicken",
+            "beef",
+            "shellfish"
+          ]
+        },
+        {
+          "id": "hosigi-two-chickens-357f82b50f47",
+          "category": "치킨",
+          "nameKo": "크리스피골드",
+          "nameEn": "Crispy Gold",
+          "rawAllergenText": "밀, 대두, 우유, 닭고기, 쇠고기",
+          "allergens": [
+            "milk",
+            "soy",
+            "wheat",
+            "chicken",
+            "beef"
+          ]
+        },
+        {
+          "id": "hosigi-two-chickens-0d9e01c4fe75",
+          "category": "치킨",
+          "nameKo": "수라깐풍치킨",
+          "nameEn": "Sura Ganpung (Sweet-Spicy Glaze) Chicken",
+          "rawAllergenText": "밀, 대두, 닭고기, 쇠고기",
+          "allergens": [
+            "soy",
+            "wheat",
+            "chicken",
+            "beef"
+          ]
+        },
+        {
+          "id": "hosigi-two-chickens-db81af617b90",
+          "category": "치킨",
+          "nameKo": "요거치즈닝치킨",
+          "nameEn": "Yogurt Cheesening Chicken",
+          "rawAllergenText": "밀, 대두, 토마토, 난류, 우유, 닭고기, 쇠고기",
+          "allergens": [
+            "egg",
+            "milk",
+            "soy",
+            "wheat",
+            "tomato",
+            "chicken",
+            "beef"
+          ]
+        },
+        {
+          "id": "hosigi-two-chickens-4083be239e5c",
+          "category": "치킨",
+          "nameKo": "타코마요치킨",
+          "nameEn": "Taco Mayo Chicken",
+          "rawAllergenText": "밀, 대두, 토마토, 난류, 우유, 닭고기, 쇠고기",
+          "allergens": [
+            "egg",
+            "milk",
+            "soy",
+            "wheat",
+            "tomato",
+            "chicken",
+            "beef"
+          ]
+        },
+        {
+          "id": "hosigi-two-chickens-00415404ea59",
+          "category": "치킨",
+          "nameKo": "레몬크림탕슈",
+          "nameEn": "Lemon Cream Tangsu",
+          "rawAllergenText": "밀, 대두, 토마토, 난류, 우유, 닭고기, 쇠고기",
+          "allergens": [
+            "egg",
+            "milk",
+            "soy",
+            "wheat",
+            "tomato",
+            "chicken",
+            "beef"
+          ]
+        },
+        {
+          "id": "hosigi-two-chickens-951ef3be6eea",
+          "category": "치킨",
+          "nameKo": "후라이드치킨",
+          "nameEn": "Fried Chicken",
+          "rawAllergenText": "밀, 닭고기",
+          "allergens": [
+            "wheat",
+            "chicken"
+          ]
+        },
+        {
+          "id": "hosigi-two-chickens-bf02da885337",
+          "category": "치킨",
+          "nameKo": "안심텐더",
+          "nameEn": "Tenderloin Tender",
+          "rawAllergenText": "계란, 우유, 밀, 대두, 닭고기, 쇠고기",
+          "allergens": [
+            "egg",
+            "milk",
+            "soy",
+            "wheat",
+            "chicken",
+            "beef"
+          ]
+        },
+        {
+          "id": "hosigi-two-chickens-d587f178bd93",
+          "category": "치킨",
+          "nameKo": "간장치킨",
+          "nameEn": "Soy Glaze Chicken",
+          "rawAllergenText": "밀, 대두, 닭고기",
+          "allergens": [
+            "soy",
+            "wheat",
+            "chicken"
+          ]
+        },
+        {
+          "id": "hosigi-two-chickens-7b66c9048799",
+          "category": "치킨",
+          "nameKo": "양념치킨",
+          "nameEn": "Yangnyeom Chicken",
+          "rawAllergenText": "계란, 우유, 밀, 땅콩, 대두, 닭고기, 쇠고기, 토마토",
+          "allergens": [
+            "egg",
+            "milk",
+            "peanut",
+            "soy",
+            "wheat",
+            "tomato",
+            "chicken",
+            "beef"
+          ]
+        },
+        {
+          "id": "hosigi-two-chickens-6d41267b1bb7",
+          "category": "치킨",
+          "nameKo": "매운간장치킨",
+          "nameEn": "Spicy Soy Glaze Chicken",
+          "rawAllergenText": "밀, 대두, 닭고기",
+          "allergens": [
+            "soy",
+            "wheat",
+            "chicken"
+          ]
+        },
+        {
+          "id": "hosigi-two-chickens-207958615dbe",
+          "category": "치킨",
+          "nameKo": "매운양념치킨",
+          "nameEn": "Spicy Yangnyeom Chicken",
+          "rawAllergenText": "계란, 우유, 밀, 땅콩, 대두, 닭고기, 쇠고기, 토마토",
+          "allergens": [
+            "egg",
+            "milk",
+            "peanut",
+            "soy",
+            "wheat",
+            "tomato",
+            "chicken",
+            "beef"
+          ]
+        },
+        {
+          "id": "hosigi-two-chickens-cbe52bb76cd4",
+          "category": "치킨",
+          "nameKo": "청양고추마요치킨",
+          "nameEn": "Cheongyang Chili Mayo Chicken",
+          "rawAllergenText": "밀, 대두, 난류, 닭고기, 쇠고기",
+          "allergens": [
+            "egg",
+            "soy",
+            "wheat",
+            "chicken",
+            "beef"
+          ]
+        },
+        {
+          "id": "hosigi-two-chickens-f5c8c8b6705e",
+          "category": "사이드",
+          "nameKo": "크리스피치킨넥",
+          "nameEn": "Crispy Chicken Neck",
+          "rawAllergenText": "밀, 대두, 우유, 닭고기, 쇠고기",
+          "allergens": [
+            "milk",
+            "soy",
+            "wheat",
+            "chicken",
+            "beef"
+          ]
+        },
+        {
+          "id": "hosigi-two-chickens-c1ca6a47de9f",
+          "category": "사이드",
+          "nameKo": "체다마요감자튀김",
+          "nameEn": "Cheddar Mayo Potato Fried",
+          "rawAllergenText": "밀, 대두, 난류, 우유, 쇠고기",
+          "allergens": [
+            "egg",
+            "milk",
+            "soy",
+            "wheat",
+            "beef"
+          ]
+        },
+        {
+          "id": "hosigi-two-chickens-e30bba6e92f7",
+          "category": "사이드",
+          "nameKo": "치폴레감자튀김",
+          "nameEn": "Chipotle Potato Fried",
+          "rawAllergenText": "밀, 대두, 토마토, 난류, 우유, 쇠고기",
+          "allergens": [
+            "egg",
+            "milk",
+            "soy",
+            "wheat",
+            "tomato",
+            "beef"
+          ]
+        },
+        {
+          "id": "hosigi-two-chickens-00d4bab6607f",
+          "category": "사이드",
+          "nameKo": "쉬림프 미니튀김-칠리",
+          "nameEn": "Shrimp Mini Fried - Chili",
+          "rawAllergenText": "밀, 대두, 토마토, 쇠고기, 새우",
+          "allergens": [
+            "soy",
+            "wheat",
+            "shrimp",
+            "tomato",
+            "beef"
+          ]
+        },
+        {
+          "id": "hosigi-two-chickens-8d99770571cc",
+          "category": "사이드",
+          "nameKo": "쉬림프 미니튀김-레몬크림",
+          "nameEn": "Shrimp Mini Fried - Lemon Cream",
+          "rawAllergenText": "밀, 대두, 토마토, 난류, 우유, 쇠고기, 새우",
+          "allergens": [
+            "egg",
+            "milk",
+            "soy",
+            "wheat",
+            "shrimp",
+            "tomato",
+            "beef"
+          ]
+        },
+        {
+          "id": "hosigi-two-chickens-c9019d2edec8",
+          "category": "사이드",
+          "nameKo": "감자볼튀김",
+          "nameEn": "Potato Ball Fried",
+          "rawAllergenText": "밀, 난류, 우유",
+          "allergens": [
+            "egg",
+            "milk",
+            "wheat"
+          ]
+        },
+        {
+          "id": "hosigi-two-chickens-76d62b2f8b1a",
+          "category": "사이드",
+          "nameKo": "감자튀김",
+          "nameEn": "Potato Fried",
+          "rawAllergenText": "밀",
+          "allergens": [
+            "wheat"
+          ]
+        },
+        {
+          "id": "hosigi-two-chickens-fae2ae914334",
+          "category": "사이드",
+          "nameKo": "마늘떡볶이",
+          "nameEn": "Garlic Tteokbokki",
+          "rawAllergenText": "우유, 밀, 대두, 토마토, 닭고기, 쇠고기",
+          "allergens": [
+            "milk",
+            "soy",
+            "wheat",
+            "tomato",
+            "chicken",
+            "beef"
+          ]
+        },
+        {
+          "id": "hosigi-two-chickens-71e14702e145",
+          "category": "사이드",
+          "nameKo": "로제비엔나떡볶이",
+          "nameEn": "Rose Vienna Sausage Tteokbokki",
+          "rawAllergenText": "밀, 대두, 돼지고기, 우유, 닭고기, 쇠고기, 굴, 조개류",
+          "allergens": [
+            "milk",
+            "soy",
+            "wheat",
+            "pork",
+            "chicken",
+            "beef",
+            "shellfish"
+          ]
+        },
+        {
+          "id": "hosigi-two-chickens-e0a82880396c",
+          "category": "사이드",
+          "nameKo": "트리플치즈볼",
+          "nameEn": "Triple Cheese Ball",
+          "rawAllergenText": "대두, 우유, 쇠고기",
+          "allergens": [
+            "milk",
+            "soy",
+            "beef"
+          ]
+        },
+        {
+          "id": "hosigi-two-chickens-c5d1e44ef11e",
+          "category": "사이드",
+          "nameKo": "허니갈릭치즈볼",
+          "nameEn": "Honey Garlic Cheese Ball",
+          "rawAllergenText": "밀, 대두, 우유",
+          "allergens": [
+            "milk",
+            "soy",
+            "wheat"
+          ]
+        },
+        {
+          "id": "hosigi-two-chickens-c706ec6089dd",
+          "category": "사이드",
+          "nameKo": "닭발튀김",
+          "nameEn": "Dakbal (chicken feet) Fried",
+          "rawAllergenText": "밀, 대두, 토마토, 우유, 닭고기, 쇠고기",
+          "allergens": [
+            "milk",
+            "soy",
+            "wheat",
+            "tomato",
+            "chicken",
+            "beef"
+          ]
+        },
+        {
+          "id": "hosigi-two-chickens-c06b7166df27",
+          "category": "사이드",
+          "nameKo": "똥집튀김",
+          "nameEn": "Gizzard Fried",
+          "rawAllergenText": "밀, 대두, 토마토, 우유, 닭고기, 쇠고기",
+          "allergens": [
+            "milk",
+            "soy",
+            "wheat",
+            "tomato",
+            "chicken",
+            "beef"
+          ]
+        },
+        {
+          "id": "hosigi-two-chickens-0799ca4424a3",
+          "category": "사이드",
+          "nameKo": "똥집 미니튀김(핫소스)",
+          "nameEn": "Gizzard Mini Fried (Hot Sauce)",
+          "rawAllergenText": "밀, 대두, 토마토, 난류, 우유, 닭고기, 쇠고기, 조개류",
+          "allergens": [
+            "egg",
+            "milk",
+            "soy",
+            "wheat",
+            "tomato",
+            "chicken",
+            "beef",
+            "shellfish"
+          ]
+        },
+        {
+          "id": "hosigi-two-chickens-0fefc9802397",
+          "category": "기타",
+          "nameKo": "호식이양념소스(팩소스)",
+          "nameEn": "Hosigi Yangnyeom Sauce (Sauce Packet)",
+          "rawAllergenText": "밀, 대두, 땅콩, 토마토, 난류, 우유, 닭고기, 쇠고기",
+          "allergens": [
+            "egg",
+            "milk",
+            "peanut",
+            "soy",
+            "wheat",
+            "tomato",
+            "chicken",
+            "beef"
+          ]
+        },
+        {
+          "id": "hosigi-two-chickens-c0b55a0cc8ea",
+          "category": "기타",
+          "nameKo": "청양마요소스(팩소스)",
+          "nameEn": "Cheongyang Mayo Sauce (Sauce Packet)",
+          "rawAllergenText": "대두, 난류, 쇠고기",
+          "allergens": [
+            "egg",
+            "soy",
+            "beef"
+          ]
+        },
+        {
+          "id": "hosigi-two-chickens-e82fecf35589",
+          "category": "기타",
+          "nameKo": "레몬크림탕슈소스(팩소스)",
+          "nameEn": "Lemon Cream Tangsu Sauce (Sauce Packet)",
+          "rawAllergenText": "대두, 토마토, 난류, 우유, 쇠고기",
+          "allergens": [
+            "egg",
+            "milk",
+            "soy",
+            "tomato",
+            "beef"
+          ]
+        },
+        {
+          "id": "hosigi-two-chickens-63b394712268",
+          "category": "기타",
+          "nameKo": "허니머스타드(팩소스)",
+          "nameEn": "Honey Mustard (Sauce Packet)",
+          "rawAllergenText": "대두, 나류, 쇠고기",
+          "allergens": [
+            "egg",
+            "soy",
+            "beef"
+          ]
+        },
+        {
+          "id": "hosigi-two-chickens-dcea988667ab",
+          "category": "기타",
+          "nameKo": "토마토케찹(팩소스)",
+          "nameEn": "Tomato Ketchup (Sauce Packet)",
+          "rawAllergenText": "토마토",
+          "allergens": [
+            "tomato"
+          ]
+        },
+        {
+          "id": "hosigi-two-chickens-371a1c8057b7",
+          "category": "기타",
+          "nameKo": "딜요거트소스(컵소스)",
+          "nameEn": "Dill Yogurt Sauce (Sauce Cup)",
+          "rawAllergenText": "대두, 토마토, 난류",
+          "allergens": [
+            "egg",
+            "soy",
+            "tomato"
+          ]
+        },
+        {
+          "id": "hosigi-two-chickens-e9060f3eb3cb",
+          "category": "기타",
+          "nameKo": "호식이갈릭치즈시즈닝(팩분말)",
+          "nameEn": "Hosigi Garlic Cheese Seasoning (Powder Packet)",
+          "rawAllergenText": "대두, 토마토, 난류, 우유, 쇠고기",
+          "allergens": [
+            "egg",
+            "milk",
+            "soy",
+            "tomato",
+            "beef"
+          ]
+        },
+        {
+          "id": "hosigi-two-chickens-493f08d4aca1",
+          "category": "기타",
+          "nameKo": "치킨무",
+          "nameEn": "Pickled Chicken Radish",
+          "rawAllergenText": "페닐알라닌 함유",
+          "allergens": []
+        }
+      ]
+    },
+    {
+      "id": "momstouch",
+      "nameKo": "맘스터치",
+      "nameEn": "Moms Touch",
+      "sourceType": "user-provided-image",
+      "sourceUrl": null,
+      "sourceLabels": [
+        "사용자 제공 이미지 (맘스터치)"
+      ],
+      "collectedAt": "2026-08-24",
+      "menus": [
+        {
+          "id": "momstouch-96b955603a3e",
+          "category": "버거",
+          "nameKo": "내슈빌 핫치즈버거",
+          "nameEn": "내슈빌 핫치즈버거",
+          "rawAllergenText": "알류, 우유, 대두, 밀, 토마토, 닭고기, 조개류",
+          "allergens": [
+            "egg",
+            "milk",
+            "soy",
+            "wheat",
+            "tomato",
+            "chicken",
+            "shellfish"
+          ]
+        },
+        {
+          "id": "momstouch-447f3be338db",
+          "category": "버거",
+          "nameKo": "에그에이징 대금마요버거",
+          "nameEn": "에그에이징 대금마요버거",
+          "rawAllergenText": "알류, 우유, 대두, 밀, 토마토, 닭고기, 쇠고기, 조개류",
+          "allergens": [
+            "egg",
+            "milk",
+            "soy",
+            "wheat",
+            "tomato",
+            "chicken",
+            "beef",
+            "shellfish"
+          ]
+        },
+        {
+          "id": "momstouch-0cb534b98994",
+          "category": "버거",
+          "nameKo": "한라봉싸이버거",
+          "nameEn": "한라봉싸이버거",
+          "rawAllergenText": "알류, 우유, 대두, 밀, 토마토, 닭고기, 쇠고기, 조개류",
+          "allergens": [
+            "egg",
+            "milk",
+            "soy",
+            "wheat",
+            "tomato",
+            "chicken",
+            "beef",
+            "shellfish"
+          ]
+        },
+        {
+          "id": "momstouch-c7c363098497",
+          "category": "버거",
+          "nameKo": "매직풍 싸이버거",
+          "nameEn": "매직풍 싸이버거",
+          "rawAllergenText": "알류, 우유, 땅콩, 대두, 밀, 아황산류, 닭고기",
+          "allergens": [
+            "egg",
+            "milk",
+            "peanut",
+            "soy",
+            "wheat",
+            "sulfites",
+            "chicken"
+          ]
+        },
+        {
+          "id": "momstouch-e3e4be8934f3",
+          "category": "버거",
+          "nameKo": "마살라버거",
+          "nameEn": "마살라버거",
+          "rawAllergenText": "알류, 우유, 대두, 밀, 토마토, 닭고기",
+          "allergens": [
+            "egg",
+            "milk",
+            "soy",
+            "wheat",
+            "tomato",
+            "chicken"
+          ]
+        },
+        {
+          "id": "momstouch-04fb87ca5ea5",
+          "category": "버거",
+          "nameKo": "후렌치족 싸이버거",
+          "nameEn": "후렌치족 싸이버거",
+          "rawAllergenText": "알류, 우유, 대두, 밀, 토마토, 닭고기, 쇠고기",
+          "allergens": [
+            "egg",
+            "milk",
+            "soy",
+            "wheat",
+            "tomato",
+            "chicken",
+            "beef"
+          ]
+        },
+        {
+          "id": "momstouch-72493a8aa4a0",
+          "category": "버거",
+          "nameKo": "후렌치족 통새우버거",
+          "nameEn": "후렌치족 통새우버거",
+          "rawAllergenText": "알류, 우유, 대두, 밀, 게, 토마토, 아황산류, 닭고기, 쇠고기",
+          "allergens": [
+            "egg",
+            "milk",
+            "soy",
+            "wheat",
+            "crab",
+            "tomato",
+            "sulfites",
+            "chicken",
+            "beef"
+          ]
+        },
+        {
+          "id": "momstouch-d7111045ba14",
+          "category": "버거",
+          "nameKo": "슈퍼싸이버거",
+          "nameEn": "슈퍼싸이버거",
+          "rawAllergenText": "알류, 우유, 대두, 밀, 토마토, 닭고기",
+          "allergens": [
+            "egg",
+            "milk",
+            "soy",
+            "wheat",
+            "tomato",
+            "chicken"
+          ]
+        },
+        {
+          "id": "momstouch-120452128a4c",
+          "category": "버거",
+          "nameKo": "셰프스K 싸이버거",
+          "nameEn": "셰프스K 싸이버거",
+          "rawAllergenText": "알류, 우유, 대두, 밀, 돼지고기, 토마토, 닭고기, 쇠고기",
+          "allergens": [
+            "egg",
+            "milk",
+            "soy",
+            "wheat",
+            "pork",
+            "tomato",
+            "chicken",
+            "beef"
+          ]
+        },
+        {
+          "id": "momstouch-88f1c16d0b62",
+          "category": "버거",
+          "nameKo": "화이트모모크 디럭스버거",
+          "nameEn": "화이트모모크 디럭스버거",
+          "rawAllergenText": "알류, 우유, 대두, 밀, 토마토, 닭고기",
+          "allergens": [
+            "egg",
+            "milk",
+            "soy",
+            "wheat",
+            "tomato",
+            "chicken"
+          ]
+        },
+        {
+          "id": "momstouch-722bde189347",
+          "category": "버거",
+          "nameKo": "셰프스 버번 싸이버거",
+          "nameEn": "셰프스 버번 싸이버거",
+          "rawAllergenText": "알류, 우유, 대두, 밀, 돼지고기, 토마토, 닭고기, 쇠고기",
+          "allergens": [
+            "egg",
+            "milk",
+            "soy",
+            "wheat",
+            "pork",
+            "tomato",
+            "chicken",
+            "beef"
+          ]
+        },
+        {
+          "id": "momstouch-426e62fccd3f",
+          "category": "버거",
+          "nameKo": "아라비아따치즈버거",
+          "nameEn": "아라비아따치즈버거",
+          "rawAllergenText": "알류, 우유, 대두, 밀, 토마토, 닭고기, 쇠고기, 조개류",
+          "allergens": [
+            "egg",
+            "milk",
+            "soy",
+            "wheat",
+            "tomato",
+            "chicken",
+            "beef",
+            "shellfish"
+          ]
+        },
+        {
+          "id": "momstouch-77e4a2551bc0",
+          "category": "버거",
+          "nameKo": "딥치즈싸이버거",
+          "nameEn": "딥치즈싸이버거",
+          "rawAllergenText": "알류, 우유, 대두, 밀, 토마토, 닭고기",
+          "allergens": [
+            "egg",
+            "milk",
+            "soy",
+            "wheat",
+            "tomato",
+            "chicken"
+          ]
+        },
+        {
+          "id": "momstouch-6d42f315cc02",
+          "category": "버거",
+          "nameKo": "화이트갈릭싸이버거",
+          "nameEn": "화이트갈릭싸이버거",
+          "rawAllergenText": "알류, 우유, 대두, 밀, 돼지고기, 토마토, 닭고기, 쇠고기",
+          "allergens": [
+            "egg",
+            "milk",
+            "soy",
+            "wheat",
+            "pork",
+            "tomato",
+            "chicken",
+            "beef"
+          ]
+        },
+        {
+          "id": "momstouch-5f49c51bd0e1",
+          "category": "버거",
+          "nameKo": "쉬림프 싸이플렉스버거",
+          "nameEn": "쉬림프 싸이플렉스버거",
+          "rawAllergenText": "알류, 우유, 대두, 밀, 게, 토마토, 닭고기",
+          "allergens": [
+            "egg",
+            "milk",
+            "soy",
+            "wheat",
+            "crab",
+            "tomato",
+            "chicken"
+          ]
+        },
+        {
+          "id": "momstouch-2d4d8a17b9d6",
+          "category": "버거",
+          "nameKo": "싸이플렉스버거",
+          "nameEn": "싸이플렉스버거",
+          "rawAllergenText": "알류, 우유, 대두, 밀, 토마토, 닭고기",
+          "allergens": [
+            "egg",
+            "milk",
+            "soy",
+            "wheat",
+            "tomato",
+            "chicken"
+          ]
+        },
+        {
+          "id": "momstouch-8c8e86d46807",
+          "category": "버거",
+          "nameKo": "싸이버거",
+          "nameEn": "싸이버거",
+          "rawAllergenText": "알류, 우유, 대두, 밀, 닭고기",
+          "allergens": [
+            "egg",
+            "milk",
+            "soy",
+            "wheat",
+            "chicken"
+          ]
+        },
+        {
+          "id": "momstouch-2d46c280c96a",
+          "category": "버거",
+          "nameKo": "불싸이버거",
+          "nameEn": "불싸이버거",
+          "rawAllergenText": "알류, 우유, 대두, 밀, 닭고기, 쇠고기, 오징어, 조개류",
+          "allergens": [
+            "egg",
+            "milk",
+            "soy",
+            "wheat",
+            "chicken",
+            "beef",
+            "squid",
+            "shellfish"
+          ]
+        },
+        {
+          "id": "momstouch-08e74780844e",
+          "category": "버거",
+          "nameKo": "불릿버거",
+          "nameEn": "불릿버거",
+          "rawAllergenText": "알류, 우유, 대두, 밀, 토마토, 닭고기",
+          "allergens": [
+            "egg",
+            "milk",
+            "soy",
+            "wheat",
+            "tomato",
+            "chicken"
+          ]
+        },
+        {
+          "id": "momstouch-0cd7130ba266",
+          "category": "버거",
+          "nameKo": "딥치즈조버거",
+          "nameEn": "딥치즈조버거",
+          "rawAllergenText": "알류, 우유, 대두, 밀, 닭고기",
+          "allergens": [
+            "egg",
+            "milk",
+            "soy",
+            "wheat",
+            "chicken"
+          ]
+        },
+        {
+          "id": "momstouch-20f586409942",
+          "category": "버거",
+          "nameKo": "언빌리버블버거",
+          "nameEn": "언빌리버블버거",
+          "rawAllergenText": "알류, 우유, 대두, 밀, 게, 닭고기, 조개류",
+          "allergens": [
+            "egg",
+            "milk",
+            "soy",
+            "wheat",
+            "crab",
+            "chicken",
+            "shellfish"
+          ]
+        },
+        {
+          "id": "momstouch-37ab77aed590",
+          "category": "버거",
+          "nameKo": "화이트갈릭버거",
+          "nameEn": "화이트갈릭버거",
+          "rawAllergenText": "알류, 우유, 대두, 밀, 돼지고기, 토마토, 닭고기",
+          "allergens": [
+            "egg",
+            "milk",
+            "soy",
+            "wheat",
+            "pork",
+            "tomato",
+            "chicken"
+          ]
+        },
+        {
+          "id": "momstouch-b187f931b37a",
+          "category": "버거",
+          "nameKo": "새우불고기버거",
+          "nameEn": "새우불고기버거",
+          "rawAllergenText": "알류, 우유, 대두, 밀, 게, 토마토, 닭고기, 쇠고기, 조개류",
+          "allergens": [
+            "egg",
+            "milk",
+            "soy",
+            "wheat",
+            "crab",
+            "tomato",
+            "chicken",
+            "beef",
+            "shellfish"
+          ]
+        },
+        {
+          "id": "momstouch-491c7520aabd",
+          "category": "버거",
+          "nameKo": "불고기버거",
+          "nameEn": "불고기버거",
+          "rawAllergenText": "알류, 우유, 대두, 밀, 토마토, 닭고기, 쇠고기, 조개류",
+          "allergens": [
+            "egg",
+            "milk",
+            "soy",
+            "wheat",
+            "tomato",
+            "chicken",
+            "beef",
+            "shellfish"
+          ]
+        },
+        {
+          "id": "momstouch-d6b9a16a2de5",
+          "category": "버거",
+          "nameKo": "디럭스불고기버거",
+          "nameEn": "디럭스불고기버거",
+          "rawAllergenText": "알류, 우유, 대두, 밀, 토마토, 닭고기, 쇠고기, 조개류",
+          "allergens": [
+            "egg",
+            "milk",
+            "soy",
+            "wheat",
+            "tomato",
+            "chicken",
+            "beef",
+            "shellfish"
+          ]
+        },
+        {
+          "id": "momstouch-7a90c539dee3",
+          "category": "버거",
+          "nameKo": "통새우버거",
+          "nameEn": "통새우버거",
+          "rawAllergenText": "알류, 우유, 대두, 밀, 게, 닭고기",
+          "allergens": [
+            "egg",
+            "milk",
+            "soy",
+            "wheat",
+            "crab",
+            "chicken"
+          ]
+        },
+        {
+          "id": "momstouch-654dab5fde14",
+          "category": "버거",
+          "nameKo": "매직풍 비프버거",
+          "nameEn": "매직풍 비프버거",
+          "rawAllergenText": "알류, 우유, 땅콩, 대두, 밀, 토마토, 아황산류, 쇠고기",
+          "allergens": [
+            "egg",
+            "milk",
+            "peanut",
+            "soy",
+            "wheat",
+            "tomato",
+            "sulfites",
+            "beef"
+          ]
+        },
+        {
+          "id": "momstouch-59dec78fa78e",
+          "category": "버거",
+          "nameKo": "셰프스K 비프버거",
+          "nameEn": "셰프스K 비프버거",
+          "rawAllergenText": "알류, 우유, 대두, 밀, 돼지고기, 토마토, 쇠고기",
+          "allergens": [
+            "egg",
+            "milk",
+            "soy",
+            "wheat",
+            "pork",
+            "tomato",
+            "beef"
+          ]
+        },
+        {
+          "id": "momstouch-00fb615c79e4",
+          "category": "버거",
+          "nameKo": "셰프스 버번 비프버거",
+          "nameEn": "셰프스 버번 비프버거",
+          "rawAllergenText": "알류, 우유, 대두, 밀, 돼지고기, 토마토, 쇠고기, 조개류",
+          "allergens": [
+            "egg",
+            "milk",
+            "soy",
+            "wheat",
+            "pork",
+            "tomato",
+            "beef",
+            "shellfish"
+          ]
+        },
+        {
+          "id": "momstouch-f18812ee880c",
+          "category": "버거",
+          "nameKo": "비프스테이크버거",
+          "nameEn": "비프스테이크버거",
+          "rawAllergenText": "알류, 우유, 대두, 밀, 토마토, 쇠고기, 조개류",
+          "allergens": [
+            "egg",
+            "milk",
+            "soy",
+            "wheat",
+            "tomato",
+            "beef",
+            "shellfish"
+          ]
+        },
+        {
+          "id": "momstouch-873a52104092",
+          "category": "버거",
+          "nameKo": "그릴드더블비프버거",
+          "nameEn": "그릴드더블비프버거",
+          "rawAllergenText": "알류, 우유, 대두, 밀, 토마토, 쇠고기",
+          "allergens": [
+            "egg",
+            "milk",
+            "soy",
+            "wheat",
+            "tomato",
+            "beef"
+          ]
+        },
+        {
+          "id": "momstouch-5b479d1c304d",
+          "category": "버거",
+          "nameKo": "그릴드버프버거",
+          "nameEn": "그릴드버프버거",
+          "rawAllergenText": "알류, 우유, 대두, 밀, 토마토, 쇠고기",
+          "allergens": [
+            "egg",
+            "milk",
+            "soy",
+            "wheat",
+            "tomato",
+            "beef"
+          ]
+        },
+        {
+          "id": "momstouch-1ca38be274e5",
+          "category": "버거",
+          "nameKo": "시그니처불고기버거",
+          "nameEn": "시그니처불고기버거",
+          "rawAllergenText": "알류, 우유, 대두, 밀, 토마토, 닭고기, 쇠고기, 조개류",
+          "allergens": [
+            "egg",
+            "milk",
+            "soy",
+            "wheat",
+            "tomato",
+            "chicken",
+            "beef",
+            "shellfish"
+          ]
+        },
+        {
+          "id": "momstouch-79b77b011188",
+          "category": "사이드",
+          "nameKo": "당근팝",
+          "nameEn": "당근팝",
+          "rawAllergenText": "우유, 대두, 밀",
+          "allergens": [
+            "milk",
+            "soy",
+            "wheat"
+          ]
+        },
+        {
+          "id": "momstouch-fc4adf578281",
+          "category": "사이드",
+          "nameKo": "트리플 스낵업",
+          "nameEn": "트리플 스낵업",
+          "rawAllergenText": "우유, 대두, 밀, 닭고기",
+          "allergens": [
+            "milk",
+            "soy",
+            "wheat",
+            "chicken"
+          ]
+        },
+        {
+          "id": "momstouch-acd7f4510b59",
+          "category": "사이드",
+          "nameKo": "치즈 스낵업",
+          "nameEn": "치즈 스낵업",
+          "rawAllergenText": "알류, 우유, 대두, 밀, 닭고기, 쇠고기",
+          "allergens": [
+            "egg",
+            "milk",
+            "soy",
+            "wheat",
+            "chicken",
+            "beef"
+          ]
+        },
+        {
+          "id": "momstouch-665201b8858e",
+          "category": "사이드",
+          "nameKo": "치킨치즈스틱",
+          "nameEn": "치킨치즈스틱",
+          "rawAllergenText": "알류, 우유, 대두, 밀, 닭고기, 쇠고기",
+          "allergens": [
+            "egg",
+            "milk",
+            "soy",
+            "wheat",
+            "chicken",
+            "beef"
+          ]
+        },
+        {
+          "id": "momstouch-525a02c419e7",
+          "category": "사이드",
+          "nameKo": "매콤 치즈감자",
+          "nameEn": "매콤 치즈감자",
+          "rawAllergenText": "알류, 우유, 대두, 밀, 돼지고기, 토마토, 쇠고기",
+          "allergens": [
+            "egg",
+            "milk",
+            "soy",
+            "wheat",
+            "pork",
+            "tomato",
+            "beef"
+          ]
+        },
+        {
+          "id": "momstouch-1b6f3f4610a3",
+          "category": "사이드",
+          "nameKo": "바삭크림치즈볼",
+          "nameEn": "바삭크림치즈볼",
+          "rawAllergenText": "우유, 대두, 밀",
+          "allergens": [
+            "milk",
+            "soy",
+            "wheat"
+          ]
+        },
+        {
+          "id": "momstouch-268841dddd24",
+          "category": "사이드",
+          "nameKo": "케이준양념감자",
+          "nameEn": "케이준양념감자",
+          "rawAllergenText": "대두, 밀",
+          "allergens": [
+            "soy",
+            "wheat"
+          ]
+        },
+        {
+          "id": "momstouch-f7dbd61b5332",
+          "category": "사이드",
+          "nameKo": "치즈감자",
+          "nameEn": "치즈감자",
+          "rawAllergenText": "우유, 대두, 밀",
+          "allergens": [
+            "milk",
+            "soy",
+            "wheat"
+          ]
+        },
+        {
+          "id": "momstouch-82a97b35035e",
+          "category": "사이드",
+          "nameKo": "매콤김떡만",
+          "nameEn": "매콤김떡만",
+          "rawAllergenText": "우유, 대두, 밀, 닭고기, 아황산류, 쇠고기, 조개류",
+          "allergens": [
+            "milk",
+            "soy",
+            "wheat",
+            "sulfites",
+            "chicken",
+            "beef",
+            "shellfish"
+          ]
+        },
+        {
+          "id": "momstouch-ab4c4ced5f4d",
+          "category": "사이드",
+          "nameKo": "갈릭김떡만",
+          "nameEn": "갈릭김떡만",
+          "rawAllergenText": "우유, 대두, 밀, 닭고기, 쇠고기, 조개류",
+          "allergens": [
+            "milk",
+            "soy",
+            "wheat",
+            "chicken",
+            "beef",
+            "shellfish"
+          ]
+        },
+        {
+          "id": "momstouch-c662e2d0d0cc",
+          "category": "사이드",
+          "nameKo": "치즈스틱",
+          "nameEn": "치즈스틱",
+          "rawAllergenText": "알류, 우유, 대두, 밀, 닭고기, 쇠고기",
+          "allergens": [
+            "egg",
+            "milk",
+            "soy",
+            "wheat",
+            "chicken",
+            "beef"
+          ]
+        },
+        {
+          "id": "momstouch-5071c9889dbb",
+          "category": "사이드",
+          "nameKo": "팝콘볼",
+          "nameEn": "팝콘볼",
+          "rawAllergenText": "우유, 대두, 밀, 토마토, 아황산류, 닭고기, 쇠고기, 조개류",
+          "allergens": [
+            "milk",
+            "soy",
+            "wheat",
+            "tomato",
+            "sulfites",
+            "chicken",
+            "beef",
+            "shellfish"
+          ]
+        },
+        {
+          "id": "momstouch-57f7e14a049a",
+          "category": "사이드",
+          "nameKo": "고구마치즈팝콘볼",
+          "nameEn": "고구마치즈팝콘볼",
+          "rawAllergenText": "우유, 대두, 밀, 토마토, 아황산류, 쇠고기, 조개류",
+          "allergens": [
+            "milk",
+            "soy",
+            "wheat",
+            "tomato",
+            "sulfites",
+            "beef",
+            "shellfish"
+          ]
+        },
+        {
+          "id": "momstouch-e0e34104942d",
+          "category": "사이드",
+          "nameKo": "할라피뇨너겟",
+          "nameEn": "할라피뇨너겟",
+          "rawAllergenText": "대두, 밀, 닭고기",
+          "allergens": [
+            "soy",
+            "wheat",
+            "chicken"
+          ]
+        },
+        {
+          "id": "momstouch-4df2adc26c78",
+          "category": "사이드",
+          "nameKo": "콘치즈그라탕",
+          "nameEn": "콘치즈그라탕",
+          "rawAllergenText": "알류, 우유, 대두, 밀, 돼지고기, 토마토, 쇠고기",
+          "allergens": [
+            "egg",
+            "milk",
+            "soy",
+            "wheat",
+            "pork",
+            "tomato",
+            "beef"
+          ]
+        },
+        {
+          "id": "momstouch-793001e3fe38",
+          "category": "사이드",
+          "nameKo": "갈릭떡강정",
+          "nameEn": "갈릭떡강정",
+          "rawAllergenText": "알류, 우유, 대두",
+          "allergens": [
+            "egg",
+            "milk",
+            "soy"
+          ]
+        },
+        {
+          "id": "momstouch-f912b5595beb",
+          "category": "사이드",
+          "nameKo": "핫소스",
+          "nameEn": "핫소스",
+          "rawAllergenText": "토마토",
+          "allergens": [
+            "tomato"
+          ]
+        },
+        {
+          "id": "momstouch-97448791e1f4",
+          "category": "사이드",
+          "nameKo": "치즈오븐스파게티",
+          "nameEn": "치즈오븐스파게티",
+          "rawAllergenText": "우유, 대두, 밀, 토마토, 닭고기",
+          "allergens": [
+            "milk",
+            "soy",
+            "wheat",
+            "tomato",
+            "chicken"
+          ]
+        },
+        {
+          "id": "momstouch-711352f11f31",
+          "category": "사이드",
+          "nameKo": "국물떡볶이",
+          "nameEn": "국물떡볶이",
+          "rawAllergenText": "우유, 대두, 밀, 새우, 쇠고기, 조개류",
+          "allergens": [
+            "milk",
+            "soy",
+            "wheat",
+            "shrimp",
+            "beef",
+            "shellfish"
+          ]
+        },
+        {
+          "id": "momstouch-4f019be57203",
+          "category": "사이드",
+          "nameKo": "핫윙",
+          "nameEn": "핫윙",
+          "rawAllergenText": "우유, 대두, 밀, 닭고기",
+          "allergens": [
+            "milk",
+            "soy",
+            "wheat",
+            "chicken"
+          ]
+        },
+        {
+          "id": "momstouch-bf6f3aab2d92",
+          "category": "사이드",
+          "nameKo": "치즈가루",
+          "nameEn": "치즈가루",
+          "rawAllergenText": "우유, 대두, 밀",
+          "allergens": [
+            "milk",
+            "soy",
+            "wheat"
+          ]
+        },
+        {
+          "id": "momstouch-2a17f1953580",
+          "category": "사이드",
+          "nameKo": "콘샐러드",
+          "nameEn": "콘샐러드",
+          "rawAllergenText": "알류, 대두",
+          "allergens": [
+            "egg",
+            "soy"
+          ]
+        },
+        {
+          "id": "momstouch-aef012b60444",
+          "category": "사이드",
+          "nameKo": "코울슬로",
+          "nameEn": "코울슬로",
+          "rawAllergenText": "알류, 대두",
+          "allergens": [
+            "egg",
+            "soy"
+          ]
+        },
+        {
+          "id": "momstouch-ca46d04ef1c8",
+          "category": "사이드",
+          "nameKo": "버번소스",
+          "nameEn": "버번소스",
+          "rawAllergenText": "대두, 밀, 아황산류",
+          "allergens": [
+            "soy",
+            "wheat",
+            "sulfites"
+          ]
+        },
+        {
+          "id": "momstouch-d0d8bae24069",
+          "category": "사이드",
+          "nameKo": "렌치모짜소스",
+          "nameEn": "렌치모짜소스",
+          "rawAllergenText": "알류, 우유, 대두, 밀, 돼지고기, 토마토, 쇠고기",
+          "allergens": [
+            "egg",
+            "milk",
+            "soy",
+            "wheat",
+            "pork",
+            "tomato",
+            "beef"
+          ]
+        },
+        {
+          "id": "momstouch-7f93af8ee7ac",
+          "category": "사이드",
+          "nameKo": "고메버터 시즈닝",
+          "nameEn": "고메버터 시즈닝",
+          "rawAllergenText": "우유, 대두, 밀",
+          "allergens": [
+            "milk",
+            "soy",
+            "wheat"
+          ]
+        },
+        {
+          "id": "momstouch-8c0b44fd7b50",
+          "category": "사이드",
+          "nameKo": "매콤치즈마요소스",
+          "nameEn": "매콤치즈마요소스",
+          "rawAllergenText": "알류, 우유, 대두, 토마토",
+          "allergens": [
+            "egg",
+            "milk",
+            "soy",
+            "tomato"
+          ]
+        },
+        {
+          "id": "momstouch-1d007f8c01df",
+          "category": "사이드",
+          "nameKo": "양념소스",
+          "nameEn": "양념소스",
+          "rawAllergenText": "대두, 밀, 토마토",
+          "allergens": [
+            "soy",
+            "wheat",
+            "tomato"
+          ]
+        },
+        {
+          "id": "momstouch-bb03a475edf8",
+          "category": "사이드",
+          "nameKo": "랜치소스",
+          "nameEn": "랜치소스",
+          "rawAllergenText": "알류, 우유, 대두",
+          "allergens": [
+            "egg",
+            "milk",
+            "soy"
+          ]
+        },
+        {
+          "id": "momstouch-7ee0edd97380",
+          "category": "사이드",
+          "nameKo": "케찹",
+          "nameEn": "케찹",
+          "rawAllergenText": "토마토",
+          "allergens": [
+            "tomato"
+          ]
+        },
+        {
+          "id": "momstouch-c8b22f43fb30",
+          "category": "사이드",
+          "nameKo": "허니머스타드",
+          "nameEn": "허니머스타드",
+          "rawAllergenText": "알류, 대두",
+          "allergens": [
+            "egg",
+            "soy"
+          ]
+        },
+        {
+          "id": "momstouch-179c84dfa0de",
+          "category": "토핑",
+          "nameKo": "치즈 토핑",
+          "nameEn": "치즈 토핑",
+          "rawAllergenText": "우유, 밀",
+          "allergens": [
+            "milk",
+            "wheat"
+          ]
+        },
+        {
+          "id": "momstouch-a310e45db709",
+          "category": "음료",
+          "nameKo": "밀크쉐이크",
+          "nameEn": "밀크쉐이크",
+          "rawAllergenText": "알류, 우유, 대두",
+          "allergens": [
+            "egg",
+            "milk",
+            "soy"
+          ]
+        },
+        {
+          "id": "momstouch-e00ce9d7013c",
+          "category": "음료",
+          "nameKo": "핫식스탱크 파워스파클",
+          "nameEn": "핫식스탱크 파워스파클",
+          "rawAllergenText": "우유",
+          "allergens": [
+            "milk"
+          ]
+        },
+        {
+          "id": "momstouch-83730d591207",
+          "category": "음료",
+          "nameKo": "럭키쇼콜라",
+          "nameEn": "럭키쇼콜라",
+          "rawAllergenText": "우유, 복숭아",
+          "allergens": [
+            "milk",
+            "peach"
+          ]
+        },
+        {
+          "id": "momstouch-0ac7681ce931",
+          "category": "음료",
+          "nameKo": "스크류커리 스파클",
+          "nameEn": "스크류커리 스파클",
+          "rawAllergenText": "우유",
+          "allergens": [
+            "milk"
+          ]
+        },
+        {
+          "id": "momstouch-1564f000aa39",
+          "category": "피자",
+          "nameKo": "핫도 로미디피자",
+          "nameEn": "핫도 로미디피자",
+          "rawAllergenText": "알류, 우유, 대두, 밀, 돼지고기, 토마토, 닭고기, 쇠고기",
+          "allergens": [
+            "egg",
+            "milk",
+            "soy",
+            "wheat",
+            "pork",
+            "tomato",
+            "chicken",
+            "beef"
+          ]
+        },
+        {
+          "id": "momstouch-a3577a464df2",
+          "category": "피자",
+          "nameKo": "불고기 대파크림 치즈엣지",
+          "nameEn": "불고기 대파크림 치즈엣지",
+          "rawAllergenText": "우유, 대두, 밀, 돼지고기, 토마토, 쇠고기",
+          "allergens": [
+            "milk",
+            "soy",
+            "wheat",
+            "pork",
+            "tomato",
+            "beef"
+          ]
+        },
+        {
+          "id": "momstouch-f6f0ea5ab4f1",
+          "category": "피자",
+          "nameKo": "콤비네이션 갈릭 포테이토엣지",
+          "nameEn": "콤비네이션 갈릭 포테이토엣지",
+          "rawAllergenText": "알류, 우유, 대두, 밀, 돼지고기, 토마토, 닭고기, 쇠고기",
+          "allergens": [
+            "egg",
+            "milk",
+            "soy",
+            "wheat",
+            "pork",
+            "tomato",
+            "chicken",
+            "beef"
+          ]
+        },
+        {
+          "id": "momstouch-63c20185f2bc",
+          "category": "피자",
+          "nameKo": "페퍼로니 슈퍼 핫엣지",
+          "nameEn": "페퍼로니 슈퍼 핫엣지",
+          "rawAllergenText": "알류, 우유, 대두, 밀, 돼지고기, 토마토, 닭고기, 쇠고기, 조개류",
+          "allergens": [
+            "egg",
+            "milk",
+            "soy",
+            "wheat",
+            "pork",
+            "tomato",
+            "chicken",
+            "beef",
+            "shellfish"
+          ]
+        },
+        {
+          "id": "momstouch-01933bbfa23e",
+          "category": "피자",
+          "nameKo": "매직풍 피자",
+          "nameEn": "매직풍 피자",
+          "rawAllergenText": "알류, 우유, 땅콩, 대두, 밀, 돼지고기, 닭고기, 쇠고기",
+          "allergens": [
+            "egg",
+            "milk",
+            "peanut",
+            "soy",
+            "wheat",
+            "pork",
+            "chicken",
+            "beef"
+          ]
+        },
+        {
+          "id": "momstouch-1d793c48aa88",
+          "category": "피자",
+          "nameKo": "바삭옥수수통새우피자",
+          "nameEn": "바삭옥수수통새우피자",
+          "rawAllergenText": "알류, 우유, 대두, 밀, 게, 토마토, 닭고기",
+          "allergens": [
+            "egg",
+            "milk",
+            "soy",
+            "wheat",
+            "crab",
+            "tomato",
+            "chicken"
+          ]
+        },
+        {
+          "id": "momstouch-0260b0ace867",
+          "category": "피자",
+          "nameKo": "BBQ풀러치피자",
+          "nameEn": "BBQ풀러치피자",
+          "rawAllergenText": "알류, 우유, 대두, 밀, 돼지고기, 토마토, 아황산류, 쇠고기, 조개류",
+          "allergens": [
+            "egg",
+            "milk",
+            "soy",
+            "wheat",
+            "pork",
+            "tomato",
+            "sulfites",
+            "beef",
+            "shellfish"
+          ]
+        },
+        {
+          "id": "momstouch-3af8a2e7c8a1",
+          "category": "피자",
+          "nameKo": "싸이피자",
+          "nameEn": "싸이피자",
+          "rawAllergenText": "알류, 우유, 대두, 밀, 토마토, 닭고기",
+          "allergens": [
+            "egg",
+            "milk",
+            "soy",
+            "wheat",
+            "tomato",
+            "chicken"
+          ]
+        },
+        {
+          "id": "momstouch-a40f62bb0b52",
+          "category": "피자",
+          "nameKo": "치즈피자",
+          "nameEn": "치즈피자",
+          "rawAllergenText": "우유, 대두, 밀, 토마토, 닭고기",
+          "allergens": [
+            "milk",
+            "soy",
+            "wheat",
+            "tomato",
+            "chicken"
+          ]
+        },
+        {
+          "id": "momstouch-3a950393d263",
+          "category": "치킨",
+          "nameKo": "간장마늘 빅싸이순살",
+          "nameEn": "간장마늘 빅싸이순살",
+          "rawAllergenText": "대두, 밀, 닭고기, 조개류",
+          "allergens": [
+            "soy",
+            "wheat",
+            "chicken",
+            "shellfish"
+          ]
+        },
+        {
+          "id": "momstouch-454b2dce68db",
+          "category": "치킨",
+          "nameKo": "간장마늘 빅싸이순살맥스",
+          "nameEn": "간장마늘 빅싸이순살맥스",
+          "rawAllergenText": "대두, 밀, 닭고기, 조개류",
+          "allergens": [
+            "soy",
+            "wheat",
+            "chicken",
+            "shellfish"
+          ]
+        },
+        {
+          "id": "momstouch-b4f3ce59ab93",
+          "category": "치킨",
+          "nameKo": "간장마늘 외우순살",
+          "nameEn": "간장마늘 외우순살",
+          "rawAllergenText": "우유, 대두, 밀, 닭고기, 조개류",
+          "allergens": [
+            "milk",
+            "soy",
+            "wheat",
+            "chicken",
+            "shellfish"
+          ]
+        },
+        {
+          "id": "momstouch-7f722fa2b1dc",
+          "category": "치킨",
+          "nameKo": "간장마늘 외우순살맥스",
+          "nameEn": "간장마늘 외우순살맥스",
+          "rawAllergenText": "우유, 대두, 밀, 닭고기, 조개류",
+          "allergens": [
+            "milk",
+            "soy",
+            "wheat",
+            "chicken",
+            "shellfish"
+          ]
+        },
+        {
+          "id": "momstouch-b3e151222cf9",
+          "category": "치킨",
+          "nameKo": "간장마늘치킨",
+          "nameEn": "간장마늘치킨",
+          "rawAllergenText": "대두, 밀, 닭고기, 조개류",
+          "allergens": [
+            "soy",
+            "wheat",
+            "chicken",
+            "shellfish"
+          ]
+        },
+        {
+          "id": "momstouch-fbfae3f21932",
+          "category": "치킨",
+          "nameKo": "갓빠삭 빅싸이순살",
+          "nameEn": "갓빠삭 빅싸이순살",
+          "rawAllergenText": "알류, 우유, 대두, 밀, 토마토, 닭고기",
+          "allergens": [
+            "egg",
+            "milk",
+            "soy",
+            "wheat",
+            "tomato",
+            "chicken"
+          ]
+        },
+        {
+          "id": "momstouch-9fe989474d76",
+          "category": "치킨",
+          "nameKo": "갓빠삭 빅싸이순살맥스",
+          "nameEn": "갓빠삭 빅싸이순살맥스",
+          "rawAllergenText": "알류, 우유, 대두, 밀, 토마토, 닭고기",
+          "allergens": [
+            "egg",
+            "milk",
+            "soy",
+            "wheat",
+            "tomato",
+            "chicken"
+          ]
+        },
+        {
+          "id": "momstouch-28eaa6e86b50",
+          "category": "치킨",
+          "nameKo": "갓빠삭 외우순살",
+          "nameEn": "갓빠삭 외우순살",
+          "rawAllergenText": "알류, 우유, 대두, 밀, 토마토, 닭고기",
+          "allergens": [
+            "egg",
+            "milk",
+            "soy",
+            "wheat",
+            "tomato",
+            "chicken"
+          ]
+        },
+        {
+          "id": "momstouch-755c92c8c7fb",
+          "category": "치킨",
+          "nameKo": "갓빠삭 외우순살맥스",
+          "nameEn": "갓빠삭 외우순살맥스",
+          "rawAllergenText": "알류, 우유, 대두, 밀, 토마토, 닭고기",
+          "allergens": [
+            "egg",
+            "milk",
+            "soy",
+            "wheat",
+            "tomato",
+            "chicken"
+          ]
+        },
+        {
+          "id": "momstouch-497107e39d8f",
+          "category": "치킨",
+          "nameKo": "갓빠삭 치킨",
+          "nameEn": "갓빠삭 치킨",
+          "rawAllergenText": "알류, 우유, 대두, 밀, 토마토, 닭고기",
+          "allergens": [
+            "egg",
+            "milk",
+            "soy",
+            "wheat",
+            "tomato",
+            "chicken"
+          ]
+        },
+        {
+          "id": "momstouch-8207f564fd3d",
+          "category": "치킨",
+          "nameKo": "골든갈릭 빅싸이순살",
+          "nameEn": "골든갈릭 빅싸이순살",
+          "rawAllergenText": "알류, 우유, 대두, 밀, 토마토, 닭고기, 쇠고기",
+          "allergens": [
+            "egg",
+            "milk",
+            "soy",
+            "wheat",
+            "tomato",
+            "chicken",
+            "beef"
+          ]
+        },
+        {
+          "id": "momstouch-d29ce7575741",
+          "category": "치킨",
+          "nameKo": "골든갈릭 빅싸이순살맥스",
+          "nameEn": "골든갈릭 빅싸이순살맥스",
+          "rawAllergenText": "알류, 우유, 대두, 밀, 토마토, 닭고기, 쇠고기",
+          "allergens": [
+            "egg",
+            "milk",
+            "soy",
+            "wheat",
+            "tomato",
+            "chicken",
+            "beef"
+          ]
+        },
+        {
+          "id": "momstouch-38ed9c50ddd2",
+          "category": "치킨",
+          "nameKo": "골든갈릭 외우순살",
+          "nameEn": "골든갈릭 외우순살",
+          "rawAllergenText": "알류, 우유, 대두, 밀, 토마토, 닭고기, 쇠고기",
+          "allergens": [
+            "egg",
+            "milk",
+            "soy",
+            "wheat",
+            "tomato",
+            "chicken",
+            "beef"
+          ]
+        },
+        {
+          "id": "momstouch-af2ade1b3f52",
+          "category": "치킨",
+          "nameKo": "골든갈릭 외우순살맥스",
+          "nameEn": "골든갈릭 외우순살맥스",
+          "rawAllergenText": "알류, 우유, 대두, 밀, 토마토, 닭고기, 쇠고기",
+          "allergens": [
+            "egg",
+            "milk",
+            "soy",
+            "wheat",
+            "tomato",
+            "chicken",
+            "beef"
+          ]
+        },
+        {
+          "id": "momstouch-17f9f55351e2",
+          "category": "치킨",
+          "nameKo": "골든갈릭 치킨",
+          "nameEn": "골든갈릭 치킨",
+          "rawAllergenText": "알류, 우유, 대두, 밀, 토마토, 닭고기, 쇠고기",
+          "allergens": [
+            "egg",
+            "milk",
+            "soy",
+            "wheat",
+            "tomato",
+            "chicken",
+            "beef"
+          ]
+        },
+        {
+          "id": "momstouch-4fd59d6830b9",
+          "category": "치킨",
+          "nameKo": "맘스양념 빅싸이순살",
+          "nameEn": "맘스양념 빅싸이순살",
+          "rawAllergenText": "대두, 밀, 토마토, 닭고기",
+          "allergens": [
+            "soy",
+            "wheat",
+            "tomato",
+            "chicken"
+          ]
+        },
+        {
+          "id": "momstouch-d01cd3639f42",
+          "category": "치킨",
+          "nameKo": "맘스양념 빅싸이순살맥스",
+          "nameEn": "맘스양념 빅싸이순살맥스",
+          "rawAllergenText": "대두, 밀, 토마토, 닭고기",
+          "allergens": [
+            "soy",
+            "wheat",
+            "tomato",
+            "chicken"
+          ]
+        },
+        {
+          "id": "momstouch-50fc79f84e87",
+          "category": "치킨",
+          "nameKo": "맘스양념 외우순살",
+          "nameEn": "맘스양념 외우순살",
+          "rawAllergenText": "우유, 대두, 밀, 토마토, 닭고기",
+          "allergens": [
+            "milk",
+            "soy",
+            "wheat",
+            "tomato",
+            "chicken"
+          ]
+        },
+        {
+          "id": "momstouch-de3201daca51",
+          "category": "치킨",
+          "nameKo": "맘스양념 외우순살맥스",
+          "nameEn": "맘스양념 외우순살맥스",
+          "rawAllergenText": "우유, 대두, 밀, 토마토, 닭고기",
+          "allergens": [
+            "milk",
+            "soy",
+            "wheat",
+            "tomato",
+            "chicken"
+          ]
+        },
+        {
+          "id": "momstouch-80af2007fde9",
+          "category": "치킨",
+          "nameKo": "맘스양념치킨",
+          "nameEn": "맘스양념치킨",
+          "rawAllergenText": "대두, 밀, 토마토, 닭고기",
+          "allergens": [
+            "soy",
+            "wheat",
+            "tomato",
+            "chicken"
+          ]
+        },
+        {
+          "id": "momstouch-0163c76bda9d",
+          "category": "치킨",
+          "nameKo": "매직풍치킨 빅싸이순살",
+          "nameEn": "매직풍치킨 빅싸이순살",
+          "rawAllergenText": "우유, 대두, 밀, 복숭아, 토마토, 아황산류, 닭고기",
+          "allergens": [
+            "milk",
+            "soy",
+            "wheat",
+            "peach",
+            "tomato",
+            "sulfites",
+            "chicken"
+          ]
+        },
+        {
+          "id": "momstouch-6a5c59b771ad",
+          "category": "치킨",
+          "nameKo": "매직풍치킨 빅싸이순살맥스",
+          "nameEn": "매직풍치킨 빅싸이순살맥스",
+          "rawAllergenText": "우유, 대두, 밀, 복숭아, 토마토, 아황산류, 닭고기",
+          "allergens": [
+            "milk",
+            "soy",
+            "wheat",
+            "peach",
+            "tomato",
+            "sulfites",
+            "chicken"
+          ]
+        },
+        {
+          "id": "momstouch-43f9403132a8",
+          "category": "치킨",
+          "nameKo": "매직풍치킨 외우순살",
+          "nameEn": "매직풍치킨 외우순살",
+          "rawAllergenText": "우유, 대두, 밀, 복숭아, 토마토, 아황산류, 닭고기",
+          "allergens": [
+            "milk",
+            "soy",
+            "wheat",
+            "peach",
+            "tomato",
+            "sulfites",
+            "chicken"
+          ]
+        },
+        {
+          "id": "momstouch-1668e40e7c62",
+          "category": "치킨",
+          "nameKo": "매직풍치킨 외우순살맥스",
+          "nameEn": "매직풍치킨 외우순살맥스",
+          "rawAllergenText": "우유, 대두, 밀, 복숭아, 토마토, 아황산류, 닭고기",
+          "allergens": [
+            "milk",
+            "soy",
+            "wheat",
+            "peach",
+            "tomato",
+            "sulfites",
+            "chicken"
+          ]
+        },
+        {
+          "id": "momstouch-81b348942092",
+          "category": "치킨",
+          "nameKo": "매직풍치킨",
+          "nameEn": "매직풍치킨",
+          "rawAllergenText": "우유, 대두, 밀, 복숭아, 토마토, 아황산류, 닭고기",
+          "allergens": [
+            "milk",
+            "soy",
+            "wheat",
+            "peach",
+            "tomato",
+            "sulfites",
+            "chicken"
+          ]
+        },
+        {
+          "id": "momstouch-429694198cd6",
+          "category": "치킨",
+          "nameKo": "셰프스 버번 빅싸이순살",
+          "nameEn": "셰프스 버번 빅싸이순살",
+          "rawAllergenText": "대두, 밀, 아황산류, 닭고기",
+          "allergens": [
+            "soy",
+            "wheat",
+            "sulfites",
+            "chicken"
+          ]
+        },
+        {
+          "id": "momstouch-27b6607e8889",
+          "category": "치킨",
+          "nameKo": "셰프스 버번 빅싸이순살맥스",
+          "nameEn": "셰프스 버번 빅싸이순살맥스",
+          "rawAllergenText": "대두, 밀, 아황산류, 닭고기",
+          "allergens": [
+            "soy",
+            "wheat",
+            "sulfites",
+            "chicken"
+          ]
+        },
+        {
+          "id": "momstouch-e7354f1d52a8",
+          "category": "치킨",
+          "nameKo": "셰프스 버번 외우순살",
+          "nameEn": "셰프스 버번 외우순살",
+          "rawAllergenText": "우유, 대두, 밀, 아황산류, 닭고기",
+          "allergens": [
+            "milk",
+            "soy",
+            "wheat",
+            "sulfites",
+            "chicken"
+          ]
+        },
+        {
+          "id": "momstouch-68ff0598d3b5",
+          "category": "치킨",
+          "nameKo": "셰프스 버번 외우순살맥스",
+          "nameEn": "셰프스 버번 외우순살맥스",
+          "rawAllergenText": "우유, 대두, 밀, 아황산류, 닭고기",
+          "allergens": [
+            "milk",
+            "soy",
+            "wheat",
+            "sulfites",
+            "chicken"
+          ]
+        },
+        {
+          "id": "momstouch-f4fa1c7ac394",
+          "category": "치킨",
+          "nameKo": "셰프스 버번 치킨",
+          "nameEn": "셰프스 버번 치킨",
+          "rawAllergenText": "우유, 대두, 밀, 아황산류, 닭고기",
+          "allergens": [
+            "milk",
+            "soy",
+            "wheat",
+            "sulfites",
+            "chicken"
+          ]
+        },
+        {
+          "id": "momstouch-5cb9431fec05",
+          "category": "치킨",
+          "nameKo": "셰프스 크림디종 빅싸이순살",
+          "nameEn": "셰프스 크림디종 빅싸이순살",
+          "rawAllergenText": "우유, 대두, 밀, 닭고기",
+          "allergens": [
+            "milk",
+            "soy",
+            "wheat",
+            "chicken"
+          ]
+        },
+        {
+          "id": "momstouch-847101a0d14e",
+          "category": "치킨",
+          "nameKo": "셰프스 크림디종 빅싸이순살맥스",
+          "nameEn": "셰프스 크림디종 빅싸이순살맥스",
+          "rawAllergenText": "우유, 대두, 밀, 닭고기",
+          "allergens": [
+            "milk",
+            "soy",
+            "wheat",
+            "chicken"
+          ]
+        },
+        {
+          "id": "momstouch-4f5660bab924",
+          "category": "치킨",
+          "nameKo": "셰프스 크림디종 외우순살",
+          "nameEn": "셰프스 크림디종 외우순살",
+          "rawAllergenText": "우유, 대두, 밀, 닭고기",
+          "allergens": [
+            "milk",
+            "soy",
+            "wheat",
+            "chicken"
+          ]
+        },
+        {
+          "id": "momstouch-39d575027e36",
+          "category": "치킨",
+          "nameKo": "셰프스 크림디종 외우순살맥스",
+          "nameEn": "셰프스 크림디종 외우순살맥스",
+          "rawAllergenText": "우유, 대두, 밀, 닭고기",
+          "allergens": [
+            "milk",
+            "soy",
+            "wheat",
+            "chicken"
+          ]
+        },
+        {
+          "id": "momstouch-4994c15df2d6",
+          "category": "치킨",
+          "nameKo": "셰프스 크림디종 치킨",
+          "nameEn": "셰프스 크림디종 치킨",
+          "rawAllergenText": "우유, 대두, 밀, 닭고기",
+          "allergens": [
+            "milk",
+            "soy",
+            "wheat",
+            "chicken"
+          ]
+        },
+        {
+          "id": "momstouch-dcd907fd8fa9",
+          "category": "치킨",
+          "nameKo": "핫치즈 빅싸이순살",
+          "nameEn": "핫치즈 빅싸이순살",
+          "rawAllergenText": "우유, 대두, 밀, 토마토, 닭고기, 쇠고기, 오징어, 조개류",
+          "allergens": [
+            "milk",
+            "soy",
+            "wheat",
+            "tomato",
+            "chicken",
+            "beef",
+            "squid",
+            "shellfish"
+          ]
+        },
+        {
+          "id": "momstouch-169e90c8ef62",
+          "category": "치킨",
+          "nameKo": "핫치즈 빅싸이순살맥스",
+          "nameEn": "핫치즈 빅싸이순살맥스",
+          "rawAllergenText": "우유, 대두, 밀, 토마토, 닭고기, 쇠고기, 오징어, 조개류",
+          "allergens": [
+            "milk",
+            "soy",
+            "wheat",
+            "tomato",
+            "chicken",
+            "beef",
+            "squid",
+            "shellfish"
+          ]
+        },
+        {
+          "id": "momstouch-53010defea23",
+          "category": "치킨",
+          "nameKo": "핫치즈 외우순살",
+          "nameEn": "핫치즈 외우순살",
+          "rawAllergenText": "우유, 대두, 밀, 토마토, 닭고기, 쇠고기, 오징어, 조개류",
+          "allergens": [
+            "milk",
+            "soy",
+            "wheat",
+            "tomato",
+            "chicken",
+            "beef",
+            "squid",
+            "shellfish"
+          ]
+        },
+        {
+          "id": "momstouch-bb5af6b35e1f",
+          "category": "치킨",
+          "nameKo": "핫치즈 외우순살맥스",
+          "nameEn": "핫치즈 외우순살맥스",
+          "rawAllergenText": "우유, 대두, 밀, 토마토, 닭고기, 쇠고기, 오징어, 조개류",
+          "allergens": [
+            "milk",
+            "soy",
+            "wheat",
+            "tomato",
+            "chicken",
+            "beef",
+            "squid",
+            "shellfish"
+          ]
+        },
+        {
+          "id": "momstouch-1061f32c5a33",
+          "category": "치킨",
+          "nameKo": "핫치즈 치킨",
+          "nameEn": "핫치즈 치킨",
+          "rawAllergenText": "우유, 대두, 밀, 토마토, 닭고기, 쇠고기, 오징어, 조개류",
+          "allergens": [
+            "milk",
+            "soy",
+            "wheat",
+            "tomato",
+            "chicken",
+            "beef",
+            "squid",
+            "shellfish"
+          ]
+        },
+        {
+          "id": "momstouch-0ce6cb9f9ffe",
+          "category": "치킨",
+          "nameKo": "핫치즈쯔 반쯤 빅싸이순살",
+          "nameEn": "핫치즈쯔 반쯤 빅싸이순살",
+          "rawAllergenText": "우유, 대두, 밀, 토마토, 닭고기, 쇠고기, 오징어, 조개류",
+          "allergens": [
+            "milk",
+            "soy",
+            "wheat",
+            "tomato",
+            "chicken",
+            "beef",
+            "squid",
+            "shellfish"
+          ]
+        },
+        {
+          "id": "momstouch-bd2290036540",
+          "category": "치킨",
+          "nameKo": "핫치즈쯔밤 빅싸이순살 맥스",
+          "nameEn": "핫치즈쯔밤 빅싸이순살 맥스",
+          "rawAllergenText": "우유, 대두, 밀, 토마토, 닭고기, 쇠고기, 오징어, 조개류",
+          "allergens": [
+            "milk",
+            "soy",
+            "wheat",
+            "tomato",
+            "chicken",
+            "beef",
+            "squid",
+            "shellfish"
+          ]
+        },
+        {
+          "id": "momstouch-d5f2a09e5dfa",
+          "category": "치킨",
+          "nameKo": "핫치즈쯔밤 외우순살",
+          "nameEn": "핫치즈쯔밤 외우순살",
+          "rawAllergenText": "우유, 대두, 밀, 토마토, 닭고기, 쇠고기, 오징어, 조개류",
+          "allergens": [
+            "milk",
+            "soy",
+            "wheat",
+            "tomato",
+            "chicken",
+            "beef",
+            "squid",
+            "shellfish"
+          ]
+        },
+        {
+          "id": "momstouch-273534e044d0",
+          "category": "치킨",
+          "nameKo": "핫치즈쯔밤 외우순살 맥스",
+          "nameEn": "핫치즈쯔밤 외우순살 맥스",
+          "rawAllergenText": "우유, 대두, 밀, 토마토, 닭고기, 쇠고기, 오징어, 조개류",
+          "allergens": [
+            "milk",
+            "soy",
+            "wheat",
+            "tomato",
+            "chicken",
+            "beef",
+            "squid",
+            "shellfish"
+          ]
+        },
+        {
+          "id": "momstouch-3f8e8ea38602",
+          "category": "치킨",
+          "nameKo": "핫치즈쯔밤 치킨",
+          "nameEn": "핫치즈쯔밤 치킨",
+          "rawAllergenText": "우유, 대두, 밀, 토마토, 닭고기, 쇠고기, 오징어, 조개류",
+          "allergens": [
+            "milk",
+            "soy",
+            "wheat",
+            "tomato",
+            "chicken",
+            "beef",
+            "squid",
+            "shellfish"
+          ]
+        },
+        {
+          "id": "momstouch-3af4ebae4645",
+          "category": "치킨",
+          "nameKo": "후렌치족치킨 빅싸이순살",
+          "nameEn": "후렌치족치킨 빅싸이순살",
+          "rawAllergenText": "밀, 닭고기, 조개류",
+          "allergens": [
+            "wheat",
+            "chicken",
+            "shellfish"
+          ]
+        },
+        {
+          "id": "momstouch-86681ea72e96",
+          "category": "치킨",
+          "nameKo": "후렌치족치킨 빅싸이순살맥스",
+          "nameEn": "후렌치족치킨 빅싸이순살맥스",
+          "rawAllergenText": "밀, 닭고기, 조개류",
+          "allergens": [
+            "wheat",
+            "chicken",
+            "shellfish"
+          ]
+        },
+        {
+          "id": "momstouch-0659208bb819",
+          "category": "치킨",
+          "nameKo": "후렌치족치킨 외우순살",
+          "nameEn": "후렌치족치킨 외우순살",
+          "rawAllergenText": "우유, 밀, 닭고기, 조개류",
+          "allergens": [
+            "milk",
+            "wheat",
+            "chicken",
+            "shellfish"
+          ]
+        },
+        {
+          "id": "momstouch-4c309e5e0384",
+          "category": "치킨",
+          "nameKo": "후렌치족치킨 외우순살맥스",
+          "nameEn": "후렌치족치킨 외우순살맥스",
+          "rawAllergenText": "우유, 밀, 닭고기, 조개류",
+          "allergens": [
+            "milk",
+            "wheat",
+            "chicken",
+            "shellfish"
+          ]
+        },
+        {
+          "id": "momstouch-5d77949ee706",
+          "category": "치킨",
+          "nameKo": "후렌치족치킨",
+          "nameEn": "후렌치족치킨",
+          "rawAllergenText": "밀, 닭고기, 조개류",
+          "allergens": [
+            "wheat",
+            "chicken",
+            "shellfish"
+          ]
+        },
+        {
+          "id": "momstouch-ab590881169a",
+          "category": "치킨",
+          "nameKo": "후라이드 빅싸이순살",
+          "nameEn": "후라이드 빅싸이순살",
+          "rawAllergenText": "밀, 닭고기",
+          "allergens": [
+            "wheat",
+            "chicken"
+          ]
+        },
+        {
+          "id": "momstouch-16980df2f564",
+          "category": "치킨",
+          "nameKo": "후라이드 빅싸이순살맥스",
+          "nameEn": "후라이드 빅싸이순살맥스",
+          "rawAllergenText": "밀, 닭고기",
+          "allergens": [
+            "wheat",
+            "chicken"
+          ]
+        },
+        {
+          "id": "momstouch-f233affaf24a",
+          "category": "치킨",
+          "nameKo": "후라이드 외우순살",
+          "nameEn": "후라이드 외우순살",
+          "rawAllergenText": "우유, 밀, 닭고기",
+          "allergens": [
+            "milk",
+            "wheat",
+            "chicken"
+          ]
+        },
+        {
+          "id": "momstouch-45408c7701a2",
+          "category": "치킨",
+          "nameKo": "후라이드 외우순살맥스",
+          "nameEn": "후라이드 외우순살맥스",
+          "rawAllergenText": "우유, 밀, 닭고기",
+          "allergens": [
+            "milk",
+            "wheat",
+            "chicken"
+          ]
+        },
+        {
+          "id": "momstouch-d2a2d8703489",
+          "category": "치킨",
+          "nameKo": "후라이드 치킨",
+          "nameEn": "후라이드 치킨",
+          "rawAllergenText": "밀, 닭고기",
+          "allergens": [
+            "wheat",
+            "chicken"
+          ]
+        },
+        {
+          "id": "momstouch-d691e596b9f4",
+          "category": "치킨",
+          "nameKo": "반반치킨(후라이드+간장마늘)",
+          "nameEn": "반반치킨(후라이드+간장마늘)",
+          "rawAllergenText": "밀, 닭고기, 조개류",
+          "allergens": [
+            "wheat",
+            "chicken",
+            "shellfish"
+          ]
+        },
+        {
+          "id": "momstouch-c10195a42e77",
+          "category": "치킨",
+          "nameKo": "반반치킨(후라이드+맘스양념)",
+          "nameEn": "반반치킨(후라이드+맘스양념)",
+          "rawAllergenText": "밀, 토마토, 닭고기",
+          "allergens": [
+            "wheat",
+            "tomato",
+            "chicken"
+          ]
+        },
+        {
+          "id": "momstouch-2b432840d9e9",
+          "category": "치킨",
+          "nameKo": "치파오떡강정",
+          "nameEn": "치파오떡강정",
+          "rawAllergenText": "우유, 밀, 닭고기",
+          "allergens": [
+            "milk",
+            "wheat",
+            "chicken"
+          ]
+        },
+        {
+          "id": "momstouch-0ac16b8ea0a9",
+          "category": "치킨",
+          "nameKo": "케이준떡강정",
+          "nameEn": "케이준떡강정",
+          "rawAllergenText": "우유, 땅콩, 밀, 닭고기, 쇠고기",
+          "allergens": [
+            "milk",
+            "peanut",
+            "wheat",
+            "chicken",
+            "beef"
+          ]
+        },
+        {
+          "id": "momstouch-4edb463addc2",
+          "category": "치킨",
+          "nameKo": "간장마늘 떡강정",
+          "nameEn": "간장마늘 떡강정",
+          "rawAllergenText": "우유, 대두, 밀, 닭고기",
+          "allergens": [
+            "milk",
+            "soy",
+            "wheat",
+            "chicken"
+          ]
+        },
+        {
+          "id": "momstouch-caaf01f2617b",
+          "category": "치킨",
+          "nameKo": "후라이드통다리",
+          "nameEn": "후라이드통다리",
+          "rawAllergenText": "밀, 닭고기",
+          "allergens": [
+            "wheat",
+            "chicken"
+          ]
+        },
+        {
+          "id": "momstouch-6cceda58ef99",
+          "category": "치킨",
+          "nameKo": "닭강정트리오",
+          "nameEn": "닭강정트리오",
+          "rawAllergenText": "우유, 땅콩, 밀, 닭고기, 쇠고기",
+          "allergens": [
+            "milk",
+            "peanut",
+            "wheat",
+            "chicken",
+            "beef"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "rolling-pasta",
+      "nameKo": "롤링파스타",
+      "nameEn": "Rolling Pasta",
+      "sourceType": "official-capture",
+      "sourceUrl": null,
+      "sourceLabels": [
+        "사용자 제공 공식 알레르기 유발 성분 표 캡처 (더본코리아 계열, 파스타·피자·스테이크·리조또·샐러드·음료·사이드 전 카테고리, 공식 영문 메뉴명 포함)"
+      ],
+      "collectedAt": "2026-08-24",
+      "menus": [
+        {
+          "id": "rolling-pasta-e44072dcf046",
+          "category": "파스타",
+          "nameKo": "알리오 올리오",
+          "nameEn": "Aglio E Olio",
+          "rawAllergenText": "계란, 우유, 대두, 토마토, 닭고기, 쇠고기, 밀",
+          "allergens": [
+            "egg",
+            "milk",
+            "soy",
+            "wheat",
+            "tomato",
+            "chicken",
+            "beef"
+          ]
+        },
+        {
+          "id": "rolling-pasta-fdbc93532e34",
+          "category": "파스타",
+          "nameKo": "봉골레 파스타",
+          "nameEn": "Vongole Pasta",
+          "rawAllergenText": "계란, 우유, 대두, 밀, 새우, 오징어, 조개류, 굴",
+          "allergens": [
+            "egg",
+            "milk",
+            "soy",
+            "wheat",
+            "shrimp",
+            "squid",
+            "shellfish"
+          ]
+        },
+        {
+          "id": "rolling-pasta-00971e3cf951",
+          "category": "파스타",
+          "nameKo": "매운 우삼겹 오일 파스타",
+          "nameEn": "Spicy Usamgyeop Oil Pasta",
+          "rawAllergenText": "계란, 우유, 대두, 토마토, 닭고기, 쇠고기, 밀",
+          "allergens": [
+            "egg",
+            "milk",
+            "soy",
+            "wheat",
+            "tomato",
+            "chicken",
+            "beef"
+          ]
+        },
+        {
+          "id": "rolling-pasta-1ebedfbc3879",
+          "category": "파스타",
+          "nameKo": "씨푸드 오일 파스타",
+          "nameEn": "Seafood Oil Pasta",
+          "rawAllergenText": "계란, 우유, 대두, 닭고기, 쇠고기, 밀, 새우, 오징어, 조개류",
+          "allergens": [
+            "egg",
+            "milk",
+            "soy",
+            "wheat",
+            "shrimp",
+            "chicken",
+            "beef",
+            "squid",
+            "shellfish"
+          ]
+        },
+        {
+          "id": "rolling-pasta-70ad421ddfa7",
+          "category": "파스타",
+          "nameKo": "까르보나라",
+          "nameEn": "Carbonara",
+          "rawAllergenText": "계란, 우유, 대두, 닭고기, 쇠고기, 밀, 돼지고기, 굴",
+          "allergens": [
+            "egg",
+            "milk",
+            "soy",
+            "wheat",
+            "pork",
+            "chicken",
+            "beef",
+            "shellfish"
+          ]
+        },
+        {
+          "id": "rolling-pasta-06ac08bff4e0",
+          "category": "파스타",
+          "nameKo": "매운 크림 파스타",
+          "nameEn": "Spicy Cream Pasta",
+          "rawAllergenText": "계란, 우유, 대두, 닭고기, 쇠고기, 밀",
+          "allergens": [
+            "egg",
+            "milk",
+            "soy",
+            "wheat",
+            "chicken",
+            "beef"
+          ]
+        },
+        {
+          "id": "rolling-pasta-2af34f23b291",
+          "category": "파스타",
+          "nameKo": "로제 크림 쉬림프 파스타",
+          "nameEn": "Rose Cream Shrimp Pasta",
+          "rawAllergenText": "계란, 우유, 대두, 토마토, 닭고기, 쇠고기, 밀, 새우",
+          "allergens": [
+            "egg",
+            "milk",
+            "soy",
+            "wheat",
+            "shrimp",
+            "tomato",
+            "chicken",
+            "beef"
+          ]
+        },
+        {
+          "id": "rolling-pasta-0ef1a6907917",
+          "category": "파스타",
+          "nameKo": "스테이크 크림 파스타",
+          "nameEn": "Steak Cream Pasta",
+          "rawAllergenText": "계란, 우유, 대두, 토마토, 닭고기, 쇠고기, 밀, 돼지고기",
+          "allergens": [
+            "egg",
+            "milk",
+            "soy",
+            "wheat",
+            "pork",
+            "tomato",
+            "chicken",
+            "beef"
+          ]
+        },
+        {
+          "id": "rolling-pasta-79ebc4c3dbfc",
+          "category": "파스타",
+          "nameKo": "해물 크림 파스타",
+          "nameEn": "Seafood Cream Pasta",
+          "rawAllergenText": "계란, 우유, 대두, 닭고기, 쇠고기, 밀, 새우, 오징어, 조개류",
+          "allergens": [
+            "egg",
+            "milk",
+            "soy",
+            "wheat",
+            "shrimp",
+            "chicken",
+            "beef",
+            "squid",
+            "shellfish"
+          ]
+        },
+        {
+          "id": "rolling-pasta-5b682f7966fd",
+          "category": "파스타",
+          "nameKo": "바질페스토 크림 파스타",
+          "nameEn": "Basil Pesto Cream Pasta",
+          "rawAllergenText": "계란, 우유, 대두, 닭고기, 쇠고기, 밀, 새우",
+          "allergens": [
+            "egg",
+            "milk",
+            "soy",
+            "wheat",
+            "shrimp",
+            "chicken",
+            "beef"
+          ]
+        },
+        {
+          "id": "rolling-pasta-7a32b49aef41",
+          "category": "파스타",
+          "nameKo": "토마토 파스타",
+          "nameEn": "Tomato Pasta",
+          "rawAllergenText": "계란, 우유, 대두, 토마토, 닭고기, 밀",
+          "allergens": [
+            "egg",
+            "milk",
+            "soy",
+            "wheat",
+            "tomato",
+            "chicken"
+          ]
+        },
+        {
+          "id": "rolling-pasta-fe83305d7717",
+          "category": "파스타",
+          "nameKo": "토마토 미트 파스타",
+          "nameEn": "Tomato Meat Pasta",
+          "rawAllergenText": "계란, 우유, 아황산류, 대두, 토마토, 쇠고기, 밀",
+          "allergens": [
+            "egg",
+            "milk",
+            "soy",
+            "wheat",
+            "tomato",
+            "sulfites",
+            "beef"
+          ]
+        },
+        {
+          "id": "rolling-pasta-9e2f66d783c7",
+          "category": "파스타",
+          "nameKo": "이탈리안 정통 라구 파스타",
+          "nameEn": "Authentic Italian Ragu Pasta",
+          "rawAllergenText": "계란, 우유, 대두, 토마토, 닭고기, 쇠고기, 밀, 돼지고기",
+          "allergens": [
+            "egg",
+            "milk",
+            "soy",
+            "wheat",
+            "pork",
+            "tomato",
+            "chicken",
+            "beef"
+          ]
+        },
+        {
+          "id": "rolling-pasta-630e59a9ab3e",
+          "category": "파스타",
+          "nameKo": "매운 우삼겹 토마토 파스타",
+          "nameEn": "Spicy Usamgyeop Tomato Pasta",
+          "rawAllergenText": "계란, 우유, 대두, 토마토, 닭고기, 쇠고기, 밀",
+          "allergens": [
+            "egg",
+            "milk",
+            "soy",
+            "wheat",
+            "tomato",
+            "chicken",
+            "beef"
+          ]
+        },
+        {
+          "id": "rolling-pasta-b337d64bdf6c",
+          "category": "파스타",
+          "nameKo": "치즈 듬뿍 오븐 파스타",
+          "nameEn": "Cheese-laden Oven Pasta",
+          "rawAllergenText": "계란, 우유, 아황산류, 대두, 토마토, 쇠고기, 밀",
+          "allergens": [
+            "egg",
+            "milk",
+            "soy",
+            "wheat",
+            "tomato",
+            "sulfites",
+            "beef"
+          ]
+        },
+        {
+          "id": "rolling-pasta-e9b5910c03b1",
+          "category": "파스타",
+          "nameKo": "해물 토마토 파스타",
+          "nameEn": "Seafood Tomato Pasta",
+          "rawAllergenText": "계란, 우유, 대두, 토마토, 닭고기, 밀, 새우, 오징어, 조개류",
+          "allergens": [
+            "egg",
+            "milk",
+            "soy",
+            "wheat",
+            "shrimp",
+            "tomato",
+            "chicken",
+            "squid",
+            "shellfish"
+          ]
+        },
+        {
+          "id": "rolling-pasta-478a1da5a4b7",
+          "category": "파스타",
+          "nameKo": "빠쉐 파스타",
+          "nameEn": "Seafood Stew with Pasta",
+          "rawAllergenText": "계란, 우유, 대두, 토마토, 닭고기, 밀, 새우, 오징어, 조개류, 굴",
+          "allergens": [
+            "egg",
+            "milk",
+            "soy",
+            "wheat",
+            "shrimp",
+            "tomato",
+            "chicken",
+            "squid",
+            "shellfish"
+          ]
+        },
+        {
+          "id": "rolling-pasta-84146ddba64f",
+          "category": "파스타",
+          "nameKo": "페페 / 버터 갈릭 파스타",
+          "nameEn": "Pepe / Butter Garlic Pasta",
+          "rawAllergenText": "계란, 우유, 대두, 닭고기, 쇠고기, 밀",
+          "allergens": [
+            "egg",
+            "milk",
+            "soy",
+            "wheat",
+            "chicken",
+            "beef"
+          ]
+        },
+        {
+          "id": "rolling-pasta-1b82310d4acd",
+          "category": "파스타",
+          "nameKo": "불닭 토마토 / 불닭 크림 파스타",
+          "nameEn": "Buldak Tomato / Buldak Cream Pasta",
+          "rawAllergenText": "계란, 우유, 대두, 닭고기, 쇠고기, 밀, 토마토",
+          "allergens": [
+            "egg",
+            "milk",
+            "soy",
+            "wheat",
+            "tomato",
+            "chicken",
+            "beef"
+          ]
+        },
+        {
+          "id": "rolling-pasta-4ad3a4d74a0e",
+          "category": "파스타",
+          "nameKo": "불고기 크림 파스타",
+          "nameEn": "Creamy Pork Bulgogi Pasta",
+          "rawAllergenText": "계란, 우유, 대두, 닭고기, 쇠고기, 밀, 돼지고기, 굴",
+          "allergens": [
+            "egg",
+            "milk",
+            "soy",
+            "wheat",
+            "pork",
+            "chicken",
+            "beef",
+            "shellfish"
+          ]
+        },
+        {
+          "id": "rolling-pasta-b211d35eb5e0",
+          "category": "피자",
+          "nameKo": "고르곤졸라 피자 (S/M)",
+          "nameEn": "Gorgonzola Pizza",
+          "rawAllergenText": "계란, 우유, 대두, 닭고기, 밀, 돼지고기",
+          "allergens": [
+            "egg",
+            "milk",
+            "soy",
+            "wheat",
+            "pork",
+            "chicken"
+          ]
+        },
+        {
+          "id": "rolling-pasta-8cbcc0a98704",
+          "category": "피자",
+          "nameKo": "마르게리따 피자 (S/M)",
+          "nameEn": "Margherita Pizza",
+          "rawAllergenText": "계란, 우유, 대두, 토마토, 닭고기, 밀",
+          "allergens": [
+            "egg",
+            "milk",
+            "soy",
+            "wheat",
+            "tomato",
+            "chicken"
+          ]
+        },
+        {
+          "id": "rolling-pasta-a0ce8763abba",
+          "category": "피자",
+          "nameKo": "불고기피자",
+          "nameEn": "Bulgogi Pizza",
+          "rawAllergenText": "계란, 우유, 대두, 닭고기, 쇠고기, 밀, 돼지고기",
+          "allergens": [
+            "egg",
+            "milk",
+            "soy",
+            "wheat",
+            "pork",
+            "chicken",
+            "beef"
+          ]
+        },
+        {
+          "id": "rolling-pasta-9c36d5c1f86e",
+          "category": "스테이크",
+          "nameKo": "롤링 함박 스테이크",
+          "nameEn": "Rolling Hamburger Steak",
+          "rawAllergenText": "계란, 우유, 대두, 토마토, 닭고기, 쇠고기, 밀, 돼지고기, 굴",
+          "allergens": [
+            "egg",
+            "milk",
+            "soy",
+            "wheat",
+            "pork",
+            "tomato",
+            "chicken",
+            "beef",
+            "shellfish"
+          ]
+        },
+        {
+          "id": "rolling-pasta-45aefc0df468",
+          "category": "스테이크",
+          "nameKo": "찹 스테이크",
+          "nameEn": "Chop Steak",
+          "rawAllergenText": "우유, 대두, 토마토, 닭고기, 쇠고기, 밀, 돼지고기, 굴",
+          "allergens": [
+            "milk",
+            "soy",
+            "wheat",
+            "pork",
+            "tomato",
+            "chicken",
+            "beef",
+            "shellfish"
+          ]
+        },
+        {
+          "id": "rolling-pasta-e32ea77203e1",
+          "category": "스테이크",
+          "nameKo": "시그니처 포크 스테이크",
+          "nameEn": "Signature Pork Steak",
+          "rawAllergenText": "계란, 우유, 아황산류, 대두, 닭고기, 쇠고기, 토마토, 밀, 돼지고기",
+          "allergens": [
+            "egg",
+            "milk",
+            "soy",
+            "wheat",
+            "pork",
+            "tomato",
+            "sulfites",
+            "chicken",
+            "beef"
+          ]
+        },
+        {
+          "id": "rolling-pasta-bcf70c8ea51c",
+          "category": "파스타",
+          "nameKo": "버섯 크림 뇨끼",
+          "nameEn": "Mushroom Cream Gnocchi",
+          "rawAllergenText": "계란, 우유, 대두, 닭고기, 쇠고기, 밀, 돼지고기",
+          "allergens": [
+            "egg",
+            "milk",
+            "soy",
+            "wheat",
+            "pork",
+            "chicken",
+            "beef"
+          ]
+        },
+        {
+          "id": "rolling-pasta-fd628840de43",
+          "category": "도리아",
+          "nameKo": "우삼겹 도리아",
+          "nameEn": "Usamgyeop Doria",
+          "rawAllergenText": "계란, 우유, 대두, 닭고기, 쇠고기, 밀, 돼지고기",
+          "allergens": [
+            "egg",
+            "milk",
+            "soy",
+            "wheat",
+            "pork",
+            "chicken",
+            "beef"
+          ]
+        },
+        {
+          "id": "rolling-pasta-758a9d5b39e1",
+          "category": "도리아",
+          "nameKo": "베이컨 김치 도리아",
+          "nameEn": "Bacon Kimchi Doria",
+          "rawAllergenText": "우유, 대두, 닭고기, 쇠고기, 밀, 돼지고기, 굴",
+          "allergens": [
+            "milk",
+            "soy",
+            "wheat",
+            "pork",
+            "chicken",
+            "beef",
+            "shellfish"
+          ]
+        },
+        {
+          "id": "rolling-pasta-388027dc925a",
+          "category": "도리아",
+          "nameKo": "로제 크림 쉬림프 도리아",
+          "nameEn": "Rose Cream Shrimp Doria",
+          "rawAllergenText": "계란, 우유, 대두, 토마토, 닭고기, 쇠고기, 밀, 돼지고기, 새우",
+          "allergens": [
+            "egg",
+            "milk",
+            "soy",
+            "wheat",
+            "shrimp",
+            "pork",
+            "tomato",
+            "chicken",
+            "beef"
+          ]
+        },
+        {
+          "id": "rolling-pasta-99f05c913e7c",
+          "category": "필라프",
+          "nameKo": "불고기 필라프",
+          "nameEn": "Bulgogi Pilaf",
+          "rawAllergenText": "계란, 우유, 대두, 닭고기, 쇠고기, 밀, 돼지고기, 굴",
+          "allergens": [
+            "egg",
+            "milk",
+            "soy",
+            "wheat",
+            "pork",
+            "chicken",
+            "beef",
+            "shellfish"
+          ]
+        },
+        {
+          "id": "rolling-pasta-195b3b4ae37c",
+          "category": "필라프",
+          "nameKo": "스테이크 필라프",
+          "nameEn": "Steak Pilaf",
+          "rawAllergenText": "계란, 우유, 대두, 토마토, 닭고기, 쇠고기, 밀, 돼지고기, 굴",
+          "allergens": [
+            "egg",
+            "milk",
+            "soy",
+            "wheat",
+            "pork",
+            "tomato",
+            "chicken",
+            "beef",
+            "shellfish"
+          ]
+        },
+        {
+          "id": "rolling-pasta-9336c525b5f0",
+          "category": "필라프",
+          "nameKo": "우삼겹 필라프 / 쉬림프 필라프",
+          "nameEn": "Usamgyeop Pilaf / Shrimp Pilaf",
+          "rawAllergenText": "계란, 우유, 대두, 닭고기, 쇠고기, 밀, 돼지고기, 새우, 오징어, 조개류, 굴",
+          "allergens": [
+            "egg",
+            "milk",
+            "soy",
+            "wheat",
+            "shrimp",
+            "pork",
+            "chicken",
+            "beef",
+            "squid",
+            "shellfish"
+          ]
+        },
+        {
+          "id": "rolling-pasta-e7321eb30f8a",
+          "category": "리조또",
+          "nameKo": "베이컨 크림 리조또",
+          "nameEn": "Bacon Cream Risotto",
+          "rawAllergenText": "계란, 우유, 대두, 닭고기, 쇠고기, 밀, 돼지고기",
+          "allergens": [
+            "egg",
+            "milk",
+            "soy",
+            "wheat",
+            "pork",
+            "chicken",
+            "beef"
+          ]
+        },
+        {
+          "id": "rolling-pasta-27a386be7b36",
+          "category": "리조또",
+          "nameKo": "쉬림프 토마토 리조또",
+          "nameEn": "Shrimp Tomato Risotto",
+          "rawAllergenText": "계란, 우유, 대두, 토마토, 닭고기, 쇠고기, 밀, 새우, 돼지고기, 조개류, 굴",
+          "allergens": [
+            "egg",
+            "milk",
+            "soy",
+            "wheat",
+            "shrimp",
+            "pork",
+            "tomato",
+            "chicken",
+            "beef",
+            "shellfish"
+          ]
+        },
+        {
+          "id": "rolling-pasta-6431370ec67c",
+          "category": "샐러드",
+          "nameKo": "그린 샐러드",
+          "nameEn": "Green Salad",
+          "rawAllergenText": "계란, 우유, 아황산류, 대두, 토마토, 밀",
+          "allergens": [
+            "egg",
+            "milk",
+            "soy",
+            "wheat",
+            "tomato",
+            "sulfites"
+          ]
+        },
+        {
+          "id": "rolling-pasta-de56204ba61b",
+          "category": "샐러드",
+          "nameKo": "리코타 치즈 샐러드",
+          "nameEn": "Ricotta Cheese Salad",
+          "rawAllergenText": "계란, 우유, 아황산류, 대두, 토마토, 호두, 밀",
+          "allergens": [
+            "egg",
+            "milk",
+            "soy",
+            "wheat",
+            "tomato",
+            "sulfites",
+            "walnut"
+          ]
+        },
+        {
+          "id": "rolling-pasta-3cf881b2a120",
+          "category": "샐러드",
+          "nameKo": "치킨 시저 샐러드",
+          "nameEn": "Chicken Caesar Salad",
+          "rawAllergenText": "계란, 우유, 대두, 토마토, 닭고기, 쇠고기, 밀, 돼지고기",
+          "allergens": [
+            "egg",
+            "milk",
+            "soy",
+            "wheat",
+            "pork",
+            "tomato",
+            "chicken",
+            "beef"
+          ]
+        },
+        {
+          "id": "rolling-pasta-f44ad418beaa",
+          "category": "스프",
+          "nameKo": "머쉬룸 스프/콘 스프",
+          "nameEn": "Mushroom Soup / Corn Soup",
+          "rawAllergenText": "우유, 대두, 닭고기, 쇠고기, 밀, 돼지고기",
+          "allergens": [
+            "milk",
+            "soy",
+            "wheat",
+            "pork",
+            "chicken",
+            "beef"
+          ]
+        },
+        {
+          "id": "rolling-pasta-9d8c9d88f9e1",
+          "category": "디저트",
+          "nameKo": "티라미수",
+          "nameEn": "Tiramisu",
+          "rawAllergenText": "계란, 우유, 대두, 닭고기, 쇠고기, 밀, 돼지고기",
+          "allergens": [
+            "egg",
+            "milk",
+            "soy",
+            "wheat",
+            "pork",
+            "chicken",
+            "beef"
+          ]
+        },
+        {
+          "id": "rolling-pasta-748d6dbe7db6",
+          "category": "브레드",
+          "nameKo": "올리브 브레드",
+          "nameEn": "Olive Bread",
+          "rawAllergenText": "계란, 우유, 아황산류, 밀",
+          "allergens": [
+            "egg",
+            "milk",
+            "wheat",
+            "sulfites"
+          ]
+        },
+        {
+          "id": "rolling-pasta-c6b4c968caa9",
+          "category": "브레드",
+          "nameKo": "갈릭스틱",
+          "nameEn": "Garlic Breadsticks",
+          "rawAllergenText": "대두, 밀",
+          "allergens": [
+            "soy",
+            "wheat"
+          ]
+        },
+        {
+          "id": "rolling-pasta-647b64af2a3f",
+          "category": "음료",
+          "nameKo": "복숭아에이드",
+          "nameEn": "Peach Ade",
+          "rawAllergenText": "복숭아",
+          "allergens": [
+            "peach"
+          ]
+        },
+        {
+          "id": "rolling-pasta-537029eebfc7",
+          "category": "음료",
+          "nameKo": "자몽에이드",
+          "nameEn": "Grapefruit Ade",
+          "rawAllergenText": "대두",
+          "allergens": [
+            "soy"
+          ]
+        },
+        {
+          "id": "rolling-pasta-a35a41ad78e4",
+          "category": "음료",
+          "nameKo": "블루레몬에이드",
+          "nameEn": "Blue Citrus Lemonade",
+          "rawAllergenText": "아황산류",
+          "allergens": [
+            "sulfites"
+          ]
+        },
+        {
+          "id": "rolling-pasta-4b026efd09a2",
+          "category": "음료",
+          "nameKo": "레몬망고에이드",
+          "nameEn": "Lemon Mango Sparkling Ade",
+          "rawAllergenText": "아황산류",
+          "allergens": [
+            "sulfites"
+          ]
+        },
+        {
+          "id": "rolling-pasta-0204a2e5ba83",
+          "category": "음료",
+          "nameKo": "체리베리에이드",
+          "nameEn": "Cherry Berry Sparkling Ade",
+          "rawAllergenText": "아황산류",
+          "allergens": [
+            "sulfites"
+          ]
+        },
+        {
+          "id": "rolling-pasta-b19fbd67bc0b",
+          "category": "음료",
+          "nameKo": "체리와인에이드",
+          "nameEn": "Cherry Wine Sparkling Ade",
+          "rawAllergenText": "아황산류",
+          "allergens": [
+            "sulfites"
+          ]
+        },
+        {
+          "id": "rolling-pasta-431ba789d4ee",
+          "category": "음료",
+          "nameKo": "아이스큐브망고치즈",
+          "nameEn": "Iced Mango Cheese Cubes",
+          "rawAllergenText": "계란, 우유",
+          "allergens": [
+            "egg",
+            "milk"
+          ]
+        },
+        {
+          "id": "rolling-pasta-bd5d4c858dd6",
+          "category": "음료",
+          "nameKo": "피치레몬 아이스티",
+          "nameEn": "Peach Lemon Iced Tea",
+          "rawAllergenText": "대두, 복숭아",
+          "allergens": [
+            "soy",
+            "peach"
+          ]
+        },
+        {
+          "id": "rolling-pasta-36d7a81a2bf3",
+          "category": "음료",
+          "nameKo": "글라스 와인",
+          "nameEn": "Glass Wine",
+          "rawAllergenText": "아황산류",
+          "allergens": [
+            "sulfites"
+          ]
+        },
+        {
+          "id": "rolling-pasta-1a24c7c8f8fd",
+          "category": "토핑",
+          "nameKo": "소시지 토핑",
+          "nameEn": "Sausage Topping",
+          "rawAllergenText": "대두, 닭고기, 쇠고기, 밀, 돼지고기",
+          "allergens": [
+            "soy",
+            "wheat",
+            "pork",
+            "chicken",
+            "beef"
+          ]
+        },
+        {
+          "id": "rolling-pasta-e7b43c0dde16",
+          "category": "토핑",
+          "nameKo": "계란후라이 토핑",
+          "nameEn": "Fried Egg Topping",
+          "rawAllergenText": "계란",
+          "allergens": [
+            "egg"
+          ]
+        },
+        {
+          "id": "rolling-pasta-9f8fe5d2d118",
+          "category": "토핑",
+          "nameKo": "함박스테이크 토핑",
+          "nameEn": "Hamburger Steak Topping",
+          "rawAllergenText": "계란, 우유, 대두, 쇠고기, 밀, 돼지고기",
+          "allergens": [
+            "egg",
+            "milk",
+            "soy",
+            "wheat",
+            "pork",
+            "beef"
+          ]
+        },
+        {
+          "id": "rolling-pasta-515224960c8a",
+          "category": "토핑",
+          "nameKo": "눈꽃 치즈 토핑",
+          "nameEn": "Snowflake Cheese Topping",
+          "rawAllergenText": "우유",
+          "allergens": [
+            "milk"
+          ]
+        },
+        {
+          "id": "rolling-pasta-431c098133f9",
+          "category": "사이드",
+          "nameKo": "롤링 경양식 돈까스",
+          "nameEn": "Rolling Western-Style Pork Cutlet",
+          "rawAllergenText": "계란, 우유, 대두, 토마토, 닭고기, 쇠고기, 밀, 돼지고기, 굴",
+          "allergens": [
+            "egg",
+            "milk",
+            "soy",
+            "wheat",
+            "pork",
+            "tomato",
+            "chicken",
+            "beef",
+            "shellfish"
+          ]
+        },
+        {
+          "id": "rolling-pasta-a9f6ab81771a",
+          "category": "사이드",
+          "nameKo": "프렌치프라이 (감자튀김)",
+          "nameEn": "French Fries",
+          "rawAllergenText": "대두",
+          "allergens": [
+            "soy"
+          ]
+        },
+        {
+          "id": "rolling-pasta-e1f8a14d8c1d",
+          "category": "사이드",
+          "nameKo": "베이컨 치즈 프라이",
+          "nameEn": "Bacon Cheese Fries",
+          "rawAllergenText": "우유, 대두, 돼지고기",
+          "allergens": [
+            "milk",
+            "soy",
+            "pork"
+          ]
+        },
+        {
+          "id": "rolling-pasta-ddc246f4762b",
+          "category": "사이드",
+          "nameKo": "꿀고구마 프라이",
+          "nameEn": "Honey Sweet Potato Fries",
+          "rawAllergenText": "대두",
+          "allergens": [
+            "soy"
+          ]
+        },
+        {
+          "id": "rolling-pasta-e559eac3fc6b",
+          "category": "사이드",
+          "nameKo": "아란치니 with 토마토소스",
+          "nameEn": "Arancini with tomato sauce",
+          "rawAllergenText": "우유, 대두, 토마토, 닭고기",
+          "allergens": [
+            "milk",
+            "soy",
+            "tomato",
+            "chicken"
+          ]
+        },
+        {
+          "id": "rolling-pasta-7e8d36a53095",
+          "category": "샐러드",
+          "nameKo": "크리스피 치킨 텐더 샐러드",
+          "nameEn": "Crispy Chicken Tender Salad",
+          "rawAllergenText": "계란, 우유, 대두, 토마토, 닭고기, 쇠고기, 밀, 돼지고기",
+          "allergens": [
+            "egg",
+            "milk",
+            "soy",
+            "wheat",
+            "pork",
+            "tomato",
+            "chicken",
+            "beef"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "dominos-korea",
+      "nameKo": "도미노피자",
+      "nameEn": "Dominos Pizza Korea",
+      "sourceType": "official-url",
+      "sourceUrl": "https://web.dominos.co.kr/contents/deliveryAllergy",
+      "sourceLabels": [
+        "https://web.dominos.co.kr/contents/deliveryAllergy"
+      ],
+      "collectedAt": null,
+      "menus": [
+        {
+          "id": "dominos-korea-24ab9916a4e1",
+          "category": "피자",
+          "nameKo": "치즈폴레 무슈스",
+          "nameEn": "Cheese Polle Mushrooms",
+          "rawAllergenText": "달걀, 우유, 대두, 밀, 새우, 돼지고기, 토마토, 쇠고기, 조개류(굴)",
+          "allergens": [
+            "egg",
+            "milk",
+            "soy",
+            "wheat",
+            "shrimp",
+            "pork",
+            "tomato",
+            "beef",
+            "shellfish"
+          ]
+        },
+        {
+          "id": "dominos-korea-198348b4897f",
+          "category": "피자",
+          "nameKo": "무진장 슈림프 스테이크+랍스터 슈림프",
+          "nameEn": "Mujinjang Shrimp Steak + Lobster Shrimp",
+          "rawAllergenText": "달걀, 우유, 대두, 밀, 새우, 돼지고기, 토마토, 닭고기, 쇠고기, 오징어, 조개류(굴)",
+          "allergens": [
+            "egg",
+            "milk",
+            "soy",
+            "wheat",
+            "shrimp",
+            "pork",
+            "tomato",
+            "chicken",
+            "beef",
+            "squid",
+            "shellfish"
+          ]
+        },
+        {
+          "id": "dominos-korea-ba63228e26d3",
+          "category": "피자",
+          "nameKo": "무진장 슈림프 스테이크+포테이토",
+          "nameEn": "Mujinjang Shrimp Steak + Potato",
+          "rawAllergenText": "달걀, 우유, 대두, 밀, 새우, 돼지고기, 토마토, 쇠고기, 조개류(굴)",
+          "allergens": [
+            "egg",
+            "milk",
+            "soy",
+            "wheat",
+            "shrimp",
+            "pork",
+            "tomato",
+            "beef",
+            "shellfish"
+          ]
+        },
+        {
+          "id": "dominos-korea-39713f9309be",
+          "category": "피자",
+          "nameKo": "무진장 슈림프 스테이크",
+          "nameEn": "Mujinjang Shrimp Steak",
+          "rawAllergenText": "달걀, 우유, 대두, 밀, 새우, 돼지고기, 토마토, 쇠고기, 조개류(굴)",
+          "allergens": [
+            "egg",
+            "milk",
+            "soy",
+            "wheat",
+            "shrimp",
+            "pork",
+            "tomato",
+            "beef",
+            "shellfish"
+          ]
+        },
+        {
+          "id": "dominos-korea-59d6da125eb7",
+          "category": "피자",
+          "nameKo": "더블 미트 할라피뇨",
+          "nameEn": "Double Meat Jalapeño",
+          "rawAllergenText": "우유, 대두, 밀, 돼지고기, 토마토, 쇠고기, 조개류(굴)",
+          "allergens": [
+            "milk",
+            "soy",
+            "wheat",
+            "pork",
+            "tomato",
+            "beef",
+            "shellfish"
+          ]
+        },
+        {
+          "id": "dominos-korea-67bafdeb6cff",
+          "category": "피자",
+          "nameKo": "그릴드 패티 치즈 버거",
+          "nameEn": "Grilled Patty Cheese Burger",
+          "rawAllergenText": "달걀, 우유, 대두, 밀, 돼지고기, 토마토, 아황산류, 쇠고기",
+          "allergens": [
+            "egg",
+            "milk",
+            "soy",
+            "wheat",
+            "pork",
+            "tomato",
+            "sulfites",
+            "beef"
+          ]
+        },
+        {
+          "id": "dominos-korea-3989c62c3543",
+          "category": "피자",
+          "nameKo": "LA 치즈폴레 갈비 스테이크",
+          "nameEn": "LA Cheese Polle Galbi Steak",
+          "rawAllergenText": "달걀, 우유, 대두, 밀, 새우, 돼지고기, 토마토, 이산화황, 닭고기, 쇠고기",
+          "allergens": [
+            "egg",
+            "milk",
+            "soy",
+            "wheat",
+            "shrimp",
+            "pork",
+            "tomato",
+            "sulfites",
+            "chicken",
+            "beef"
+          ]
+        },
+        {
+          "id": "dominos-korea-c7170f6587ff",
+          "category": "피자",
+          "nameKo": "랍스터 슈림프",
+          "nameEn": "Lobster Shrimp",
+          "rawAllergenText": "달걀, 우유, 대두, 밀, 새우, 돼지고기, 토마토, 닭고기, 쇠고기, 오징어",
+          "allergens": [
+            "egg",
+            "milk",
+            "soy",
+            "wheat",
+            "shrimp",
+            "pork",
+            "tomato",
+            "chicken",
+            "beef",
+            "squid"
+          ]
+        },
+        {
+          "id": "dominos-korea-942452d91d38",
+          "category": "피자",
+          "nameKo": "리얼 불고기 Subzza",
+          "nameEn": "Real Bulgogi Subzza",
+          "rawAllergenText": "우유, 대두, 밀, 토마토, 쇠고기, 조개류(굴)",
+          "allergens": [
+            "milk",
+            "soy",
+            "wheat",
+            "tomato",
+            "beef",
+            "shellfish"
+          ]
+        },
+        {
+          "id": "dominos-korea-933aa5c8e7ec",
+          "category": "피자",
+          "nameKo": "포테이토 Subzza",
+          "nameEn": "Potato Subzza",
+          "rawAllergenText": "달걀, 우유, 대두, 돼지고기, 토마토",
+          "allergens": [
+            "egg",
+            "milk",
+            "soy",
+            "pork",
+            "tomato"
+          ]
+        },
+        {
+          "id": "dominos-korea-8e512dd6d58c",
+          "category": "피자",
+          "nameKo": "소시지 맥스 Subzza",
+          "nameEn": "Sausage Max Subzza",
+          "rawAllergenText": "달걀, 우유, 대두, 밀, 돼지고기, 토마토, 아황산류, 닭고기, 쇠고기",
+          "allergens": [
+            "egg",
+            "milk",
+            "soy",
+            "wheat",
+            "pork",
+            "tomato",
+            "sulfites",
+            "chicken",
+            "beef"
+          ]
+        },
+        {
+          "id": "dominos-korea-f07624b0d912",
+          "category": "피자",
+          "nameKo": "필라델피아 치즈 스테이크",
+          "nameEn": "Philadelphia Cheese Steak",
+          "rawAllergenText": "달걀, 우유, 대두, 밀, 쇠고기, 조개류(굴)",
+          "allergens": [
+            "egg",
+            "milk",
+            "soy",
+            "wheat",
+            "beef",
+            "shellfish"
+          ]
+        },
+        {
+          "id": "dominos-korea-77099c2bb698",
+          "category": "피자",
+          "nameKo": "와일드 와일드 웨스트 스테이크",
+          "nameEn": "Wild Wild West Steak",
+          "rawAllergenText": "달걀, 우유, 대두, 밀, 토마토, 닭고기, 쇠고기, 조개류(굴)",
+          "allergens": [
+            "egg",
+            "milk",
+            "soy",
+            "wheat",
+            "tomato",
+            "chicken",
+            "beef",
+            "shellfish"
+          ]
+        },
+        {
+          "id": "dominos-korea-40b6db19ef53",
+          "category": "피자",
+          "nameKo": "리얼불고기",
+          "nameEn": "Real Bulgogi",
+          "rawAllergenText": "우유, 대두, 밀, 토마토, 쇠고기, 조개류(굴)",
+          "allergens": [
+            "milk",
+            "soy",
+            "wheat",
+            "tomato",
+            "beef",
+            "shellfish"
+          ]
+        },
+        {
+          "id": "dominos-korea-e29e6b535e83",
+          "category": "피자",
+          "nameKo": "베스트 콰트로",
+          "nameEn": "Best Quattro",
+          "rawAllergenText": "달걀, 우유, 대두, 밀, 새우, 돼지고기, 토마토, 아황산류, 닭고기, 쇠고기, 조개류(굴)",
+          "allergens": [
+            "egg",
+            "milk",
+            "soy",
+            "wheat",
+            "shrimp",
+            "pork",
+            "tomato",
+            "sulfites",
+            "chicken",
+            "beef",
+            "shellfish"
+          ]
+        },
+        {
+          "id": "dominos-korea-74df4cee6439",
+          "category": "피자",
+          "nameKo": "우리 고구마",
+          "nameEn": "Sweet Potato",
+          "rawAllergenText": "달걀, 우유, 대두, 밀, 돼지고기, 쇠고기, 조개류(굴)",
+          "allergens": [
+            "egg",
+            "milk",
+            "soy",
+            "wheat",
+            "pork",
+            "beef",
+            "shellfish"
+          ]
+        },
+        {
+          "id": "dominos-korea-4d2baf60fb25",
+          "category": "피자",
+          "nameKo": "블랙타이거 슈림프",
+          "nameEn": "Black Tiger Shrimp",
+          "rawAllergenText": "달걀, 우유, 대두, 밀, 새우, 쇠고기, 조개류(굴)",
+          "allergens": [
+            "egg",
+            "milk",
+            "soy",
+            "wheat",
+            "shrimp",
+            "beef",
+            "shellfish"
+          ]
+        },
+        {
+          "id": "dominos-korea-2aa667f628af",
+          "category": "피자",
+          "nameKo": "포테이토",
+          "nameEn": "Potato",
+          "rawAllergenText": "달걀, 우유, 대두, 돼지고기, 토마토",
+          "allergens": [
+            "egg",
+            "milk",
+            "soy",
+            "pork",
+            "tomato"
+          ]
+        },
+        {
+          "id": "dominos-korea-70960d840aa4",
+          "category": "피자",
+          "nameKo": "치즈",
+          "nameEn": "Cheese Pizza",
+          "rawAllergenText": "토마토, 대두, 우유",
+          "allergens": [
+            "milk",
+            "soy",
+            "tomato"
+          ]
+        },
+        {
+          "id": "dominos-korea-41bdbb3b6128",
+          "category": "피자",
+          "nameKo": "페퍼로니",
+          "nameEn": "Pepperoni",
+          "rawAllergenText": "우유, 대두, 돼지고기, 토마토, 쇠고기",
+          "allergens": [
+            "milk",
+            "soy",
+            "pork",
+            "tomato",
+            "beef"
+          ]
+        },
+        {
+          "id": "dominos-korea-ad8df9ccac77",
+          "category": "피자",
+          "nameKo": "슈퍼디럭스",
+          "nameEn": "Super Deluxe",
+          "rawAllergenText": "달걀, 우유, 대두, 밀, 돼지고기, 토마토, 아황산류, 쇠고기",
+          "allergens": [
+            "egg",
+            "milk",
+            "soy",
+            "wheat",
+            "pork",
+            "tomato",
+            "sulfites",
+            "beef"
+          ]
+        },
+        {
+          "id": "dominos-korea-0c188e058274",
+          "category": "피자",
+          "nameKo": "베이컨체더치즈",
+          "nameEn": "Bacon Cheddar Cheese",
+          "rawAllergenText": "우유, 대두, 밀, 돼지고기, 토마토, 아황산류, 쇠고기",
+          "allergens": [
+            "milk",
+            "soy",
+            "wheat",
+            "pork",
+            "tomato",
+            "sulfites",
+            "beef"
+          ]
+        },
+        {
+          "id": "dominos-korea-97f759e8d1e7",
+          "category": "피자",
+          "nameKo": "슈퍼슈프림",
+          "nameEn": "Super Supreme",
+          "rawAllergenText": "달걀, 우유, 대두, 밀, 돼지고기, 토마토, 아황산류, 쇠고기",
+          "allergens": [
+            "egg",
+            "milk",
+            "soy",
+            "wheat",
+            "pork",
+            "tomato",
+            "sulfites",
+            "beef"
+          ]
+        },
+        {
+          "id": "dominos-korea-f750a97e35bd",
+          "category": "사이드디시",
+          "nameKo": "무진장 치킨 박스",
+          "nameEn": "Mujinjang Chicken Box",
+          "rawAllergenText": "대두, 밀, 토마토, 닭고기, 쇠고기",
+          "allergens": [
+            "soy",
+            "wheat",
+            "tomato",
+            "chicken",
+            "beef"
+          ]
+        },
+        {
+          "id": "dominos-korea-458a84587df7",
+          "category": "사이드디시",
+          "nameKo": "스와이시 치킨 윙(7조각)",
+          "nameEn": "Swaisy Chicken Wings (7 pcs)",
+          "rawAllergenText": "대두, 닭고기",
+          "allergens": [
+            "soy",
+            "chicken"
+          ]
+        },
+        {
+          "id": "dominos-korea-78c66eff93ec",
+          "category": "사이드디시",
+          "nameKo": "도미노 콘샐러드",
+          "nameEn": "Domino Corn Salad",
+          "rawAllergenText": "달걀, 대두",
+          "allergens": [
+            "egg",
+            "soy"
+          ]
+        },
+        {
+          "id": "dominos-korea-aa0dee3ce9e5",
+          "category": "사이드디시",
+          "nameKo": "콘 크런치 치킨(7조각)",
+          "nameEn": "Corn Crunch Chicken (7 pcs)",
+          "rawAllergenText": "달걀, 우유, 대두, 밀, 토마토, 닭고기, 쇠고기",
+          "allergens": [
+            "egg",
+            "milk",
+            "soy",
+            "wheat",
+            "tomato",
+            "chicken",
+            "beef"
+          ]
+        },
+        {
+          "id": "dominos-korea-5ab1f93c170e",
+          "category": "사이드디시",
+          "nameKo": "하프&하프 스파게티 (NEW 치즈&베이컨 까르보나라)",
+          "nameEn": "Half & Half Spaghetti (NEW Cheese & Bacon Carbonara)",
+          "rawAllergenText": "우유, 대두, 밀, 돼지고기, 토마토, 닭고기, 쇠고기, 조개류(굴)",
+          "allergens": [
+            "milk",
+            "soy",
+            "wheat",
+            "pork",
+            "tomato",
+            "chicken",
+            "beef",
+            "shellfish"
+          ]
+        },
+        {
+          "id": "dominos-korea-c348546aac36",
+          "category": "사이드디시",
+          "nameKo": "베이컨 까르보나라 스파게티",
+          "nameEn": "Bacon Carbonara Spaghetti",
+          "rawAllergenText": "우유, 대두, 밀, 돼지고기, 닭고기, 쇠고기",
+          "allergens": [
+            "milk",
+            "soy",
+            "wheat",
+            "pork",
+            "chicken",
+            "beef"
+          ]
+        },
+        {
+          "id": "dominos-korea-459c4bbbd65b",
+          "category": "사이드디시",
+          "nameKo": "웨스턴 핫 윙(8조각)",
+          "nameEn": "Western Hot Wings (8 pcs)",
+          "rawAllergenText": "닭고기, 대두",
+          "allergens": [
+            "soy",
+            "chicken"
+          ]
+        },
+        {
+          "id": "dominos-korea-ff2f9258946f",
+          "category": "사이드디시",
+          "nameKo": "도미노 코울슬로",
+          "nameEn": "Domino Coleslaw",
+          "rawAllergenText": "달걀, 대두",
+          "allergens": [
+            "egg",
+            "soy"
+          ]
+        },
+        {
+          "id": "dominos-korea-cfe18275b6ff",
+          "category": "사이드디시",
+          "nameKo": "NEW 치즈 볼로네즈 스파게티",
+          "nameEn": "NEW Cheese Bolognese Spaghetti",
+          "rawAllergenText": "우유, 대두, 밀, 토마토, 쇠고기, 조개류(굴)",
+          "allergens": [
+            "milk",
+            "soy",
+            "wheat",
+            "tomato",
+            "beef",
+            "shellfish"
+          ]
+        },
+        {
+          "id": "dominos-korea-5ba033c8c423",
+          "category": "기타",
+          "nameKo": "갈릭 디핑 소스 L 30g",
+          "nameEn": "Garlic Dipping Sauce L 30g",
+          "rawAllergenText": "달걀, 우유, 대두",
+          "allergens": [
+            "egg",
+            "milk",
+            "soy"
+          ]
+        },
+        {
+          "id": "dominos-korea-e376624ccef5",
+          "category": "기타",
+          "nameKo": "갈릭 디핑 소스 M 15g",
+          "nameEn": "Garlic Dipping Sauce M 15g",
+          "rawAllergenText": "달걀, 우유, 대두",
+          "allergens": [
+            "egg",
+            "milk",
+            "soy"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "sulbing-korea",
+      "nameKo": "설빙",
+      "nameEn": "Sulbing",
+      "sourceType": "official-provided-workbook",
+      "sourceUrl": null,
+      "sourceLabels": [
+        "사용자가 설빙 공식자료로 제공한 K프랜차이즈_알레르기DB.xlsx 설빙 시트",
+        "공개 원본 URL·공식 게시일 미기재 · 파일 SHA-256 45ea403a3ca0a6636aead1b271748076d3f7acb101896dea60071eb4ecd91a9c"
+      ],
+      "collectedAt": "2026-08-25",
+      "menus": [
+        {
+          "id": "sulbing-korea-7ee39ecc198e",
+          "category": "설빙",
+          "nameKo": "순수요거꿀자몽설빙",
+          "nameEn": "Pure Yogurt Honey Grapefruit Sulbing",
+          "rawAllergenText": "우유, 대두, 계란, 돼지고기",
+          "allergens": [
+            "egg",
+            "milk",
+            "soy",
+            "pork"
+          ]
+        },
+        {
+          "id": "sulbing-korea-9eea4766dd44",
+          "category": "설빙",
+          "nameKo": "우베베리치즈설빙",
+          "nameEn": "Ube Berry Cheese Sulbing",
+          "rawAllergenText": "우유, 대두, 계란, 돼지고기",
+          "allergens": [
+            "egg",
+            "milk",
+            "soy",
+            "pork"
+          ]
+        },
+        {
+          "id": "sulbing-korea-ecba70482ba5",
+          "category": "설빙",
+          "nameKo": "팥인절미컵설빙",
+          "nameEn": "Red Bean Injeolmi (rice cake w/ bean powder) Cup Sulbing",
+          "rawAllergenText": "우유, 대두, 밀",
+          "allergens": [
+            "milk",
+            "soy",
+            "wheat"
+          ]
+        },
+        {
+          "id": "sulbing-korea-a86bd3dd0552",
+          "category": "설빙",
+          "nameKo": "애플망고치즈컵설빙",
+          "nameEn": "Apple Mango Cheese Cup Sulbing",
+          "rawAllergenText": "우유, 대두, 밀",
+          "allergens": [
+            "milk",
+            "soy",
+            "wheat"
+          ]
+        },
+        {
+          "id": "sulbing-korea-4e018229a418",
+          "category": "설빙",
+          "nameKo": "오레오초코컵설빙",
+          "nameEn": "Oreo Choco Cup Sulbing",
+          "rawAllergenText": "우유, 대두, 밀",
+          "allergens": [
+            "milk",
+            "soy",
+            "wheat"
+          ]
+        },
+        {
+          "id": "sulbing-korea-9bc0077584a1",
+          "category": "설빙",
+          "nameKo": "벌집꿀수박설빙",
+          "nameEn": "Honeycomb Honey Watermelon Sulbing",
+          "rawAllergenText": "우유, 대두",
+          "allergens": [
+            "milk",
+            "soy"
+          ]
+        },
+        {
+          "id": "sulbing-korea-f6d78a348c67",
+          "category": "설빙",
+          "nameKo": "벌집꿀메론설빙",
+          "nameEn": "Honeycomb Honey Melon Sulbing",
+          "rawAllergenText": "우유, 대두",
+          "allergens": [
+            "milk",
+            "soy"
+          ]
+        },
+        {
+          "id": "sulbing-korea-ed0b043b3c81",
+          "category": "설빙",
+          "nameKo": "수박화채설빙",
+          "nameEn": "Watermelon Hwachae Sulbing",
+          "rawAllergenText": "우유, 대두",
+          "allergens": [
+            "milk",
+            "soy"
+          ]
+        },
+        {
+          "id": "sulbing-korea-4f53c3dc5bc5",
+          "category": "설빙",
+          "nameKo": "과일화채설빙",
+          "nameEn": "Fruit Hwachae Sulbing",
+          "rawAllergenText": "우유, 대두",
+          "allergens": [
+            "milk",
+            "soy"
+          ]
+        },
+        {
+          "id": "sulbing-korea-10bacf700cf3",
+          "category": "설빙",
+          "nameKo": "밀크팥메론설빙",
+          "nameEn": "Milk Red Bean Melon Sulbing",
+          "rawAllergenText": "우유, 대두, 밀",
+          "allergens": [
+            "milk",
+            "soy",
+            "wheat"
+          ]
+        },
+        {
+          "id": "sulbing-korea-56412042bbc6",
+          "category": "설빙",
+          "nameKo": "요거치즈메론설빙",
+          "nameEn": "Yogurt Cheese Melon Sulbing",
+          "rawAllergenText": "우유, 대두, 계란, 돼지고기",
+          "allergens": [
+            "egg",
+            "milk",
+            "soy",
+            "pork"
+          ]
+        },
+        {
+          "id": "sulbing-korea-c1f8edb0c3ad",
+          "category": "설빙",
+          "nameKo": "팥인절미메론반반설빙",
+          "nameEn": "Red Bean Injeolmi (rice cake w/ bean powder) Melon Half & Half Sulbing",
+          "rawAllergenText": "우유, 대두, 계란, 밀, 돼지고기",
+          "allergens": [
+            "egg",
+            "milk",
+            "soy",
+            "wheat",
+            "pork"
+          ]
+        },
+        {
+          "id": "sulbing-korea-d52a356b08aa",
+          "category": "설빙",
+          "nameKo": "인절미메론반반설빙",
+          "nameEn": "Injeolmi (rice cake w/ bean powder) Melon Half & Half Sulbing",
+          "rawAllergenText": "우유, 대두, 계란, 밀, 돼지고기",
+          "allergens": [
+            "egg",
+            "milk",
+            "soy",
+            "wheat",
+            "pork"
+          ]
+        },
+        {
+          "id": "sulbing-korea-4ac05d6f9506",
+          "category": "설빙",
+          "nameKo": "애플망고메론반반설빙",
+          "nameEn": "Apple Mango Melon Half & Half Sulbing",
+          "rawAllergenText": "우유, 대두, 계란, 밀, 돼지고기",
+          "allergens": [
+            "egg",
+            "milk",
+            "soy",
+            "wheat",
+            "pork"
+          ]
+        },
+        {
+          "id": "sulbing-korea-172804574813",
+          "category": "설빙",
+          "nameKo": "초코말차설빙",
+          "nameEn": "Choco Matcha Sulbing",
+          "rawAllergenText": "우유, 대두, 계란, 밀",
+          "allergens": [
+            "egg",
+            "milk",
+            "soy",
+            "wheat"
+          ]
+        },
+        {
+          "id": "sulbing-korea-b5ab4588bc76",
+          "category": "설빙",
+          "nameKo": "팥절미말차설빙",
+          "nameEn": "Red Bean Injeolmi Matcha Sulbing",
+          "rawAllergenText": "우유, 대두, 밀",
+          "allergens": [
+            "milk",
+            "soy",
+            "wheat"
+          ]
+        },
+        {
+          "id": "sulbing-korea-ca883f9a0be1",
+          "category": "설빙",
+          "nameKo": "자.망.코.설빙",
+          "nameEn": "Grapefruit.Mango.Coconut Sulbing",
+          "rawAllergenText": "우유, 계란, 대두",
+          "allergens": [
+            "egg",
+            "milk",
+            "soy"
+          ]
+        },
+        {
+          "id": "sulbing-korea-a85496eeb3a4",
+          "category": "설빙",
+          "nameKo": "두바이초코설빙",
+          "nameEn": "Dubai Choco Sulbing",
+          "rawAllergenText": "우유, 대두, 밀",
+          "allergens": [
+            "milk",
+            "soy",
+            "wheat"
+          ]
+        },
+        {
+          "id": "sulbing-korea-4e3a6b380269",
+          "category": "설빙",
+          "nameKo": "흑절미설빙",
+          "nameEn": "Heukjeolmi (black bean powder rice cake) Sulbing",
+          "rawAllergenText": "우유, 대두, 밀",
+          "allergens": [
+            "milk",
+            "soy",
+            "wheat"
+          ]
+        },
+        {
+          "id": "sulbing-korea-03b33decce1f",
+          "category": "설빙",
+          "nameKo": "팥흑절미설빙",
+          "nameEn": "Red Bean Heukjeolmi (black bean powder rice cake) Sulbing",
+          "rawAllergenText": "우유, 대두, 밀",
+          "allergens": [
+            "milk",
+            "soy",
+            "wheat"
+          ]
+        },
+        {
+          "id": "sulbing-korea-800c2f555088",
+          "category": "설빙",
+          "nameKo": "인절미설빙",
+          "nameEn": "Injeolmi (rice cake w/ bean powder) Sulbing",
+          "rawAllergenText": "우유, 대두, 밀",
+          "allergens": [
+            "milk",
+            "soy",
+            "wheat"
+          ]
+        },
+        {
+          "id": "sulbing-korea-2f5887860490",
+          "category": "설빙",
+          "nameKo": "팥인절미설빙",
+          "nameEn": "Red Bean Injeolmi (rice cake w/ bean powder) Sulbing",
+          "rawAllergenText": "우유, 대두, 밀",
+          "allergens": [
+            "milk",
+            "soy",
+            "wheat"
+          ]
+        },
+        {
+          "id": "sulbing-korea-7c742394ec93",
+          "category": "설빙",
+          "nameKo": "인절미아이스크림설빙",
+          "nameEn": "Injeolmi (rice cake w/ bean powder) Ice Cream Sulbing",
+          "rawAllergenText": "우유, 대두, 밀",
+          "allergens": [
+            "milk",
+            "soy",
+            "wheat"
+          ]
+        },
+        {
+          "id": "sulbing-korea-da0b9c4352f3",
+          "category": "설빙",
+          "nameKo": "애플망고치즈설빙",
+          "nameEn": "Apple Mango Cheese Sulbing",
+          "rawAllergenText": "계란, 우유, 대두, 밀",
+          "allergens": [
+            "egg",
+            "milk",
+            "soy",
+            "wheat"
+          ]
+        },
+        {
+          "id": "sulbing-korea-eaa18ad0e4de",
+          "category": "설빙",
+          "nameKo": "딥초코브라우니설빙",
+          "nameEn": "Dip Choco Brownie Sulbing",
+          "rawAllergenText": "계란, 우유, 대두, 밀, 아황산류",
+          "allergens": [
+            "egg",
+            "milk",
+            "soy",
+            "wheat",
+            "sulfites"
+          ]
+        },
+        {
+          "id": "sulbing-korea-bc399f69c7be",
+          "category": "설빙",
+          "nameKo": "오레오초코몬스터설빙",
+          "nameEn": "Oreo Choco Monster Sulbing",
+          "rawAllergenText": "우유, 대두, 밀",
+          "allergens": [
+            "milk",
+            "soy",
+            "wheat"
+          ]
+        },
+        {
+          "id": "sulbing-korea-bc4cff3531b1",
+          "category": "설빙",
+          "nameKo": "순수요거블루베리설빙",
+          "nameEn": "Pure Yogurt Blueberry Sulbing",
+          "rawAllergenText": "우유, 대두",
+          "allergens": [
+            "milk",
+            "soy"
+          ]
+        },
+        {
+          "id": "sulbing-korea-e024be331bbf",
+          "category": "설빙",
+          "nameKo": "티라미수설빙",
+          "nameEn": "Tiramisu Sulbing",
+          "rawAllergenText": "계란, 우유, 대두, 밀, 쇠고기",
+          "allergens": [
+            "egg",
+            "milk",
+            "soy",
+            "wheat",
+            "beef"
+          ]
+        },
+        {
+          "id": "sulbing-korea-65e5e72186a0",
+          "category": "설빙",
+          "nameKo": "치즈설빙",
+          "nameEn": "Cheese Sulbing",
+          "rawAllergenText": "계란, 우유, 대두, 밀",
+          "allergens": [
+            "egg",
+            "milk",
+            "soy",
+            "wheat"
+          ]
+        },
+        {
+          "id": "sulbing-korea-301fad509bdf",
+          "category": "설빙",
+          "nameKo": "팥인절미망고반반설빙",
+          "nameEn": "Red Bean Injeolmi (rice cake w/ bean powder) Mango Half & Half Sulbing",
+          "rawAllergenText": "계란, 우유, 대두, 밀",
+          "allergens": [
+            "egg",
+            "milk",
+            "soy",
+            "wheat"
+          ]
+        },
+        {
+          "id": "sulbing-korea-bbf138be743e",
+          "category": "설빙",
+          "nameKo": "인절미망고반반설빙",
+          "nameEn": "Injeolmi (rice cake w/ bean powder) Mango Half & Half Sulbing",
+          "rawAllergenText": "계란, 우유, 대두, 밀",
+          "allergens": [
+            "egg",
+            "milk",
+            "soy",
+            "wheat"
+          ]
+        },
+        {
+          "id": "sulbing-korea-bc7bae4d9e59",
+          "category": "사이드",
+          "nameKo": "한입쏙치즈볼(인절미/3ea)",
+          "nameEn": "Bite-size Bite Cheese Ball (Injeolmi (rice cake w/ bean powder) /3ea)",
+          "rawAllergenText": "밀, 우유, 대두",
+          "allergens": [
+            "milk",
+            "soy",
+            "wheat"
+          ]
+        },
+        {
+          "id": "sulbing-korea-9227e4a5102b",
+          "category": "사이드",
+          "nameKo": "한입쏙치즈볼(플레인/3ea)",
+          "nameEn": "Bite-size Bite Cheese Ball (Plain /3ea)",
+          "rawAllergenText": "밀, 우유, 대두",
+          "allergens": [
+            "milk",
+            "soy",
+            "wheat"
+          ]
+        },
+        {
+          "id": "sulbing-korea-7f850ed0133e",
+          "category": "사이드",
+          "nameKo": "두바이찹쌀떡",
+          "nameEn": "Dubai Glutinous Rice Tteok (rice cake)",
+          "rawAllergenText": "밀, 우유, 대두",
+          "allergens": [
+            "milk",
+            "soy",
+            "wheat"
+          ]
+        },
+        {
+          "id": "sulbing-korea-8680a392ff9d",
+          "category": "사이드",
+          "nameKo": "두바이크로플",
+          "nameEn": "Dubai Croffle",
+          "rawAllergenText": "밀, 우유, 대두",
+          "allergens": [
+            "milk",
+            "soy",
+            "wheat"
+          ]
+        },
+        {
+          "id": "sulbing-korea-e6a09d7950db",
+          "category": "사이드",
+          "nameKo": "흑절미토스트",
+          "nameEn": "Heukjeolmi (black bean powder rice cake) Toast",
+          "rawAllergenText": "우유, 대두, 밀",
+          "allergens": [
+            "milk",
+            "soy",
+            "wheat"
+          ]
+        },
+        {
+          "id": "sulbing-korea-587af5182aac",
+          "category": "사이드",
+          "nameKo": "인절미토스트",
+          "nameEn": "Injeolmi (rice cake w/ bean powder) Toast",
+          "rawAllergenText": "계란, 우유, 대두, 밀",
+          "allergens": [
+            "egg",
+            "milk",
+            "soy",
+            "wheat"
+          ]
+        },
+        {
+          "id": "sulbing-korea-62eb236c29df",
+          "category": "사이드",
+          "nameKo": "모짜렐라인절미토스트",
+          "nameEn": "Mozzarella Injeolmi (rice cake w/ bean powder) Toast",
+          "rawAllergenText": "계란, 우유, 대두, 밀",
+          "allergens": [
+            "egg",
+            "milk",
+            "soy",
+            "wheat"
+          ]
+        },
+        {
+          "id": "sulbing-korea-887069a88cb9",
+          "category": "사이드",
+          "nameKo": "꿀떡꼬치",
+          "nameEn": "Honey Tteok (rice cake) Skewer",
+          "rawAllergenText": "대두, 밀",
+          "allergens": [
+            "soy",
+            "wheat"
+          ]
+        },
+        {
+          "id": "sulbing-korea-979a6c86ec04",
+          "category": "사이드",
+          "nameKo": "허니버터브레드",
+          "nameEn": "Honey Butter Bread",
+          "rawAllergenText": "우유, 대두, 밀",
+          "allergens": [
+            "milk",
+            "soy",
+            "wheat"
+          ]
+        },
+        {
+          "id": "sulbing-korea-1d352ef4be35",
+          "category": "사이드",
+          "nameKo": "쌍쌍치즈가래떡",
+          "nameEn": "Twin Cheese Garaetteok (rice cake stick)",
+          "rawAllergenText": "우유, 대두, 밀",
+          "allergens": [
+            "milk",
+            "soy",
+            "wheat"
+          ]
+        },
+        {
+          "id": "sulbing-korea-997d174b5961",
+          "category": "사이드",
+          "nameKo": "딥초코츄러스",
+          "nameEn": "Dip Choco Churros",
+          "rawAllergenText": "계란, 우유, 대두, 밀",
+          "allergens": [
+            "egg",
+            "milk",
+            "soy",
+            "wheat"
+          ]
+        },
+        {
+          "id": "sulbing-korea-7af14da2d350",
+          "category": "사이드",
+          "nameKo": "한입 쏙 붕어빵(팥)",
+          "nameEn": "Bite-size Bite Bungeoppang (Red Bean)",
+          "rawAllergenText": "대두, 우유, 계란, 밀, 쇠고기",
+          "allergens": [
+            "egg",
+            "milk",
+            "soy",
+            "wheat",
+            "beef"
+          ]
+        },
+        {
+          "id": "sulbing-korea-2a292625e4bc",
+          "category": "사이드",
+          "nameKo": "한입 쏙 붕어빵(슈크림)",
+          "nameEn": "Bite-size Bite Bungeoppang (Custard Cream)",
+          "rawAllergenText": "대두, 우유, 계란, 밀, 쇠고기",
+          "allergens": [
+            "egg",
+            "milk",
+            "soy",
+            "wheat",
+            "beef"
+          ]
+        },
+        {
+          "id": "sulbing-korea-708a0fca9315",
+          "category": "사이드",
+          "nameKo": "한입 쏙 붕어빵(피자)",
+          "nameEn": "Bite-size Bite Bungeoppang (Pizza)",
+          "rawAllergenText": "대두, 우유, 계란, 밀, 쇠고기",
+          "allergens": [
+            "egg",
+            "milk",
+            "soy",
+            "wheat",
+            "beef"
+          ]
+        },
+        {
+          "id": "sulbing-korea-6f76657a1ad9",
+          "category": "사이드",
+          "nameKo": "플레인크로플",
+          "nameEn": "Plain Croffle",
+          "rawAllergenText": "계란, 우유, 밀",
+          "allergens": [
+            "egg",
+            "milk",
+            "wheat"
+          ]
+        },
+        {
+          "id": "sulbing-korea-b8058e492439",
+          "category": "사이드",
+          "nameKo": "인절미크로플",
+          "nameEn": "Injeolmi (rice cake w/ bean powder) Croffle",
+          "rawAllergenText": "계란, 우유, 대두, 밀",
+          "allergens": [
+            "egg",
+            "milk",
+            "soy",
+            "wheat"
+          ]
+        },
+        {
+          "id": "sulbing-korea-313b97424b6b",
+          "category": "사이드",
+          "nameKo": "치즈크로플",
+          "nameEn": "Cheese Croffle",
+          "rawAllergenText": "계란, 우유, 밀",
+          "allergens": [
+            "egg",
+            "milk",
+            "wheat"
+          ]
+        },
+        {
+          "id": "sulbing-korea-2fddbdcf3e4c",
+          "category": "사이드",
+          "nameKo": "초코크로플",
+          "nameEn": "Choco Croffle",
+          "rawAllergenText": "계란, 우유, 대두, 밀",
+          "allergens": [
+            "egg",
+            "milk",
+            "soy",
+            "wheat"
+          ]
+        },
+        {
+          "id": "sulbing-korea-32db29b630b8",
+          "category": "사이드",
+          "nameKo": "꿀호떡",
+          "nameEn": "Honey Hotteok",
+          "rawAllergenText": "땅콩, 대두, 밀",
+          "allergens": [
+            "peanut",
+            "soy",
+            "wheat"
+          ]
+        },
+        {
+          "id": "sulbing-korea-e6cc8aeb313e",
+          "category": "사이드",
+          "nameKo": "인절미꿀호떡",
+          "nameEn": "Injeolmi (rice cake w/ bean powder) Honey Hotteok",
+          "rawAllergenText": "땅콩, 대두, 밀",
+          "allergens": [
+            "peanut",
+            "soy",
+            "wheat"
+          ]
+        },
+        {
+          "id": "sulbing-korea-f45e0b2a6a2e",
+          "category": "사이드",
+          "nameKo": "티라미수케이크",
+          "nameEn": "Tiramisu Cake",
+          "rawAllergenText": "계란, 우유, 대두, 밀, 쇠고기",
+          "allergens": [
+            "egg",
+            "milk",
+            "soy",
+            "wheat",
+            "beef"
+          ]
+        },
+        {
+          "id": "sulbing-korea-0a060b497333",
+          "category": "사이드",
+          "nameKo": "매콤떡볶이",
+          "nameEn": "Spicy Tteokbokki",
+          "rawAllergenText": "대두, 밀, 닭고기, 쇠고기",
+          "allergens": [
+            "soy",
+            "wheat",
+            "chicken",
+            "beef"
+          ]
+        },
+        {
+          "id": "sulbing-korea-8fce9034f121",
+          "category": "사이드",
+          "nameKo": "로제떡볶이",
+          "nameEn": "Rose Tteokbokki",
+          "rawAllergenText": "우유, 대두, 밀, 돼지고기, 토마토, 닭고기, 쇠고기",
+          "allergens": [
+            "milk",
+            "soy",
+            "wheat",
+            "pork",
+            "tomato",
+            "chicken",
+            "beef"
+          ]
+        },
+        {
+          "id": "sulbing-korea-caf9e840b4ee",
+          "category": "사이드",
+          "nameKo": "반숙김치볶음밥",
+          "nameEn": "Soft-boiled Kimchi Fried Rice",
+          "rawAllergenText": "계란, 우유, 대두, 밀, 닭고기, 쇠고기, 조개류(굴)",
+          "allergens": [
+            "egg",
+            "milk",
+            "soy",
+            "wheat",
+            "chicken",
+            "beef",
+            "shellfish"
+          ]
+        },
+        {
+          "id": "sulbing-korea-f1cd4cf34aa0",
+          "category": "사이드",
+          "nameKo": "통통새우볶음밥",
+          "nameEn": "Plump Shrimp Fried Rice",
+          "rawAllergenText": "계란, 대두, 밀, 새우, 우유, 쇠고기, 조개류(굴)",
+          "allergens": [
+            "egg",
+            "milk",
+            "soy",
+            "wheat",
+            "shrimp",
+            "beef",
+            "shellfish"
+          ]
+        },
+        {
+          "id": "sulbing-korea-91780e9098df",
+          "category": "음료",
+          "nameKo": "우베카페라떼",
+          "nameEn": "Ube Cafe Latte",
+          "rawAllergenText": "우유, 대두",
+          "allergens": [
+            "milk",
+            "soy"
+          ]
+        },
+        {
+          "id": "sulbing-korea-73704b0bd1ce",
+          "category": "음료",
+          "nameKo": "아메리카노",
+          "nameEn": "Americano",
+          "rawAllergenText": "-",
+          "allergens": []
+        },
+        {
+          "id": "sulbing-korea-3a0931e942ad",
+          "category": "음료",
+          "nameKo": "아메리카노Venti",
+          "nameEn": "Americano Venti",
+          "rawAllergenText": "-",
+          "allergens": []
+        },
+        {
+          "id": "sulbing-korea-e3af2794f3a2",
+          "category": "음료",
+          "nameKo": "카페라떼",
+          "nameEn": "Cafe Latte",
+          "rawAllergenText": "우유",
+          "allergens": [
+            "milk"
+          ]
+        },
+        {
+          "id": "sulbing-korea-6aaa9e270e1d",
+          "category": "음료",
+          "nameKo": "인절미샷라떼",
+          "nameEn": "Injeolmi (rice cake w/ bean powder) Shot Latte",
+          "rawAllergenText": "우유, 대두",
+          "allergens": [
+            "milk",
+            "soy"
+          ]
+        },
+        {
+          "id": "sulbing-korea-5f467de70b0a",
+          "category": "음료",
+          "nameKo": "카푸치노",
+          "nameEn": "Cappuccino",
+          "rawAllergenText": "우유",
+          "allergens": [
+            "milk"
+          ]
+        },
+        {
+          "id": "sulbing-korea-07708e4833be",
+          "category": "음료",
+          "nameKo": "설빙연유라떼",
+          "nameEn": "Sulbing Condensed Milk Latte",
+          "rawAllergenText": "우유",
+          "allergens": [
+            "milk"
+          ]
+        },
+        {
+          "id": "sulbing-korea-9921fca1b22b",
+          "category": "음료",
+          "nameKo": "카라멜마끼아또",
+          "nameEn": "Caramel Macchiato",
+          "rawAllergenText": "우유",
+          "allergens": [
+            "milk"
+          ]
+        },
+        {
+          "id": "sulbing-korea-6181d2bb1ca6",
+          "category": "음료",
+          "nameKo": "카페모카",
+          "nameEn": "Cafe Mocha",
+          "rawAllergenText": "우유, 대두",
+          "allergens": [
+            "milk",
+            "soy"
+          ]
+        },
+        {
+          "id": "sulbing-korea-f0c0f9b0c016",
+          "category": "음료",
+          "nameKo": "바닐라라떼",
+          "nameEn": "Vanilla Latte",
+          "rawAllergenText": "우유",
+          "allergens": [
+            "milk"
+          ]
+        },
+        {
+          "id": "sulbing-korea-4c77e5c204fd",
+          "category": "음료",
+          "nameKo": "우베말차라떼",
+          "nameEn": "Ube Matcha Latte",
+          "rawAllergenText": "우유, 대두",
+          "allergens": [
+            "milk",
+            "soy"
+          ]
+        },
+        {
+          "id": "sulbing-korea-21a2323084aa",
+          "category": "음료",
+          "nameKo": "우베라떼",
+          "nameEn": "Ube Latte",
+          "rawAllergenText": "우유, 대두",
+          "allergens": [
+            "milk",
+            "soy"
+          ]
+        },
+        {
+          "id": "sulbing-korea-dda817efafa0",
+          "category": "음료",
+          "nameKo": "생메론밀크스무디",
+          "nameEn": "Fresh Melon Milk Smoothie",
+          "rawAllergenText": "우유",
+          "allergens": [
+            "milk"
+          ]
+        },
+        {
+          "id": "sulbing-korea-b3f1fbf690b2",
+          "category": "음료",
+          "nameKo": "생수박주스",
+          "nameEn": "Water Juice",
+          "rawAllergenText": "-",
+          "allergens": []
+        },
+        {
+          "id": "sulbing-korea-c4ac2a294f28",
+          "category": "음료",
+          "nameKo": "말차라떼",
+          "nameEn": "Matcha Latte",
+          "rawAllergenText": "우유",
+          "allergens": [
+            "milk"
+          ]
+        },
+        {
+          "id": "sulbing-korea-dbe0b7bbbd0d",
+          "category": "음료",
+          "nameKo": "애플망고스무디",
+          "nameEn": "Apple Mango Smoothie",
+          "rawAllergenText": "-",
+          "allergens": []
+        },
+        {
+          "id": "sulbing-korea-05a8181d29e6",
+          "category": "음료",
+          "nameKo": "인절미라떼",
+          "nameEn": "Injeolmi (rice cake w/ bean powder) Latte",
+          "rawAllergenText": "우유, 대두",
+          "allergens": [
+            "milk",
+            "soy"
+          ]
+        },
+        {
+          "id": "sulbing-korea-5d8033613821",
+          "category": "음료",
+          "nameKo": "깔끔식혜",
+          "nameEn": "Clean Sikhye",
+          "rawAllergenText": "-",
+          "allergens": []
+        },
+        {
+          "id": "sulbing-korea-16dd9b7f57b2",
+          "category": "음료",
+          "nameKo": "깔끔식혜Venti",
+          "nameEn": "Clean Sikhye Venti",
+          "rawAllergenText": "-",
+          "allergens": []
+        },
+        {
+          "id": "sulbing-korea-d6207a078972",
+          "category": "음료",
+          "nameKo": "핫초코",
+          "nameEn": "Hot Choco",
+          "rawAllergenText": "우유, 대두",
+          "allergens": [
+            "milk",
+            "soy"
+          ]
+        },
+        {
+          "id": "sulbing-korea-14ef323cd857",
+          "category": "음료",
+          "nameKo": "아이스초코",
+          "nameEn": "Iced Choco",
+          "rawAllergenText": "우유, 대두",
+          "allergens": [
+            "milk",
+            "soy"
+          ]
+        },
+        {
+          "id": "sulbing-korea-fc94fa53edef",
+          "category": "음료",
+          "nameKo": "레몬에이드",
+          "nameEn": "Lemon Ade",
+          "rawAllergenText": "-",
+          "allergens": []
+        },
+        {
+          "id": "sulbing-korea-1a604b26973b",
+          "category": "음료",
+          "nameKo": "딸기에이드",
+          "nameEn": "Strawberry Ade",
+          "rawAllergenText": "-",
+          "allergens": []
+        },
+        {
+          "id": "sulbing-korea-fb1f8142cae0",
+          "category": "음료",
+          "nameKo": "허니자몽에이드",
+          "nameEn": "Honey Grapefruit Ade",
+          "rawAllergenText": "-",
+          "allergens": []
+        },
+        {
+          "id": "sulbing-korea-573a32a8b69a",
+          "category": "음료",
+          "nameKo": "애플망고에이드",
+          "nameEn": "Apple Mango Ade",
+          "rawAllergenText": "-",
+          "allergens": []
+        },
+        {
+          "id": "sulbing-korea-131a41adf723",
+          "category": "음료",
+          "nameKo": "플레인요거트스무디",
+          "nameEn": "Plain Yogurt Smoothie",
+          "rawAllergenText": "우유",
+          "allergens": [
+            "milk"
+          ]
+        },
+        {
+          "id": "sulbing-korea-2117c297d222",
+          "category": "음료",
+          "nameKo": "블루베리요거트스무디",
+          "nameEn": "Blueberry Yogurt Smoothie",
+          "rawAllergenText": "우유",
+          "allergens": [
+            "milk"
+          ]
+        },
+        {
+          "id": "sulbing-korea-db35e95541c1",
+          "category": "음료",
+          "nameKo": "딸기요거트스무디",
+          "nameEn": "Strawberry Yogurt Smoothie",
+          "rawAllergenText": "우유",
+          "allergens": [
+            "milk"
+          ]
+        },
+        {
+          "id": "sulbing-korea-b9128f55ae1c",
+          "category": "음료",
+          "nameKo": "아이스티",
+          "nameEn": "Iced Tea",
+          "rawAllergenText": "복숭아",
+          "allergens": [
+            "peach"
+          ]
+        },
+        {
+          "id": "sulbing-korea-c970649a67c3",
+          "category": "음료",
+          "nameKo": "아이스티Venti",
+          "nameEn": "Iced Tea Venti",
+          "rawAllergenText": "복숭아",
+          "allergens": [
+            "peach"
+          ]
+        },
+        {
+          "id": "sulbing-korea-cf259cddd934",
+          "category": "음료",
+          "nameKo": "녹차",
+          "nameEn": "Green Tea",
+          "rawAllergenText": "-",
+          "allergens": []
+        },
+        {
+          "id": "sulbing-korea-7d1eadcd433c",
+          "category": "음료",
+          "nameKo": "얼그레이",
+          "nameEn": "Earl Grey",
+          "rawAllergenText": "-",
+          "allergens": []
+        },
+        {
+          "id": "sulbing-korea-8c9bf5036b07",
+          "category": "음료",
+          "nameKo": "캐모마일",
+          "nameEn": "Chamomile",
+          "rawAllergenText": "-",
+          "allergens": []
+        },
+        {
+          "id": "sulbing-korea-6e80d703b7b6",
+          "category": "음료",
+          "nameKo": "루이보스",
+          "nameEn": "Rooibos",
+          "rawAllergenText": "-",
+          "allergens": []
+        },
+        {
+          "id": "sulbing-korea-503165f2fee6",
+          "category": "음료",
+          "nameKo": "페퍼민트",
+          "nameEn": "Peppermint",
+          "rawAllergenText": "-",
+          "allergens": []
+        },
+        {
+          "id": "sulbing-korea-7e66212a3158",
+          "category": "음료",
+          "nameKo": "우엉차",
+          "nameEn": "Burdock Tea",
+          "rawAllergenText": "-",
+          "allergens": []
+        },
+        {
+          "id": "sulbing-korea-d0d20d88211d",
+          "category": "음료",
+          "nameKo": "생강차",
+          "nameEn": "Ginger Tea",
+          "rawAllergenText": "-",
+          "allergens": []
+        },
+        {
+          "id": "sulbing-korea-7f608ca9b7c5",
+          "category": "음료",
+          "nameKo": "대추차",
+          "nameEn": "Jujube Tea",
+          "rawAllergenText": "-",
+          "allergens": []
+        },
+        {
+          "id": "sulbing-korea-3b56adf48a72",
+          "category": "음료",
+          "nameKo": "레몬차",
+          "nameEn": "Lemon Tea",
+          "rawAllergenText": "-",
+          "allergens": []
+        },
+        {
+          "id": "sulbing-korea-1d8c8ea122ce",
+          "category": "음료",
+          "nameKo": "유자차",
+          "nameEn": "Yuja (citron) Tea",
+          "rawAllergenText": "-",
+          "allergens": []
+        },
+        {
+          "id": "sulbing-korea-55b6a4342801",
+          "category": "음료",
+          "nameKo": "허니자몽차",
+          "nameEn": "Honey Grapefruit Tea",
+          "rawAllergenText": "-",
+          "allergens": []
+        }
+      ]
+    }
+  ]
+}
