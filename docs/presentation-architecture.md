@@ -6,33 +6,25 @@
 
 ## 2. 전체 시스템 구조
 
-아래 그림은 최종 운영 확장 구조다. 현재 저장소의 CDK가 코드로 생성하는 범위와 앱이 실제 사용하는 범위는 그림 아래에서 따로 구분한다.
+아래 그림은 **현재 서울 리전에 실제 배포한 MVP 구조**다. ALB·ECS·RDS는 트래픽과 가용성 요구가 확인된 뒤 분리하는 확장 단계다.
 
 ```mermaid
 flowchart LR
     U[외국인 관광객\n모바일 웹] --> CF[Amazon CloudFront]
-    CF --> WAF[AWS Regional WAF\nALB 연결]
-    WAF --> ALB[Application Load Balancer]
-    ALB --> ECS[ECS Fargate\nNext.js Docker]
-    U <-->|기기 내 4일 보관| LP[익명 개인 조건\nLocalStorage]
+    CF -->|오리진 비밀 헤더| NG[Nginx\n오리진 락·Rate limit]
+    subgraph EC2[EC2 t3.small · 서울 리전]
+        NG --> APP[Next.js 16 Docker]
+        APP --> PG[(PostgreSQL 16 Docker\n암호화 GP3)]
+    end
+    U <-->|사용자가 고른 여행 기간만큼 기기 내 보관| LP[익명 개인 조건\nLocalStorage]
 
-    U -->|Presigned URL 업로드| S3[(Amazon S3\n메뉴·SNS 이미지)]
-    ECS --> SF[AWS Step Functions\n분석 워크플로]
-    SF --> BEDROCK[Amazon Bedrock\n메뉴 구조화·K-food 설명]
-    SF --> LAMBDA[AWS Lambda\n규칙 엔진·출처 정규화]
-
-    LAMBDA --> EXT[메뉴젠·식약처·WHO/IUIS\n카카오 Local]
-    ECS --> RDS[(Amazon RDS PostgreSQL\n다국어 음식·질문·현장 답변)]
-    LAMBDA --> RDS
-    SF --> SQS[Amazon SQS + DLQ\n외부 API 실패 격리]
-
-    ECS --> POLLY[Amazon Polly\n접근성 음성]
-    RDS --> EVENT[EventBridge\n검증 만료·재확인]
-    ECS --> WS[API Gateway WebSocket\n업주 답변 실시간 반영]
-    STAFF[직원·업주 포털] --> WS
-
-    ECS --> CW[CloudWatch + X-Ray\n로그·지연·오류 추적]
-    ECS --> SECRET[Secrets Manager\n외부 API 키·AWS 관리형 암호화]
+    APP --> BEDROCK[Amazon Bedrock\n메뉴 구조화·K-food 설명]
+    APP --> POLLY[Amazon Polly\n접근성 음성]
+    APP --> EXT[메뉴젠·식약처·WHO/IUIS\n카카오 Local·CLOVA OCR]
+    SECRET[Secrets Manager\nDB 계정·외부 API 키] --> APP
+    PG -->|매일 pg_dump| S3[(Amazon S3\nDB 백업 14일)]
+    APP --> CW[CloudWatch\n로그·EC2 상태·CPU 알람]
+    SSM[AWS Systems Manager\n배포·패치 스캔] --> APP
 ```
 
 ### 발표 핵심
@@ -46,21 +38,16 @@ flowchart LR
 
 | AWS 서비스 | 담당 역할 | 이 프로젝트에서 필요한 이유 |
 | --- | --- | --- |
-| CloudFront + WAF | 전 세계 전달·기본 공격 차단 | 단기 체류 외국인의 모바일 접속 지연과 공개 웹 보안 대응 |
-| ECS Fargate + ALB | 현재 Dockerized Next.js 실행 | 기존 컨테이너를 유지하면서 서버 API와 화면을 함께 배포 |
-| S3 | 메뉴판·SNS 이미지 임시 저장 | 원본 이미지와 분석 결과를 분리하고 Lifecycle로 자동 삭제 |
-| Step Functions | 이미지 분석 단계 오케스트레이션 | 스캔→Bedrock→근거 결합→판정의 성공·실패를 단계별 추적 |
+| CloudFront | 기본 HTTPS·전 세계 전달·오리진 헤더 | 별도 도메인 없이 HTTPS로 시연하고 EC2 직접 접근을 차단 |
+| EC2 + EBS | Next.js·Nginx·PostgreSQL 실행 | 초기 트래픽에서 ALB·Fargate·RDS 고정비 없이 Docker 앱 검증 |
+| S3 | PostgreSQL dump 백업 | 14일 Lifecycle과 최신 백업 복원 경로 확보 |
 | Bedrock | VLM 메뉴 인식·문화 설명 | 메뉴판 구조화와 K-food 설명 생성 |
-| Lambda | 결정론적 규칙·외부 데이터 어댑터 | AI 출력과 안전 규칙을 분리하고 API별 실패를 격리 |
-| RDS PostgreSQL | 다국어 음식·메뉴·질문·현장 답변 | 관계·제약·트랜잭션을 표준 SQL로 보존하고 Supabase와 같은 스키마 재사용 |
-| EventBridge | 검증 정보 만료 | 오래된 레시피 정보를 자동으로 ‘재확인 필요’로 전환 |
-| API Gateway WebSocket | 업주 답변 푸시 | 현재 3초 폴링을 운영에서는 실시간 갱신으로 교체 |
 | Polly | 메뉴 음성 안내 | 시각 접근성과 외국어 발음 보조 |
-| SQS + DLQ | 외부 API 장애 완충 | 공공데이터 장애가 전체 메뉴 분석을 중단시키지 않게 함 |
-| CloudWatch + X-Ray | 관측 가능성 | Bedrock 지연, 외부 API 실패, 분석 단계 병목 측정 |
+| CloudWatch | 로그·상태·CPU 관측 | 단일 서버 장애와 과부하를 빠르게 발견 |
 | Secrets Manager | 키·민감 데이터 보호 | 카카오·공공데이터 키를 코드와 분리하고 AWS 관리형 키로 암호화 |
+| Systems Manager | 무SSH 배포·패치 준수 스캔 | 키 페어와 22번 포트 없이 서버 운영 |
 
-현재 CDK가 코드로 생성하는 범위는 CloudFront, Regional WAF, ALB, ECS Fargate, RDS PostgreSQL, CloudWatch Logs/Container Insights, Secrets Manager, S3, SQS/DLQ다. 앱의 실제 저장 경로는 ECS의 Next.js Docker → RDS PostgreSQL이며, 공식 메뉴 800개·번역 4,000개·레시피 537개·재료 5,933개와 메뉴·질문·현장 답변을 같은 DBMS에서 관리한다. S3·SQS는 확장 지점이고 Step Functions·Lambda·EventBridge·WebSocket·X-Ray는 목표 설계다. CDK 테스트와 오프라인 합성은 통과했지만 실제 AWS 계정 배포는 아직 검증하지 않았다.
+현재 CDK의 `EatSafeMvpStack`은 CloudFront, EC2/EIP/EBS, S3 백업, Secrets Manager, Bedrock Guardrail, CloudWatch와 SSM을 생성한다. 앱의 실제 저장 경로는 EC2의 Next.js Docker → 로컬 PostgreSQL Docker이며 공식 메뉴 800개·번역 4,000개·레시피 537개·재료 5,933개를 적재했다. 공개 헬스, 외부 연동, EC2 직접 요청 403, SSM 배포와 실제 S3 dump까지 계정에서 검증했다. ALB·ECS·RDS·SQS Worker는 병목이 측정된 뒤 도입하는 확장 구조다.
 
 ## 3. ERD
 
@@ -293,21 +280,22 @@ flowchart LR
 
 ## 6. 발표용 40초 기술 설명
 
-“저희는 AI가 안전을 보증하지 않고 메뉴 인식과 K-food 이해를 담당하게 했습니다. 공식 메뉴 800개와 5개 언어 번역, 레시피·재료, 사용자 질문과 현장 답변은 표준 PostgreSQL 스키마로 관리합니다. 로컬과 Supabase에서 검증한 같은 migration을 AWS에서는 private RDS에 적용하고, Secrets Manager가 DB 계정을 ECS에 주입합니다. 정보가 불충분하면 안전 판정 대신 직원용 질문으로 전환하는 것이 핵심입니다.”
+“저희는 AI가 안전을 보증하지 않고 메뉴 인식과 K-food 이해를 담당하게 했습니다. 공식 메뉴 800개와 5개 언어 번역, 레시피·재료, 사용자 질문과 현장 답변은 표준 PostgreSQL 스키마로 관리합니다. 현재 AWS MVP는 CloudFront 뒤 단일 EC2에서 Next.js와 PostgreSQL을 Docker로 실행하고, Secrets Manager·SSM·CloudWatch·S3 백업으로 운영합니다. 정보가 불충분하면 안전 판정 대신 직원용 질문으로 전환하는 것이 핵심입니다.”
 
 ## 7. 현재 구현과 남은 범위
 
 | 현재 코드 및 검증 범위 | 운영 확장 범위 |
 | --- | --- |
 | Next.js 모바일 웹·Docker·Bedrock·Polly | 실제 사용자 품질·부하·비용 측정 |
-| CDK: CloudFront·WAF·ALB·ECS·RDS·Secrets·CloudWatch | 실제 AWS 계정 배포와 운영 IAM·복구 검증 |
-| 표준 SQL migration·실데이터 seed·RDS 비밀값 주입 | Multi-AZ·알람·부하 기반 용량 설정 |
-| CDK: S3·SQS/DLQ 생성 및 IAM 연결 | 이미지·비동기 분석 어댑터를 이 리소스로 전환 |
+| CDK: CloudFront·EC2/EBS·S3·Secrets·CloudWatch·SSM | ALB·ECS 2+ 태스크로 앱 수평 확장 |
+| 표준 SQL migration·실데이터 seed·Secrets 비밀값 주입 | RDS Multi-AZ 전환·복구 훈련·부하 기반 용량 설정 |
+| 실제 S3 DB dump·14일 Lifecycle | S3 직접 이미지 업로드·SQS 비동기 Worker |
 | GitHub OIDC 역할·main CI/CD·배포 후 health check | GitHub Environment 승인·알람·롤백 운영 정책 |
 | 미국·일본·중국 기준 비교가 있는 핵심 6개 음식·알레르기 근거·직원용 한국어와 EN·JA·ZH 뜻 | 더 많은 음식의 문화 설명 전문가 검수 |
-| 표본 메뉴 6개·업주 질문 3초 폴링 | 관광지역 데이터 파이프라인·WebSocket·EventBridge |
-| 운영 목표 시스템·논리 ERD | Step Functions·Lambda·X-Ray 구현 |
+| 언어 중립 오류·판정 근거 코드와 4개 언어 문구 사전 | 직원·업주 화면(`/partner`)의 다국어 전환 |
+| 표본 메뉴·업주 대기 목록 3초 폴링(고객 자동 재판정 미연결) | 관광지역 데이터 파이프라인·고객 재조회·WebSocket/EventBridge |
+| 현재 단일 EC2 시스템·논리 ERD | Step Functions·Lambda·X-Ray와 멀티 AZ 구현 |
 
 기능별 발표 순서와 예상 질문 답변은 [presentation-demo-guide.md](presentation-demo-guide.md)를 사용한다.
 
-CDK 구현과 synth 검증을 실제 AWS 계정 배포 성공으로 표현하지 않는다. PostgreSQL 로컬 컨테이너의 전체 DB 왕복은 검증했지만, RDS의 실제 생성·비용·복구·부하는 계정 배포 뒤 별도로 측정해야 한다. S3·SQS/DLQ는 생성 및 권한 연결 범위이며 현재 저장소로 과장하지 않는다.
+실제 계정에서 검증한 범위는 단일 EC2 MVP의 배포·헬스·외부 연동·오리진 차단·S3 dump 생성까지다. 인스턴스/AZ 장애 복구 시간, 일일 백업의 실제 복원 시간, 대규모 부하와 월 비용은 아직 장기 측정값이 아니므로 보장하지 않는다. ALB·ECS·RDS·SQS·Step Functions는 구현 완료가 아니라 측정 기반 확장 목표로 표현한다.

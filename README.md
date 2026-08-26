@@ -43,7 +43,7 @@ AI가 읽은 메뉴는 실제 매장 성분 자료가 정확히 연결되기 전
 - `과일·채소`: 복숭아, 토마토, 사과, 키위, 망고 등
 - 검사결과에 표준명이 있을 때만 선택 식품 안에서 `Pin k 2` 같은 WHO/IUIS 단백질·세부 변이를 추가합니다.
 
-사용자 제공 joint table 1,638행과 식약처 부모 분류에 연결한 실제 재료 목록에서 현재 사용자용 섭취 식품·재료 81종, 단백질 219개, 아이소알레르겐 314개를 생성했습니다. 잣은 식약처 공식 19종 판정과 연결되고, 아몬드·캐슈처럼 19종 밖의 식품은 별도 ID로 유지됩니다. 난류·유제품·수산물·육류도 달걀·치즈·흰다리새우·굴처럼 실제 재료 단위로 선택하되 식약처 부모 분류 보호를 유지합니다. 확장 식품의 실제 메뉴 데이터가 없으면 후보로 단정하지 않고 `정보 부족/확인 필요`를 유지합니다. 선택은 다른 프로필 조건과 함께 이 브라우저에 4일간만 저장됩니다.
+사용자 제공 joint table 1,638행과 식약처 부모 분류에 연결한 실제 재료 목록에서 현재 사용자용 섭취 식품·재료 81종, 단백질 219개, 아이소알레르겐 314개를 생성했습니다. 잣은 식약처 공식 19종 판정과 연결되고, 아몬드·캐슈처럼 19종 밖의 식품은 별도 ID로 유지됩니다. 난류·유제품·수산물·육류도 달걀·치즈·흰다리새우·굴처럼 실제 재료 단위로 선택하되 식약처 부모 분류 보호를 유지합니다. 확장 식품의 실제 메뉴 데이터가 없으면 후보로 단정하지 않고 `정보 부족/확인 필요`를 유지합니다. 선택은 다른 프로필 조건과 함께 이 브라우저에만 저장되고, 사용자가 고른 여행 기간(기본 7일, 1~30일)이 지나면 만료됩니다.
 
 원본 CSV를 갱신한 뒤 카탈로그를 다시 만들려면 다음을 실행합니다.
 
@@ -227,15 +227,15 @@ docker compose up --build -d
 
 ## AWS 원클릭 배포와 CI/CD
 
-현재 Docker 앱은 AWS CDK로 CloudFront → WAF/ALB → ECS Fargate에 배포되며, 메뉴·질문·현장 답변과 다국어 카탈로그는 private isolated subnet의 RDS PostgreSQL에 저장됩니다. DB 계정은 Secrets Manager에서 ECS 작업에만 주입되고, 컨테이너 시작 시 같은 migration과 seed를 멱등 적용합니다. S3와 SQS/DLQ는 이미지·비동기 분석 확장을 위해 유지합니다.
+현재 MVP는 AWS CDK로 **CloudFront → 단일 EC2(t3.small) → Nginx → Next.js Docker**에 배포되며, PostgreSQL 16도 같은 EC2의 별도 Docker 볼륨에서 실행됩니다. DB 계정과 외부 API 키는 Secrets Manager가 보관하고, 컨테이너 시작 시 migration과 seed를 멱등 적용합니다. PostgreSQL은 매일 S3에 dump하며 14일 보존합니다. SSH와 DB 포트는 열지 않고 SSM으로 배포·운영하며, CloudFront 비밀 헤더가 없는 EC2 직접 요청은 403으로 차단합니다.
 
 AWS CLI 로그인과 Docker가 준비된 PC에서 최초 한 번 실행합니다.
 
 ```powershell
-.\scripts\deploy-aws.ps1 -Profile 내_AWS_프로필 -SyncSecrets -ConfigureGitHubVariables
+.\scripts\deploy-aws-mvp.ps1 -Profile 내_AWS_프로필 -SyncSecrets -ConfigureGitHubVariables
 ```
 
-이후 `main` 푸시는 GitHub Actions가 앱 테스트·빌드, CDK 테스트·합성, Docker 빌드를 모두 통과한 경우에만 AWS를 갱신하고 배포 URL의 `/api/health`까지 검사합니다. 자세한 리소스, 기존 OIDC Provider 처리, 비용 한계는 [infra/README.md](infra/README.md)를 참고하세요.
+이후 `main` 푸시는 GitHub Actions가 앱 테스트·빌드, CDK 테스트·합성, Docker 빌드를 모두 통과한 경우에만 `EatSafeMvpStack`을 갱신하고 배포 URL의 `/api/health`까지 검사합니다. ALB·Fargate·RDS는 초기 트래픽에서 고정비가 커 현재 배포에서 제거했고, CPU·가용성·DB 병목이 측정되면 확장 목표 구조로 다시 도입합니다. 자세한 리소스와 운영·비용 한계는 [infra/README.md](infra/README.md)를 참고하세요.
 
 요구사항은 [docs/requirements.md](docs/requirements.md), 발표 순서·기능별 기술 선택·예상 질문 답변은 [docs/presentation-demo-guide.md](docs/presentation-demo-guide.md), ERD·시스템 설계는 [docs/presentation-architecture.md](docs/presentation-architecture.md), API는 [docs/api.md](docs/api.md), 기술 선택 근거는 [docs/decision_log](docs/decision_log)에서 확인할 수 있습니다.
 
@@ -243,7 +243,7 @@ AWS CLI 로그인과 Docker가 준비된 PC에서 최초 한 번 실행합니다
 
 - URL 접근 방식 → 권한이 필요한 운영 인증
 - 기본 데모 메뉴 → 검증된 매장 데이터
-- RDS Multi-AZ·알람·복구 훈련과 실제 트래픽 기반 크기 조정
+- 단일 EC2/S3 백업의 복구 훈련과 실제 트래픽 기반 ECS·RDS 전환 기준 확정
 - 브라우저 음성 → Polly 캐시 및 접근성 당사자 테스트
 - 3초 폴링 → 운영 트래픽에 맞춘 이벤트/메시징 구조
 - 메뉴젠·WHO/IUIS 조회 캐시 → 주기적 동기화 작업과 버전 고정 snapshot

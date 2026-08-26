@@ -141,10 +141,14 @@ export function assessPlaceRisk(place: KakaoPlace, profile: Profile): PlaceRiskA
   };
 }
 
-export const RISK_LEVEL_META: Record<PlaceRiskLevel, { label: string; icon: string; helper: string }> = {
-  "few-checks": { label: "기본 확인", icon: "i", helper: "카테고리 일반 정보 · 직원 확인 필요" },
-  "many-checks": { label: "확인 필요", icon: "!", helper: "입장 전에 직원에게 물어보세요" },
-  "avoid-suggested": { label: "피하는 편이 좋음", icon: "×", helper: "선택한 조건과 충돌할 가능성이 높아요" },
+/**
+ * 등급별 아이콘만 소유한다.
+ * 이름과 설명은 앱 언어로 보여야 하므로 `nearby.pin.*` 번역 키가 갖는다.
+ */
+export const RISK_LEVEL_META: Record<PlaceRiskLevel, { icon: string }> = {
+  "few-checks": { icon: "✓" },
+  "many-checks": { icon: "?" },
+  "avoid-suggested": { icon: "!" },
 };
 
 /** 지도 핀·목록에 쓰는 짧은 요약. */

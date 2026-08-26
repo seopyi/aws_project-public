@@ -142,6 +142,53 @@ export async function lookupStoredC002(terms: string[]): Promise<StoredLookup<C0
   }
 }
 
+export interface StoredMenuGenIngredientFact {
+  /** 요청에 사용한 정규화 키. 호출부가 원본 재료명과 다시 맞춘다. */
+  ingredientKey: string;
+  nameKo: string;
+  allergens: Allergen[];
+  allergenInfo?: string;
+  dishCode: string;
+  observedAt: string;
+}
+
+/**
+ * 메뉴젠 표준 재료를 정규화명 정확 일치로 조회한다.
+ * `ingredient_allergen_evidence`와 달리 알레르겐이 하나도 없는 재료도 행으로 돌아오므로,
+ * 호출부가 "DB에 있고 알레르겐이 없음"과 "DB가 모르는 재료"를 구분할 수 있다.
+ */
+export async function lookupStoredMenuGenIngredients(ingredients: string[]): Promise<StoredMenuGenIngredientFact[]> {
+  const keys = [...new Set(ingredients.map(normalizeReferenceName).filter(Boolean))].slice(0, 40);
+  if (keys.length === 0) return [];
+  try {
+    const result = await queryDatabase<{
+      normalized_name: string;
+      name_ko: string;
+      allergen_ids: Allergen[] | null;
+      allergen_info: string | null;
+      dish_code: string;
+      source_updated_at: Date;
+    }>(`
+      SELECT DISTINCT ON (normalized_name)
+        normalized_name, name_ko, allergen_ids, allergen_info, dish_code, source_updated_at
+      FROM menugen_ingredients
+      WHERE normalized_name = ANY($1::text[])
+      ORDER BY normalized_name, coalesce(array_length(allergen_ids, 1), 0) DESC, source_updated_at DESC
+    `, [keys]);
+    return result.rows.map((row) => ({
+      ingredientKey: row.normalized_name,
+      nameKo: row.name_ko,
+      allergens: [...new Set(row.allergen_ids ?? [])],
+      ...(row.allergen_info ? { allergenInfo: row.allergen_info } : {}),
+      dishCode: row.dish_code,
+      observedAt: row.source_updated_at.toISOString(),
+    }));
+  } catch (error) {
+    if (!databaseUnavailable(error)) throw error;
+    return [];
+  }
+}
+
 export async function lookupStoredIngredientEvidence(ingredients: string[]): Promise<StoredIngredientEvidence[]> {
   const names = [...new Map(ingredients.map((name) => [normalizeReferenceName(name), name])).entries()]
     .filter(([key]) => Boolean(key));

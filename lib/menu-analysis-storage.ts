@@ -1,9 +1,9 @@
-import type { JudgedMenu, MenuItem } from "@/lib/types";
+import type { JudgedMenu, MenuItem, MenuReason } from "@/lib/types";
 
 export const MENU_ANALYSIS_STORAGE_KEY = "eatsafe.menu-analysis.v2";
 
 interface StoredMenuAnalysisEnvelope {
-  version: 2;
+  version: 3;
   savedAt: number;
   menus: MenuItem[];
   judged: JudgedMenu[];
@@ -19,6 +19,11 @@ function isRecord(value: unknown): value is Record<string, unknown> {
 
 function isStringArray(value: unknown): value is string[] {
   return Array.isArray(value) && value.every((item) => typeof item === "string");
+}
+
+/** 근거는 코드가 붙은 객체다. 문장을 저장하던 예전 판(v2) 데이터는 여기서 걸러진다. */
+function isMenuReasonArray(value: unknown): value is MenuReason[] {
+  return Array.isArray(value) && value.every((item) => isRecord(item) && typeof item.code === "string");
 }
 
 function isMenuItem(value: unknown): value is MenuItem {
@@ -41,7 +46,7 @@ function isJudgedMenu(value: unknown): value is JudgedMenu {
   if (!isMenuItem(value) || !isRecord(value)) return false;
   const evidence = value.evidence;
   return (value.verdict === "safe" || value.verdict === "ask" || value.verdict === "avoid")
-    && isStringArray(value.reasons)
+    && isMenuReasonArray(value.reasons)
     && isRecord(evidence)
     && typeof evidence.level === "string"
     && typeof evidence.labelKo === "string"
@@ -49,7 +54,7 @@ function isJudgedMenu(value: unknown): value is JudgedMenu {
 }
 
 export function serializeStoredMenuAnalysis(menus: MenuItem[], judged: JudgedMenu[], savedAt = Date.now()): string {
-  const envelope: StoredMenuAnalysisEnvelope = { version: 2, savedAt, menus, judged };
+  const envelope: StoredMenuAnalysisEnvelope = { version: 3, savedAt, menus, judged };
   return JSON.stringify(envelope);
 }
 
@@ -58,7 +63,7 @@ export function readStoredMenuAnalysis(raw: string | null): StoredMenuAnalysisRe
   try {
     const parsed: unknown = JSON.parse(raw);
     if (!isRecord(parsed)
-      || parsed.version !== 2
+      || parsed.version !== 3
       || typeof parsed.savedAt !== "number"
       || !Number.isFinite(parsed.savedAt)
       || !Array.isArray(parsed.menus)

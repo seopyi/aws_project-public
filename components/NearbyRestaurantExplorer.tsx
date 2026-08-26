@@ -7,7 +7,8 @@ import { StaffCommunicationCard } from "@/components/StaffCommunicationCard";
 import { ALLERGEN_BY_ID } from "@/data/allergens";
 import { FOOD_ALLERGEN_BY_ID } from "@/data/food-allergens";
 import { RISK_LEVEL_META, allergenLabelKo, assessPlaceRisk, dietLabelKo, type PlaceRiskAssessment } from "@/lib/cuisine-risk";
-import type { TranslationKey } from "@/lib/i18n";
+import { ApiFailure } from "@/lib/api-error";
+import { translateApiFailure, type TranslationKey } from "@/lib/i18n";
 import { buildPlaceCommunication } from "@/lib/menu-experience";
 import type { AppLanguage, MenuDisclosureSourceType, Profile } from "@/lib/types";
 import type { KakaoPlace, RestaurantRecommendation, RestaurantRecommendationResponse, SeoulTourismMenuPreview } from "@/lib/restaurant-types";
@@ -70,22 +71,22 @@ function localizedPublicMenu(menu: SeoulTourismMenuPreview, language: AppLanguag
   return { name: menu.nameKo, description: menu.descriptionKo };
 }
 
-type RiskMap = Map<string, PlaceRiskAssessment>;
+type RiskMap = Map<string, PinRiskAssessment>;
 
 const riskLabelKeys: Record<PlaceRiskAssessment["level"], TranslationKey> = {
-  "few-checks": "nearby.risk.few",
-  "many-checks": "nearby.risk.many",
-  "avoid-suggested": "nearby.risk.avoid",
+  "few-checks": "nearby.pin.official",
+  "many-checks": "nearby.pin.check",
+  "avoid-suggested": "nearby.pin.allergen",
 };
 
 const riskHelperKeys: Record<PlaceRiskAssessment["level"], TranslationKey> = {
-  "few-checks": "nearby.risk.fewHelp",
-  "many-checks": "nearby.risk.manyHelp",
-  "avoid-suggested": "nearby.risk.avoidHelp",
+  "few-checks": "nearby.pin.officialHelp",
+  "many-checks": "nearby.pin.checkHelp",
+  "avoid-suggested": "nearby.pin.allergenHelp",
 };
 
 type RestaurantBasis = {
-  kind: "official" | "provided" | "menu-known" | "ai";
+  kind: "official" | "provided" | "menu-known" | "place-only";
   icon: string;
   titleKey: TranslationKey;
   bodyKey: TranslationKey;
@@ -107,7 +108,40 @@ function restaurantBasis(recommendation: RestaurantRecommendation): RestaurantBa
   if (recommendation.linkStatus === "seoul-tourism-exact" || recommendation.linkStatus === "kakao-place-id") {
     return { kind: "menu-known", icon: "≡", titleKey: "nearby.evidenceGuidePublic", bodyKey: "nearby.evidenceBasisMenuBody" };
   }
-  return { kind: "ai", icon: "AI", titleKey: "nearby.evidenceGuideReference", bodyKey: "nearby.evidenceBasisAiBody" };
+  if (recommendation.datasetMatch && recommendation.datasetMatch.candidates.length > 0) {
+    return { kind: "menu-known", icon: "≡", titleKey: "nearby.evidenceGuidePublic", bodyKey: "nearby.evidenceBasisMenuBody" };
+  }
+  return { kind: "place-only", icon: "?", titleKey: "nearby.evidenceGuidePlaceOnly", bodyKey: "nearby.evidenceBasisPlaceOnlyBody" };
+}
+
+/**
+ * 지도 핀은 카테고리 스크리닝이 아니라 "이 식당에 어떤 근거가 연결됐는가"를 나타낸다.
+ * 문구는 화면이 앱 언어로 고르므로 여기서는 번역 키만 정한다.
+ */
+type PinRiskAssessment = PlaceRiskAssessment & { basisKey: TranslationKey };
+
+function recommendationPinRisk(recommendation: RestaurantRecommendation, profile: Profile): PinRiskAssessment {
+  const categoryAssessment = assessPlaceRisk(recommendation.place, profile);
+  const matchedAllergens = [...new Set(recommendation.menus.flatMap((menu) => menu.matchedAllergens))];
+  const matchedFoodAllergens = [...new Set(recommendation.menus.flatMap((menu) => menu.matchedFoodAllergens))];
+  const hasPersonalConflict = matchedAllergens.length > 0 || matchedFoodAllergens.length > 0;
+  const hasOfficialDisclosure = recommendation.evidence.level === "restaurant-verified"
+    || recommendation.evidence.level === "official-brand"
+    || Boolean(recommendation.brandDisclosure && isOfficialDisclosureType(recommendation.brandDisclosure.sourceType));
+
+  return {
+    ...categoryAssessment,
+    level: hasPersonalConflict ? "avoid-suggested" : hasOfficialDisclosure ? "few-checks" : "many-checks",
+    conflictingAllergens: matchedAllergens,
+    hiddenConflicts: [],
+    conflictingDiets: [],
+    checkCount: new Set([...matchedAllergens, ...matchedFoodAllergens]).size,
+    basisKey: hasPersonalConflict
+      ? "nearby.pin.basisConflict"
+      : hasOfficialDisclosure
+        ? "nearby.pin.basisOfficial"
+        : "nearby.pin.basisReference",
+  };
 }
 
 function RiskLegend() {
@@ -132,7 +166,7 @@ function EvidenceGuide() {
       <span className="official"><i>✓</i>{t("nearby.evidenceGuideOfficial")}</span>
       <span className="provided"><i>DB</i>{t("nearby.evidenceGuideProvided")}</span>
       <span className="menu-known"><i>≡</i>{t("nearby.evidenceGuidePublic")}</span>
-      <span className="ai"><i>AI</i>{t("nearby.evidenceGuideReference")}</span>
+      <span className="place-only"><i>?</i>{t("nearby.evidenceGuidePlaceOnly")}</span>
     </div>
     <small>{t("nearby.evidenceGuideDisclaimer")}</small>
   </aside>;
@@ -276,7 +310,7 @@ export function NearbyRestaurantExplorer({ profile, locationSharingAllowed, onAl
         }),
       });
       const data = (await apiResponse.json()) as RestaurantRecommendationResponse & { error?: string };
-      if (!apiResponse.ok) throw new Error(data.error ?? t("nearby.fetchFailed"));
+      if (!apiResponse.ok) throw new ApiFailure(data.error);
       setResponse(data);
       setSelectedId(data.recommendations[0]?.place.id ?? null);
       setDatasetRestaurantByPlace({});
@@ -289,7 +323,7 @@ export function NearbyRestaurantExplorer({ profile, locationSharingAllowed, onAl
       setDatasetRestaurantByPlace({});
       setSheetId(null);
       if (options?.revealResults) setListSheetSnap("peek");
-      setError(reason instanceof Error ? reason.message : t("nearby.fetchFailed"));
+      setError(translateApiFailure(language, reason, "nearby.fetchFailed"));
     } finally {
       setLoading(false);
     }
@@ -391,7 +425,7 @@ export function NearbyRestaurantExplorer({ profile, locationSharingAllowed, onAl
   }), [profile, response]);
 
   // 카카오 카테고리만으로 만드는 입장 전 스크리닝 레이어. 매장 레시피 확인이 아니므로 회피·확인만 말한다.
-  const risks = useMemo<RiskMap>(() => new Map((response?.recommendations ?? []).map((recommendation) => [recommendation.place.id, assessPlaceRisk(recommendation.place, activeProfile)])), [activeProfile, response]);
+  const risks = useMemo<RiskMap>(() => new Map((response?.recommendations ?? []).map((recommendation) => [recommendation.place.id, recommendationPinRisk(recommendation, activeProfile)])), [activeProfile, response]);
   const selectedRisk = selected ? risks.get(selected.place.id) ?? null : null;
   const selectedBasis = selected ? restaurantBasis(selected) : null;
   const placeCardTarget = placeCardId ? response?.recommendations.find((recommendation) => recommendation.place.id === placeCardId) ?? null : null;
@@ -400,10 +434,10 @@ export function NearbyRestaurantExplorer({ profile, locationSharingAllowed, onAl
     return placeCardTarget && risk ? buildPlaceCommunication(placeCardTarget.place, risk, activeProfile) : null;
   }, [activeProfile, placeCardTarget, risks]);
   const riskSummary = (risk: PlaceRiskAssessment) => {
-    if (!risk.rule) return t("nearby.risk.unknown");
-    if (risk.checkCount === 0) return t("nearby.risk.noOverlap", { category: risk.rule.labelKo });
+    if (risk.level === "few-checks") return t("nearby.pin.officialHelp");
+    if (risk.level === "many-checks") return t("nearby.pin.checkHelp");
     const items = [...new Set([...risk.conflictingAllergens.map(allergenLabelKo), ...risk.conflictingDiets.map(dietLabelKo)])].join("·");
-    return items ? t("nearby.risk.needsCheck", { category: risk.rule.labelKo, items }) : t("nearby.risk.categoryCheck", { category: risk.rule.labelKo });
+    return items ? t("nearby.risk.conflict", { items }) : t("nearby.pin.allergenHelp");
   };
 
   return <section className="nearby-layout" data-list-sheet={listSheetSnap}>
@@ -411,7 +445,10 @@ export function NearbyRestaurantExplorer({ profile, locationSharingAllowed, onAl
     <div className="nearby-pinned">
       <header className="nearby-hero">
         <div><span className="eyebrow">NEARBY FOOD MATCH</span><h1>{t("nearby.title")}</h1></div>
-        <button className="location-button" type="button" onClick={useCurrentLocation} disabled={locating}><span>⌖</span><small>{t("nearby.currentLocation")}</small><strong>{locating ? t("nearby.locating") : t(usingCurrentLocation ? "nearby.myLocation" : "nearby.demoLocation")}</strong></button>
+        <div className="nearby-hero-tools">
+          <button className="location-button" type="button" onClick={useCurrentLocation} disabled={locating}><span>⌖</span><small>{t("nearby.currentLocation")}</small><strong>{locating ? t("nearby.locating") : t(usingCurrentLocation ? "nearby.myLocation" : "nearby.demoLocation")}</strong></button>
+          <RiskLegend/>
+        </div>
       </header>
 
       <form className="restaurant-search" onSubmit={submit}>
@@ -425,7 +462,6 @@ export function NearbyRestaurantExplorer({ profile, locationSharingAllowed, onAl
           ? <RestaurantMap recommendations={response.recommendations} risks={risks} selectedId={selectedId} center={response.center} onSelect={openPlace}/>
           : <div className="map-placeholder">{t(loading ? "nearby.mapFinding" : "nearby.mapEmpty")}</div>}
         {focused && <span className="map-focus-chip"><strong>{focused.place.placeName}</strong>{distanceLabel(focused.place.distanceMeters)}</span>}
-        <RiskLegend/>
       </div>
     </div>
 
@@ -500,7 +536,7 @@ export function NearbyRestaurantExplorer({ profile, locationSharingAllowed, onAl
             <div><strong>{t(riskLabelKeys[selectedRisk.level])}</strong><small>{t(riskHelperKeys[selectedRisk.level])}</small></div>
             <b>{t("nearby.checkCount", { count: selectedRisk.checkCount })}</b>
           </header>
-          <p className="risk-basis">{selectedRisk.basisKo}</p>
+          <p className="risk-basis">{t(selectedRisk.basisKey)}</p>
           {selectedRisk.conflictingAllergens.length > 0 && <div className="risk-chip-row"><small>{t("nearby.overlap")}</small><div>{selectedRisk.conflictingAllergens.map((allergen) => <i className="conflict" key={allergen}>{allergenLabelKo(allergen)}</i>)}</div></div>}
           {selectedRisk.hiddenConflicts.length > 0 && <div className="risk-chip-row"><small>{t("nearby.hidden")}</small><div>{selectedRisk.hiddenConflicts.map((allergen) => <i className="hidden-item" key={allergen}>{allergenLabelKo(allergen)}</i>)}</div></div>}
           {selectedRisk.conflictingDiets.length > 0 && <div className="risk-chip-row"><small>{t("nearby.dietConflict")}</small><div>{selectedRisk.conflictingDiets.map((diet) => <i className="diet" key={diet}>{dietLabelKo(diet)}</i>)}</div></div>}

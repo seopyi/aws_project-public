@@ -1,61 +1,72 @@
 # EatSafe Korea AWS Infrastructure
 
-AWS CDK(TypeScript)가 현재 Next.js Docker 앱과 CI/CD 역할을 한 번에 생성합니다.
+AWS CDK(TypeScript)로 발표·MVP 단계에 맞춘 단일 EC2 런타임과 GitHub OIDC 배포 역할을 관리한다. 서울 리전(`ap-northeast-2`)에 실제 배포해 공개 URL, DB, 외부 연동, 백업과 오리진 차단까지 검증했다.
 
-## 실제 배포되는 경로
+## 현재 배포 경로
 
 ```text
-사용자 → CloudFront → 공개 ALB + WAF → ECS Fargate → RDS PostgreSQL
-                                      ├─ Bedrock / Polly
-                                      ├─ Secrets Manager
-                                      └─ CloudWatch Logs
+사용자 → CloudFront(HTTPS) → EC2 t3.small:80 → Nginx → Next.js Docker
+                                                  ├─ PostgreSQL 16 Docker + 30GB GP3
+                                                  ├─ Bedrock / Polly
+                                                  ├─ Secrets Manager
+                                                  ├─ CloudWatch Logs / Alarms
+                                                  └─ S3 일일 pg_dump 백업(14일 보존)
 ```
 
-RDS PostgreSQL은 private isolated subnet에 두고 ECS 보안 그룹에서만 5432 포트를 허용합니다. 생성된 DB 사용자·암호는 Secrets Manager가 보관하며 ECS에는 표준 `PG*` 환경변수로 주입합니다. 앱 시작 시 SQL migration과 실제 K-food seed를 멱등 적용합니다. S3와 SQS/DLQ는 이미지·비동기 분석 확장 지점이며 현재 동기 API의 주 저장소는 아닙니다.
+- EC2 한 대와 EIP만 상시 실행하며 ALB, ECS/Fargate, RDS, WAF, NAT Gateway는 사용하지 않는다.
+- CloudFront만 아는 `x-origin-verify` 헤더를 Nginx가 검사한다. EC2 IP 직접 요청은 403이다.
+- 인바운드는 80만 열고 22(SSH), 5432(PostgreSQL)는 열지 않는다. 운영 접속과 배포는 SSM을 사용한다.
+- Nginx는 요청률을 제한하고, 새 앱 컨테이너가 헬스체크를 통과한 뒤 프록시 포트를 전환한다.
+- PostgreSQL 자격증명과 외부 API 키는 Secrets Manager에 저장한다. 앱 시작 시 migration과 K-food seed를 멱등 적용한다.
+- 매일 18:17 UTC에 `pg_dump`를 S3로 보내며 14일 뒤 자동 만료한다. 새 빈 DB는 가장 최근 백업을 자동 복원하고 SSM 배포 기록은 30일 보존한다.
+- EC2 상태·CPU 알람, 2주 로그 보존, 주 1회 SSM 패치 준수 스캔을 사용한다.
 
-## 최초 1회 배포
+이 구조는 트래픽이 적고 짧은 장애를 허용하는 MVP의 비용 최적화안이다. 서버 장애를 허용할 수 없거나 CPU·DB 연결 수가 실제로 한계에 도달하면 ALB+ECS와 RDS Multi-AZ로 분리한다.
 
-필수 준비물은 Node.js 22, Docker, AWS CLI 로그인, 배포 가능한 AWS 권한입니다. Bedrock 모델 사용 가능 여부도 대상 계정의 서울 리전에서 확인해야 합니다.
+## 최초 배포와 갱신
+
+필수 준비물은 Node.js 22, Docker, AWS CLI 로그인, 배포 권한과 서울 리전의 Bedrock 모델 사용 권한이다.
 
 ```powershell
-.\scripts\deploy-aws.ps1 -Profile 내_AWS_프로필 -SyncSecrets
+.\scripts\deploy-aws-mvp.ps1 -Profile 내_AWS_프로필 -SyncSecrets
 ```
 
-GitHub CLI가 로그인되어 있다면 저장소 변수까지 등록할 수 있습니다.
+GitHub CLI가 로그인되어 있으면 OIDC 배포 변수까지 등록할 수 있다.
 
 ```powershell
-.\scripts\deploy-aws.ps1 `
+.\scripts\deploy-aws-mvp.ps1 `
   -Profile 내_AWS_프로필 `
   -SyncSecrets `
   -ConfigureGitHubVariables
 ```
 
-AWS 계정에 GitHub Actions OIDC Provider가 이미 하나 있다면 그 ARN을 전달합니다.
+스크립트는 앱·인프라 테스트, CDK bootstrap/deploy, `.env`의 외부 키 동기화, SSM 컨테이너 배포와 공개 `/api/health` 확인을 순서대로 수행한다. 이후 `main` 푸시도 `.github/workflows/deploy-aws.yml`에서 같은 MVP 스택을 갱신한다. GitHub에는 장기 AWS 액세스 키를 저장하지 않고 OIDC 단기 자격 증명을 사용한다.
+
+## 스택과 수동 검증
+
+- `EatSafeMvpStack`: CloudFront, EC2/EIP/EBS, S3 백업, Secrets Manager, Bedrock Guardrail, CloudWatch, SSM
+- `EatSafeCicdStack`: GitHub OIDC Provider(선택)와 `main` 브랜치 전용 배포 역할
+- `EatSafeApplicationStack`: ALB/ECS/RDS 확장용 레거시 정의. 현재 계정의 배포본은 비용 절감을 위해 제거했다.
 
 ```powershell
-.\scripts\deploy-aws.ps1 `
-  -Profile 내_AWS_프로필 `
-  -GitHubOidcProviderArn arn:aws:iam::123456789012:oidc-provider/token.actions.githubusercontent.com
-```
-
-이후 `main` 브랜치 푸시는 `.github/workflows/deploy-aws.yml`이 애플리케이션 검사, 프로덕션 빌드, CDK 테스트·합성, Docker 빌드를 통과한 경우에만 두 스택을 갱신하고 `/api/health`를 확인합니다. 장기 AWS 액세스 키는 GitHub에 저장하지 않고 OIDC 단기 자격 증명을 사용합니다.
-
-## 수동 검증
-
-```powershell
+npm run check
 npm run infra:check
 npm run infra:synth
 ```
 
-`cdk synth`는 실제 AWS를 변경하지 않습니다. 실제 배포는 다음 두 CloudFormation 스택을 만듭니다.
+운영 확인 항목은 다음과 같다.
 
-- `EatSafeCicdStack`: GitHub OIDC Provider(선택), main 브랜치 전용 배포 역할
-- `EatSafeApplicationStack`: CloudFront, WAF, ALB, ECS, RDS PostgreSQL, S3, SQS/DLQ, Secrets Manager, CloudWatch
+```powershell
+Invoke-RestMethod https://배포_URL/api/health
+Invoke-RestMethod https://배포_URL/api/integrations/health
+```
+
+SSM으로 `/opt/eatsafe/backup.sh`를 실행한 뒤 출력된 `BackupBucketName/postgres/`에 dump가 생성되는지 확인한다. EC2 IP 직접 요청은 403이어야 한다.
 
 ## 비용과 한계
 
-- NAT Gateway 없이 공개 서브넷의 Fargate 태스크를 사용해 데모 비용을 줄였습니다.
-- ALB, Fargate, WAF, RDS는 요청이 없어도 비용이 발생할 수 있습니다. 현재 RDS는 발표용 단일 `db.t4g.micro`, 20GB GP3, 7일 백업이며 운영 전 실제 부하·복구 요구에 맞춰야 합니다.
-- 이전 EFS·DynamoDB 스택을 이미 배포했다면 `RETAIN` 정책으로 물리 리소스가 남을 수 있으므로 전환 확인 후 AWS 콘솔에서 비용과 삭제 대상을 별도로 점검해야 합니다.
-- 사용자 지정 도메인과 ACM 인증서는 범위에서 제외했으며 CloudFront 기본 도메인을 출력합니다.
-- 실제 AWS 배포 성공 여부와 Bedrock 호출 품질은 계정 자격 증명이 없는 로컬 검사만으로 증명할 수 없습니다.
+- 상시 비용의 중심은 `t3.small`, 30GB GP3와 공인 IPv4다. 트래픽이 적으면 Secrets Manager, CloudWatch, S3와 CloudFront는 소액이다.
+- 서울 리전 공개 가격 기준 월 약 27~32달러, 환율·부가세를 포함하면 대략 4만~5만 원을 예상한다. Bedrock, Polly와 데이터 전송은 사용량에 따라 추가된다.
+- 단일 EC2이므로 인스턴스·AZ 장애 시 서비스가 중단될 수 있고 PostgreSQL도 같은 장애 영역에 있다. 대신 S3 백업으로 복구 경로를 확보한다.
+- 사용자 지정 도메인과 ACM 인증서는 범위에서 제외해 CloudFront 기본 도메인을 사용한다.
+- 확장은 “미리 서비스 추가”가 아니라 측정값으로 결정한다. CPU 70% 지속, 메모리/DB 연결 압박, 허용할 수 없는 장애 시간이 확인되면 앱→ECS, DB→RDS 순서로 분리한다.

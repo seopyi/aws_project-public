@@ -14,11 +14,14 @@ const comparisonBasisKeys: Record<FoodReferenceRegion, TranslationKey> = {
 
 export function MenuCultureGuide({ menu, language }: { menu: MenuItem; language: Profile["language"] }) {
   const { t } = useI18n();
+  if (menu.dishKnowledge?.enrichmentStatus === "available" || menu.dishKnowledge?.enrichmentStatus === "recognition-review") return null;
   const guide = menuCultureGuide(menu);
   const comparisonRegion = comparisonRegionForLanguage(language);
+  const sourceKey: TranslationKey = menu.dishKnowledge?.source === "ai-generated" ? "culture.source.ai" : "culture.source.reference";
   return <section className="culture-guide" aria-labelledby="culture-guide-title">
     <div className="culture-guide-heading">
       <div><span aria-hidden="true">🥢</span><div><h3 id="culture-guide-title">{t("culture.title")}</h3><p>{t("culture.lead")}</p></div></div>
+      <small>{t(sourceKey)}</small>
     </div>
     <div className="culture-sensory-grid">
       <article><span>👅</span><small>{t("culture.taste")}</small><strong>{localized(guide.taste, language)}</strong></article>
@@ -29,5 +32,6 @@ export function MenuCultureGuide({ menu, language }: { menu: MenuItem; language:
     <ol>{guide.howToEat.map((step, index) => <li key={`${index}-${step.ko}`}><span>{index + 1}</span>{localized(step, language)}</li>)}</ol>
     <div className="culture-pairing"><span>{t("culture.pairing")}</span><strong>{localized(guide.pairing, language)}</strong></div>
     {guide.orderTip && <div className="culture-order-tip"><span>{t("culture.orderTip")}</span><p>{localized(guide.orderTip, language)}</p></div>}
+    <p className="culture-guide-scope">{t("culture.scope")}</p>
   </section>;
 }

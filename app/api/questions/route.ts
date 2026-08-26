@@ -1,4 +1,6 @@
 import { NextResponse } from "next/server";
+import { apiError } from "@/lib/api-error";
+import { handleRoute } from "@/lib/api-response";
 import { createQuestion, getQuestions } from "@/lib/store";
 
 export const dynamic = "force-dynamic";
@@ -11,12 +13,9 @@ export async function GET(request: Request) {
 }
 
 export async function POST(request: Request) {
-  try {
+  return handleRoute(async () => {
     const { menuId } = (await request.json()) as { menuId?: string };
-    if (!menuId) return NextResponse.json({ error: "menuId가 필요합니다." }, { status: 400 });
+    if (!menuId) throw apiError("MENU_ID_REQUIRED", 400);
     return NextResponse.json({ question: await createQuestion(menuId) }, { status: 201 });
-  } catch (error) {
-    const status = error instanceof Error && error.message === "MENU_NOT_FOUND" ? 404 : 500;
-    return NextResponse.json({ error: "질문을 만들 수 없습니다." }, { status });
-  }
+  }, { fallback: "QUESTION_CREATE_FAILED", statusByCode: { MENU_NOT_FOUND: 404 } });
 }

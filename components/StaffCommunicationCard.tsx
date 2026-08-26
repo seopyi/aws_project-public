@@ -2,6 +2,8 @@
 
 import { useMemo, useState } from "react";
 import { useI18n } from "@/components/I18nProvider";
+import { ApiFailure } from "@/lib/api-error";
+import { translateApiFailure } from "@/lib/i18n";
 import { buildStaffCommunication, type StaffCommunication } from "@/lib/menu-experience";
 import type { JudgedMenu, PlaceReportAnswer, PlaceReportSourceMode, Profile } from "@/lib/types";
 
@@ -40,7 +42,7 @@ export function StaffCommunicationCard({ menu, card: prebuilt, profile, headerLa
   reporting?: PlaceReportContext;
   onClose: () => void;
 }) {
-  const { t } = useI18n();
+  const { t, language } = useI18n();
   const card = useMemo(() => prebuilt ?? (menu ? buildStaffCommunication(menu, profile) : null), [menu, prebuilt, profile]);
   const [copied, setCopied] = useState(false);
   const [activeQuestionId, setActiveQuestionId] = useState<string | null>(null);
@@ -50,6 +52,7 @@ export function StaffCommunicationCard({ menu, card: prebuilt, profile, headerLa
   const [reportNotice, setReportNotice] = useState("");
   const [savedQuestionIds, setSavedQuestionIds] = useState<string[]>([]);
   const [answersByQuestion, setAnswersByQuestion] = useState<Record<string, PlaceReportAnswer>>({});
+  const [pendingQuestionIds, setPendingQuestionIds] = useState<string[]>([]);
   const activeQuestion = card?.questions.find((question) => question.id === activeQuestionId);
   const travelerCopy = card ? profile.language === "ja"
     ? { title: card.titleJa, condition: card.conditionJa, questions: card.questionsJa, caution: card.cautionJa }
@@ -57,6 +60,8 @@ export function StaffCommunicationCard({ menu, card: prebuilt, profile, headerLa
       ? { title: card.titleZh, condition: card.conditionZh, questions: card.questionsZh, caution: card.cautionZh }
       : { title: card.titleEn, condition: card.conditionEn, questions: card.questionsEn, caution: card.cautionEn }
     : null;
+  const [conditionLabelKo, ...conditionPartsKo] = card?.conditionKo.split(":") ?? [];
+  const conditionItemsKo = conditionPartsKo.join(":").trim().split(" · ").filter(Boolean);
 
   async function copyCard() {
     if (!card) return;
@@ -81,6 +86,8 @@ export function StaffCommunicationCard({ menu, card: prebuilt, profile, headerLa
     if (!card) return;
     if (!reporting) {
       setAnswersByQuestion((current) => ({ ...current, [question.id]: answer }));
+      setSavedQuestionIds((current) => [...new Set([...current, question.id])]);
+      setPendingQuestionIds((current) => current.filter((id) => id !== question.id));
       setReportNotice(t("staff.localOnly"));
       return;
     }
@@ -113,16 +120,32 @@ export function StaffCommunicationCard({ menu, card: prebuilt, profile, headerLa
         }),
       });
       const result = (await response.json()) as { error?: string; updatedExisting?: boolean };
-      if (!response.ok) throw new Error(result.error ?? t("staff.saveFailed"));
+      if (!response.ok) throw new ApiFailure(result.error);
       setAnswersByQuestion((current) => ({ ...current, [question.id]: answer }));
       setSavedQuestionIds((current) => [...new Set([...current, question.id])]);
+      setPendingQuestionIds((current) => current.filter((id) => id !== question.id));
       setReportNotice(t(result.updatedExisting ? "staff.updated" : "staff.created"));
       setAnswerNote("");
       reporting.onSaved?.();
     } catch (error) {
-      setReportNotice(error instanceof Error ? error.message : t("staff.saveFailed"));
+      setReportNotice(translateApiFailure(language, error, "staff.saveFailed"));
     } finally {
       setSavingQuestionId(null);
+    }
+  }
+
+  function selectDirectAnswer(questionId: string, answer: PlaceReportAnswer) {
+    setAnswersByQuestion((current) => ({ ...current, [questionId]: answer }));
+    setPendingQuestionIds((current) => [...new Set([...current, questionId])]);
+    setReportNotice("");
+  }
+
+  async function saveSelectedAnswers() {
+    if (!card) return;
+    for (const questionId of pendingQuestionIds) {
+      const question = card.questions.find((item) => item.id === questionId);
+      const answer = answersByQuestion[questionId];
+      if (question && answer) await saveAnswer(question, answer, true);
     }
   }
 
@@ -134,7 +157,10 @@ export function StaffCommunicationCard({ menu, card: prebuilt, profile, headerLa
       <div className="staff-card-korean">
         <small>{t("staff.cardName")} · {t("staff.koreanForStaff")}</small>
         <h2 id="staff-card-title">{card.titleKo}</h2>
-        <strong>{card.conditionKo}</strong>
+        <section className="staff-condition" aria-label={conditionLabelKo}>
+          <span>⚠</span>
+          <div><small>{conditionLabelKo}</small><div>{conditionItemsKo.map((item) => <b key={item}>{item}</b>)}</div></div>
+        </section>
         <ol>{card.questions.map((question, index) => {
           const selectedAnswer = answersByQuestion[question.id];
           const saving = savingQuestionId === question.id;
@@ -145,14 +171,15 @@ export function StaffCommunicationCard({ menu, card: prebuilt, profile, headerLa
               {question.responseMode === "yes-no" ? <>
                 <small className="staff-answer-help">{t("staff.directAnswerHelpKo")}</small>
                 <div className="staff-direct-answers" role="group" aria-label={`${question.ko} ${t("staff.directAnswerAriaKo")}`}>
-                  <button className="yes" type="button" aria-pressed={selectedAnswer === "yes"} onClick={() => void saveAnswer(question, "yes", true)} disabled={saving}><strong>O</strong><span>{t("staff.answerYesKo")}</span></button>
-                  <button className="no" type="button" aria-pressed={selectedAnswer === "no"} onClick={() => void saveAnswer(question, "no", true)} disabled={saving}><strong>X</strong><span>{t("staff.answerNoKo")}</span></button>
-                  <button className="unsure" type="button" aria-pressed={selectedAnswer === "unsure"} onClick={() => void saveAnswer(question, "unsure", true)} disabled={saving}><strong>?</strong><span>{t("staff.answerUnsureKo")}</span></button>
+                  <button className="yes" type="button" aria-pressed={selectedAnswer === "yes"} onClick={() => selectDirectAnswer(question.id, "yes")} disabled={saving}><strong>O</strong><span>{t("staff.answerYesKo")}</span></button>
+                  <button className="no" type="button" aria-pressed={selectedAnswer === "no"} onClick={() => selectDirectAnswer(question.id, "no")} disabled={saving}><strong>X</strong><span>{t("staff.answerNoKo")}</span></button>
+                  <button className="unsure" type="button" aria-pressed={selectedAnswer === "unsure"} onClick={() => selectDirectAnswer(question.id, "unsure")} disabled={saving}><strong>?</strong><span>{t("staff.answerUnsureKo")}</span></button>
                 </div>
               </> : <button type="button" onClick={() => selectQuestion(question.id)}>{t(savedQuestionIds.includes(question.id) ? "staff.saved" : "staff.record")}</button>}
             </div>
           </li>;
         })}</ol>
+        <button className="staff-save-answers" type="button" onClick={() => void saveSelectedAnswers()} disabled={pendingQuestionIds.length === 0 || savingQuestionId !== null}>{t("staff.saveAnswer")}</button>
         <p>{card.cautionKo}</p>
         {reportNotice && <small className="visitor-report-notice" role="status">{reportNotice}</small>}
       </div>

@@ -1,11 +1,14 @@
-import { NextResponse } from "next/server";
+import { apiError } from "@/lib/api-error";
+import { handleRoute } from "@/lib/api-response";
 import { getQuestion } from "@/lib/store";
 
 export const dynamic = "force-dynamic";
 
 export async function GET(_request: Request, context: { params: Promise<{ questionId: string }> }) {
-  const { questionId } = await context.params;
-  const question = await getQuestion(questionId);
-  if (!question) return NextResponse.json({ error: "질문을 찾을 수 없습니다." }, { status: 404 });
-  return NextResponse.json({ question });
+  return handleRoute(async () => {
+    const { questionId } = await context.params;
+    const question = await getQuestion(questionId);
+    if (!question) throw apiError("QUESTION_NOT_FOUND", 404);
+    return { question };
+  }, { fallback: "UNKNOWN" });
 }

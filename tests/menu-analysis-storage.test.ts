@@ -20,7 +20,7 @@ const menu: MenuItem = {
 const judged: JudgedMenu = {
   ...menu,
   verdict: "ask",
-  reasons: ["직원 확인 필요"],
+  reasons: [{ code: "not-verified-yet" }],
   evidence: {
     level: "unknown",
     labelKo: "성분 미확인",
@@ -44,5 +44,10 @@ test("마지막 메뉴 분석 결과를 직렬화해 새로고침 뒤 복원한�
 test("저장값이 없거나 깨졌으면 메뉴 분석 결과로 사용하지 않는다", () => {
   assert.deepEqual(readStoredMenuAnalysis(null), { status: "empty" });
   assert.deepEqual(readStoredMenuAnalysis("{broken"), { status: "invalid" });
-  assert.deepEqual(readStoredMenuAnalysis(JSON.stringify({ version: 2, savedAt: Date.now(), menus: [{}], judged: [] })), { status: "invalid" });
+  assert.deepEqual(readStoredMenuAnalysis(JSON.stringify({ version: 3, savedAt: Date.now(), menus: [{}], judged: [] })), { status: "invalid" });
+});
+
+test("근거를 문장으로 저장하던 예전 판은 복원하지 않는다", () => {
+  const legacy = JSON.stringify({ version: 2, savedAt: Date.now(), menus: [menu], judged: [{ ...judged, reasons: ["직원 확인 필요"] }] });
+  assert.deepEqual(readStoredMenuAnalysis(legacy), { status: "invalid" });
 });

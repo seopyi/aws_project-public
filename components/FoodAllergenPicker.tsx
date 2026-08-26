@@ -119,6 +119,10 @@ export function FoodAllergenPicker({ profile, setProfile }: Props) {
     }));
   }
 
+  function clearSelectedAllergens() {
+    setProfile((current) => ({ ...current, allergies: [], foodAllergens: [] }));
+  }
+
   function renderPickerResults() {
     return <>
       <div className={`food-source-count ${!normalizedQuery && group === null ? "collapsed" : ""}`}>{loading
@@ -159,7 +163,7 @@ export function FoodAllergenPicker({ profile, setProfile }: Props) {
   return <fieldset className="allergen-fieldset food-source-fieldset">
     <legend>{t("allergen.title")} <small>{t("allergen.subtitle")}</small></legend>
     <p className="field-help"><b>{t("allergen.helpStrong")}</b> {t("allergen.help")}</p>
-    {(selectedSources.length > 0 || selectedOfficialOthers.length > 0) && <div className="selected-food-summary"><small>{t("allergen.selected", { count: selectedSources.length + selectedOfficialOthers.length })}</small><div>{selectedSources.map((source) => <button type="button" key={source.id} onClick={() => toggleSource(source)}>{source.icon} {source.labelKo}<span>×</span></button>)}{selectedOfficialOthers.map((option) => <button type="button" key={option.id} onClick={() => toggleOfficial(option.id)}>{option.icon} {option.labelKo}<span>×</span></button>)}</div></div>}
+    {(selectedSources.length > 0 || selectedOfficialOthers.length > 0) && <div className="selected-food-summary"><div className="selected-food-summary-head"><small>{t("allergen.selected", { count: selectedSources.length + selectedOfficialOthers.length })}</small><button type="button" className="clear-selected-allergens" onClick={clearSelectedAllergens}>{t("allergen.clearAll")}</button></div><div>{selectedSources.map((source) => <button type="button" key={source.id} onClick={() => toggleSource(source)}>{source.icon} {source.labelKo}<span>×</span></button>)}{selectedOfficialOthers.map((option) => <button type="button" key={option.id} onClick={() => toggleOfficial(option.id)}>{option.icon} {option.labelKo}<span>×</span></button>)}</div></div>}
     <label className="food-source-search"><span>⌕</span><input value={query} onChange={(event) => setQuery(event.target.value)} placeholder={t("allergen.searchPlaceholder")} aria-label={t("allergen.searchAria")}/>{query && <button type="button" onClick={() => setQuery("")}>×</button>}</label>
     {!normalizedQuery && <div className="food-group-accordion" aria-label={t("allergen.groupsAria")}>
       <p className="food-group-scroll-hint"><span aria-hidden="true">↔</span>{t("allergen.scrollHint")}</p>

@@ -24,7 +24,7 @@ test("사진 OCR의 AI 추정 재료는 충돌 경고에 쓰되 안전 후보로
   assert.equal(result.evidence.capabilities.canCompareKnownConflicts, true);
   assert.equal(result.evidence.capabilities.canSuggestCandidate, false);
   assert.equal(result.verdict, "avoid");
-  assert.ok(result.reasons.some((reason) => reason.includes("새우")));
+  assert.ok(result.reasons.some((reason) => reason.code === "ingredient-conflict" && reason.ingredient === "새우"));
 });
 
 test("검증된 메뉴이면서 프로필 충돌이 없을 때만 safe다", () => {
@@ -39,7 +39,7 @@ test("검증 여부보다 명시적 알레르기 충돌을 우선해 avoid로 �
   const profile: Profile = { ...emptyProfile, allergies: ["shrimp"] };
   const result = judgeMenu(seafood, profile);
   assert.equal(result.verdict, "avoid");
-  assert.ok(result.reasons.some((reason) => reason.includes("새우")));
+  assert.ok(result.reasons.some((reason) => reason.code === "ingredient-conflict" && reason.ingredient === "새우"));
 });
 
 test("종교·채식 조건도 재료 단위로 충돌을 계산한다", () => {
@@ -60,7 +60,7 @@ test("공식 19종 밖의 세부 식품 정보가 없으면 검증 메뉴도 saf
   assert.ok(verified);
   const result = judgeMenu(verified, { ...emptyProfile, foodAllergens: ["almond"] });
   assert.equal(result.verdict, "ask");
-  assert.ok(result.reasons.some((reason) => reason.includes("아몬드")));
+  assert.deepEqual(result.reasons, [{ code: "extended-food-check-needed", foods: ["almond"] }]);
 });
 
 test("메뉴 재료에 세부 식품이 명시되면 정확한 식품명으로 충돌한다", () => {
@@ -71,5 +71,6 @@ test("메뉴 재료에 세부 식품이 명시되면 정확한 식품명으로 �
   };
   const result = judgeMenu(menu, { ...emptyProfile, foodAllergens: ["almond"] });
   assert.equal(result.verdict, "avoid");
-  assert.ok(result.reasons.some((reason) => reason.includes("세부 식품: 아몬드")));
+  assert.ok(result.reasons.some((reason) => reason.code === "ingredient-conflict" && reason.ingredient === "아몬드"));
+  assert.ok(result.reasons.some((reason) => reason.code === "food-allergen-conflict" && reason.foods.includes("almond")));
 });

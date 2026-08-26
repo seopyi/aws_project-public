@@ -4,6 +4,7 @@ node_modules
 runtime
 npm-debug.log*
 docs
+*.md
 tests
 infra
 tmp

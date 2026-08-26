@@ -6,7 +6,7 @@
     "typecheck": "tsc --noEmit",
     "test": "node --import tsx --test test/**/*.test.ts",
     "check": "npm run typecheck && npm test",
-    "synth": "cdk synth -c account=111111111111 -c region=ap-northeast-2"
+    "synth": "cdk synth -c account=111111111111 -c region=ap-northeast-2 -c originVerifySecret=synth-only-origin-secret-1234567890"
   },
   "dependencies": {
     "aws-cdk-lib": "2.266.0",

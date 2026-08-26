@@ -1,4 +1,5 @@
 import { ALLERGEN_BY_ID } from "@/data/allergens";
+import type { ApiErrorCode } from "@/lib/api-error";
 import { FOOD_ALLERGEN_BY_ID } from "@/data/food-allergens";
 import type { Allergen } from "@/lib/types";
 
@@ -12,20 +13,20 @@ export interface RestaurantRecommendationRequest {
 
 export type RestaurantRecommendationRequestResult =
   | { ok: true; value: RestaurantRecommendationRequest }
-  | { ok: false; error: string };
+  | { ok: false; error: ApiErrorCode };
 
 function isRecord(value: unknown): value is Record<string, unknown> {
   return typeof value === "object" && value !== null;
 }
 
 export function parseRestaurantRecommendationRequest(value: unknown): RestaurantRecommendationRequestResult {
-  if (!isRecord(value)) return { ok: false, error: "JSON 요청 본문이 필요합니다." };
+  if (!isRecord(value)) return { ok: false, error: "REQUEST_BODY_INVALID" };
 
   const latitude = value.latitude;
   const longitude = value.longitude;
   if (typeof latitude !== "number" || !Number.isFinite(latitude) || latitude < -90 || latitude > 90
     || typeof longitude !== "number" || !Number.isFinite(longitude) || longitude < -180 || longitude > 180) {
-    return { ok: false, error: "유효한 현재 위치가 필요합니다." };
+    return { ok: false, error: "LOCATION_REQUIRED" };
   }
 
   const query = typeof value.query === "string" ? value.query.trim().slice(0, 100) : "음식점";

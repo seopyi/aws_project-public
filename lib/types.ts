@@ -53,10 +53,31 @@ export interface EvidenceAssessment {
   capabilities: EvidenceCapabilities;
 }
 
+/**
+ * 재료의 알레르겐을 무엇이 정했는지 나타낸다.
+ * `ai-estimate`만 AI 추정이고 나머지는 전부 기준 데이터 대조 결과다.
+ */
+export type IngredientAllergenSource =
+  | "rda-menugen"
+  | "reference-db"
+  | "ingredient-db"
+  | "taxonomy"
+  | "ai-estimate";
+
 export interface Ingredient {
   name: string;
   nameEn: string;
+  /** 판정에 사용하는 알레르겐. 기준 데이터가 이 재료를 알면 AI 추정을 대체한다. */
   allergens?: Allergen[];
+  /** 위 목록을 확정한 근거. 미지정은 기존 큐레이션 데이터를 뜻한다. */
+  allergenSource?: IngredientAllergenSource;
+  /** 근거로 남길 사람이 읽는 설명. 화면에서 "왜 이렇게 판단했는지" 표시에 쓴다. */
+  allergenSourceDetail?: string;
+  /**
+   * 기준 데이터가 확인하지 못한 AI 주장 알레르겐이다.
+   * 버리지 않고 남겨서 `avoid` 대신 `ask`를 유발하는 데만 사용한다.
+   */
+  unverifiedAllergens?: Allergen[];
   /** WHO/IUIS 식품 원천 ID. 공식 19종 밖의 식품은 정확히 확인된 경우에만 기록한다. */
   foodAllergens?: string[];
   violates?: Diet[];
@@ -197,6 +218,8 @@ export interface MenuDishKnowledgeReference {
   source: DishKnowledgeSource;
   localizationStatus: DishKnowledgeRecord["localizationStatus"];
   reused: boolean;
+  /** 추가 AI 호출 없이 바로 쓸 수 있는지, 사용자가 상세 확인을 선택할 수 있는지 표시한다. */
+  enrichmentStatus?: "ready" | "available" | "recognition-review";
 }
 
 export interface MenuItem {
@@ -260,9 +283,34 @@ export interface FoodAllergenCatalog {
   sources: FoodAllergenSource[];
 }
 
+/**
+ * 판정 근거는 완성된 문장이 아니라 코드와 값으로 남긴다.
+ *
+ * 규칙 엔진은 사용자의 언어를 모른 채 같은 입력에 같은 결과만 내고,
+ * 사람이 읽을 문구는 화면이 앱 언어로 고른다. 서버가 만든 한국어 문장이
+ * 영어·일본어·중국어 화면에 그대로 노출되지 않게 하는 경계이기도 하다.
+ */
+export type MenuReason =
+  /** 선택한 알레르기·세부 식품·식이 조건과 겹치는 재료가 명시돼 있다. */
+  | { code: "ingredient-conflict"; ingredient: string; ingredientEn: string }
+  /** 공식 19종 밖의 세부 식품이 재료에 명시돼 있다. */
+  | { code: "food-allergen-conflict"; foods: string[] }
+  /** 기준 데이터가 확인하지 못한 AI 추정이라 회피가 아니라 확인 대상이다. */
+  | { code: "unverified-estimate"; ingredient: string; ingredientEn: string; allergens: Allergen[] }
+  /** 세부 식품 정보 자체가 메뉴에 없어 판단할 수 없다. */
+  | { code: "extended-food-check-needed"; foods: string[] }
+  /** 매장이 재료를 확인했고 선택 조건과 겹치지 않는다. */
+  | { code: "store-verified" }
+  /** 브랜드 공개 알레르기표에서 겹치는 항목을 찾지 못했다. */
+  | { code: "brand-disclosure-no-conflict" }
+  /** 매장이 확인해야 할 재료가 남아 있다. */
+  | { code: "store-check-needed" }
+  /** 아직 어떤 매장 검증도 없다. */
+  | { code: "not-verified-yet" };
+
 export interface JudgedMenu extends MenuItem {
   verdict: Verdict;
-  reasons: string[];
+  reasons: MenuReason[];
   evidence: EvidenceAssessment;
 }
 

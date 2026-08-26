@@ -1,11 +1,9 @@
-import { NextResponse } from "next/server";
+import { handleRoute } from "@/lib/api-response";
 import { verifyMenu } from "@/lib/store";
 
 export async function POST(_request: Request, context: { params: Promise<{ menuId: string }> }) {
-  try {
+  return handleRoute(async () => {
     const { menuId } = await context.params;
-    return NextResponse.json({ menu: await verifyMenu(menuId) });
-  } catch {
-    return NextResponse.json({ error: "메뉴를 찾을 수 없습니다." }, { status: 404 });
-  }
+    return { menu: await verifyMenu(menuId) };
+  }, { fallback: "UNKNOWN", statusByCode: { MENU_NOT_FOUND: 404 } });
 }

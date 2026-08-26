@@ -21,7 +21,7 @@ test("주변 검색의 위치와 알레르기를 JSON 본문에서 검증한다"
 
 test("범위를 벗어난 위치는 주변 검색에 사용하지 않는다", () => {
   const parsed = parseRestaurantRecommendationRequest({ latitude: 120, longitude: 127 });
-  assert.deepEqual(parsed, { ok: false, error: "유효한 현재 위치가 필요합니다." });
+  assert.deepEqual(parsed, { ok: false, error: "LOCATION_REQUIRED" });
 });
 
 test("클라이언트가 fixture를 보내도 주변 검색 모드로 채택하지 않는다", () => {

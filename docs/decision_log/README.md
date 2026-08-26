@@ -30,3 +30,6 @@
 - [2026-08-25 · 유일 상호·자치구 관광 식당 연결과 충돌 행 제외](2026-08-25-unique-tourism-name-district-links.md)
 - [2026-08-26 · 메뉴 분석 탭과 통합 내 정보 화면](2026-08-26-menu-analysis-my-info-navigation.md)
 - [2026-08-26 · Bedrock 실연동 전용 메뉴판 스캔](2026-08-26-bedrock-live-only-menu-scan.md)
+- [2026-08-26 · 기준 데이터 우선 재료·알레르겐 확정](2026-08-26-reference-first-ingredient-allergen-resolution.md)
+- [2026-08-26 · 서버는 사람이 읽는 문장을 만들지 않는다](2026-08-26-language-neutral-server-contract.md)
+- [2026-08-26 · 초기 AWS 런타임을 단일 EC2 MVP로 전환](2026-08-26-cost-optimized-ec2-mvp.md)

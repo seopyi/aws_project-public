@@ -2,7 +2,11 @@ name: Verify and deploy AWS
 
 on:
   push:
-    branches: [main]
+    branches: [seopyi]
+    paths-ignore:
+      - "docs/**"
+      - "**/*.md"
+      - "**/*.docx"
   workflow_dispatch:
 
 permissions:
@@ -82,6 +86,10 @@ jobs:
       AWS_REGION: ${{ vars.AWS_REGION || 'ap-northeast-2' }}
       BEDROCK_MODEL_ID: ${{ vars.BEDROCK_MODEL_ID || 'global.amazon.nova-2-lite-v1:0' }}
       GITHUB_OIDC_PROVIDER_ARN: ${{ vars.GITHUB_OIDC_PROVIDER_ARN }}
+      # 로컬 배포와 값이 어긋나면 CloudFront와 Nginx가 서로 다른 값을 갖게 된다.
+      # scripts/deploy-aws-mvp.ps1이 .env에 만든 값과 같은 값을 저장소 시크릿에 넣어야 한다.
+      ORIGIN_VERIFY_SECRET: ${{ secrets.ORIGIN_VERIFY_SECRET }}
+      ALARM_EMAIL: ${{ vars.ALARM_EMAIL }}
     steps:
       - name: Checkout
         uses: actions/checkout@v7
@@ -110,30 +118,41 @@ jobs:
           if [[ -n "${GITHUB_OIDC_PROVIDER_ARN}" ]]; then
             oidc_context=(-c "githubOidcProviderArn=${GITHUB_OIDC_PROVIDER_ARN}")
           fi
+          extra_context=()
+          if [[ -n "${ORIGIN_VERIFY_SECRET}" ]]; then
+            extra_context+=(-c "originVerifySecret=${ORIGIN_VERIFY_SECRET}")
+          else
+            echo "::error::ORIGIN_VERIFY_SECRET is required for the EC2 origin lock."
+            exit 1
+          fi
+          if [[ -n "${ALARM_EMAIL}" ]]; then
+            extra_context+=(-c "alarmEmail=${ALARM_EMAIL}")
+          fi
           npx cdk deploy \
             EatSafeCicdStack \
-            EatSafeApplicationStack \
+            EatSafeMvpStack \
             --require-approval never \
             -c region="${AWS_REGION}" \
             -c environment=demo \
             -c githubRepository=${{ github.repository }} \
-            -c githubBranch=main \
+            -c githubBranch=seopyi \
             -c bedrockModelId="${BEDROCK_MODEL_ID}" \
-            "${oidc_context[@]}"
+            "${oidc_context[@]}" \
+            "${extra_context[@]}"
 
       - name: Smoke test deployed application
         shell: bash
         run: |
           website_url="$(aws cloudformation describe-stacks \
-            --stack-name EatSafeApplicationStack \
+            --stack-name EatSafeMvpStack \
             --query "Stacks[0].Outputs[?OutputKey=='WebsiteUrl'].OutputValue | [0]" \
             --output text)"
           echo "Checking ${website_url}/api/health"
-          for attempt in {1..12}; do
+          for attempt in {1..30}; do
             if curl --fail --silent --show-error --max-time 10 "${website_url}/api/health"; then
               exit 0
             fi
-            echo "Attempt ${attempt}/12 failed; retrying in 10 seconds"
+            echo "Attempt ${attempt}/30 failed; retrying in 10 seconds"
             sleep 10
           done
           exit 1

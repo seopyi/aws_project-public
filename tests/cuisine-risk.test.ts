@@ -2,6 +2,7 @@ import assert from "node:assert/strict";
 import test from "node:test";
 import { CHAIN_ALLERGEN_RECORDS, CUISINE_RISK_RULES } from "@/data/cuisine-risk";
 import { RISK_LEVEL_META, assessPlaceRisk, parseKakaoCategory, riskSummaryKo } from "@/lib/cuisine-risk";
+import { UI_DICTIONARIES } from "@/lib/i18n";
 import { buildPlaceCommunication } from "@/lib/menu-experience";
 import type { KakaoPlace } from "@/lib/restaurant-types";
 import type { Profile } from "@/lib/types";
@@ -70,9 +71,13 @@ test("겹치는 항목이 없어도 안전이라고 말하지 않고 확인이 �
   const assessment = assessPlaceRisk(place("음식점 > 한식 > 국밥"), { ...emptyProfile, allergies: ["peach"] });
   assert.equal(assessment.level, "few-checks");
   assert.equal(assessment.checkCount, 0);
-  assert.ok(!RISK_LEVEL_META[assessment.level].label.includes("안전"));
-  assert.ok(RISK_LEVEL_META[assessment.level].helper.includes("직원"));
   assert.ok(assessment.disclaimerKo.includes("레시피를 확인한 결과가 아닙니다"));
+  // 등급 이름과 설명은 화면 사전이 갖는다. 어떤 언어에서도 안전을 주장하지 않는지 함께 확인한다.
+  for (const language of ["ko", "en", "ja", "zh"] as const) {
+    for (const key of ["nearby.pin.official", "nearby.pin.check", "nearby.pin.allergen"] as const) {
+      assert.doesNotMatch(UI_DICTIONARIES[language][key], /안전|安全|safe/i, `${language}.${key}는 안전을 주장할 수 없다`);
+    }
+  }
 });
 
 test("카테고리를 특정하지 못하면 규칙 없이 직원 확인만 안내한다", () => {

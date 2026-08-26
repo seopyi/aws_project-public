@@ -8,6 +8,7 @@ param(
     [string]$GitHubBranch = "main",
     [string]$BedrockModelId = "global.amazon.nova-2-lite-v1:0",
     [string]$GitHubOidcProviderArn = "",
+    [string]$AlarmEmail = "",
     [switch]$SyncSecrets,
     [switch]$ConfigureGitHubVariables
 )
@@ -45,12 +46,20 @@ function Invoke-Aws {
 function Invoke-Checked {
     param(
         [Parameter(Mandatory)][string]$Command,
-        [Parameter(Mandatory)][string[]]$Arguments
+        [Parameter(Mandatory)][string[]]$CommandArguments
     )
 
-    & $Command @Arguments
+    # npm/npx의 PowerShell shim은 함수 내부 호출문을 다시 파싱하면서
+    # 스플랫 변수 이름을 실제 CLI 인수로 오인할 수 있으므로 Windows에서는 cmd shim을 쓴다.
+    $resolvedCommand = switch ($Command) {
+        "npm" { "npm.cmd" }
+        "npx" { "npx.cmd" }
+        default { $Command }
+    }
+
+    & $resolvedCommand @CommandArguments
     if ($LASTEXITCODE -ne 0) {
-        throw "명령이 실패했습니다: $Command $($Arguments -join ' ')"
+        throw "명령이 실패했습니다: $Command $($CommandArguments -join ' ')"
     }
 }
 
@@ -88,15 +97,37 @@ Write-Host "[2/5] CDK 의존성 및 인프라 검증"
 Invoke-Checked "npm" @("ci", "--prefix", $infraDirectory)
 Invoke-Checked "npm" @("run", "check", "--prefix", $infraDirectory)
 
+# CloudFront가 오리진에 붙일 검증 헤더 값. WAF가 이 값이 없는 요청을 차단해 ALB 직접 접근을 막는다.
+# 배포마다 값이 바뀌면 CloudFront와 WAF가 잠시 어긋나므로 .env에 만들어 두고 재사용한다.
+$originVerifySecret = ""
+if (Test-Path -LiteralPath $environmentFile) {
+    foreach ($line in Get-Content -LiteralPath $environmentFile) {
+        if ($line -match '^\s*ORIGIN_VERIFY_SECRET\s*=\s*(.+)$') {
+            $originVerifySecret = $Matches[1].Trim().Trim('"').Trim("'")
+        }
+    }
+}
+if (-not $originVerifySecret) {
+    $randomBytes = New-Object byte[] 32
+    [System.Security.Cryptography.RandomNumberGenerator]::Create().GetBytes($randomBytes)
+    $originVerifySecret = ([System.BitConverter]::ToString($randomBytes) -replace '-', '').ToLowerInvariant()
+    Add-Content -LiteralPath $environmentFile -Value "ORIGIN_VERIFY_SECRET=$originVerifySecret" -Encoding utf8
+    Write-Host "오리진 검증 비밀값을 새로 만들어 .env에 저장했습니다."
+}
+
 $contextArguments = @(
     "-c", "region=$Region",
     "-c", "environment=$EnvironmentName",
     "-c", "githubRepository=$GitHubRepository",
     "-c", "githubBranch=$GitHubBranch",
-    "-c", "bedrockModelId=$BedrockModelId"
+    "-c", "bedrockModelId=$BedrockModelId",
+    "-c", "originVerifySecret=$originVerifySecret"
 )
 if ($GitHubOidcProviderArn) {
     $contextArguments += @("-c", "githubOidcProviderArn=$GitHubOidcProviderArn")
+}
+if ($AlarmEmail) {
+    $contextArguments += @("-c", "alarmEmail=$AlarmEmail")
 }
 $cdkProfileArguments = @()
 if ($Profile) {
@@ -135,11 +166,15 @@ if ($SyncSecrets) {
     }
 
     Write-Host "[5/5] .env의 외부 API 키를 Secrets Manager에 동기화"
+    # put-secret-value는 시크릿 전체를 덮어쓴다. 여기 없는 키는 값이 지워지므로
+    # CDK의 secretStringTemplate에 있는 키를 모두 유지해야 한다.
     $requestedKeys = @(
         "RDA_MENUGEN_API_KEY",
         "MFDS_API_KEY",
         "KAKAO_REST_API_KEY",
-        "KAKAO_JAVASCRIPT_KEY"
+        "KAKAO_JAVASCRIPT_KEY",
+        "CLOVA_OCR_INVOKE_URL",
+        "CLOVA_OCR_SECRET"
     )
     $parsedValues = @{}
     foreach ($line in Get-Content -LiteralPath $environmentFile) {

@@ -1,11 +1,10 @@
-import type { JudgedMenu, MenuItem, Profile } from "@/lib/types";
+import type { JudgedMenu, MenuItem, MenuReason, Profile } from "@/lib/types";
 import { FOOD_ALLERGEN_BY_ID } from "@/data/food-allergens";
 import { assessMenuEvidence } from "@/lib/evidence-policy";
 import { isSourceBackedFranchiseDisclosure } from "@/lib/franchise-allergen-catalog";
 
 export function judgeMenu(menu: MenuItem, profile: Profile): JudgedMenu {
   const evidence = assessMenuEvidence(menu);
-  const reasons = new Set<string>();
   const selectedFoodAllergens = profile.foodAllergens ?? [];
   const effectiveAllergies = new Set([
     ...profile.allergies,
@@ -15,45 +14,66 @@ export function judgeMenu(menu: MenuItem, profile: Profile): JudgedMenu {
     }),
   ]);
 
+  // 재료 이름으로 중복을 없앤다. 같은 재료가 알레르기와 식이 조건에 동시에 걸려도 근거는 하나다.
+  const conflicts = new Map<string, MenuReason>();
+  const conflictingFoods = new Set<string>();
+  // 기준 데이터가 확인하지 못한 AI 주장은 avoid를 만들지 않고 확인 대상으로만 모은다.
+  const unverified = new Map<string, MenuReason>();
+
   if (evidence.capabilities.canCompareKnownConflicts) {
     for (const ingredient of menu.ingredients) {
       const allergyHits = ingredient.allergens?.filter((item) => effectiveAllergies.has(item)) ?? [];
       const foodHits = ingredient.foodAllergens?.filter((item) => selectedFoodAllergens.includes(item)) ?? [];
       const dietHits = ingredient.violates?.filter((item) => profile.diets.includes(item)) ?? [];
       if (allergyHits.length > 0 || foodHits.length > 0 || dietHits.length > 0) {
-        reasons.add(`${ingredient.name} (${ingredient.nameEn})`);
+        conflicts.set(ingredient.name, {
+          code: "ingredient-conflict",
+          ingredient: ingredient.name,
+          ingredientEn: ingredient.nameEn,
+        });
       }
-      if (foodHits.length > 0) reasons.add(`세부 식품: ${foodHits.map((id) => FOOD_ALLERGEN_BY_ID.get(id)?.labelKo ?? id).join(", ")}`);
+      for (const food of foodHits) conflictingFoods.add(food);
+
+      const unverifiedHits = ingredient.unverifiedAllergens?.filter((item) => effectiveAllergies.has(item)) ?? [];
+      if (unverifiedHits.length > 0) {
+        unverified.set(ingredient.name, {
+          code: "unverified-estimate",
+          ingredient: ingredient.name,
+          ingredientEn: ingredient.nameEn,
+          allergens: unverifiedHits,
+        });
+      }
     }
   }
 
-  if (reasons.size > 0) {
-    return { ...menu, verdict: "avoid", reasons: [...reasons], evidence };
+  if (conflicts.size > 0) {
+    const reasons: MenuReason[] = [...conflicts.values()];
+    if (conflictingFoods.size > 0) reasons.push({ code: "food-allergen-conflict", foods: [...conflictingFoods] });
+    return { ...menu, verdict: "avoid", reasons, evidence };
+  }
+
+  if (unverified.size > 0) {
+    return { ...menu, verdict: "ask", reasons: [...unverified.values()], evidence };
   }
 
   const extendedFoods = selectedFoodAllergens.filter((sourceId) => !FOOD_ALLERGEN_BY_ID.get(sourceId)?.officialAllergen);
   const hasExtendedCoverage = menu.ingredients.every((ingredient) => Array.isArray(ingredient.foodAllergens));
   if (extendedFoods.length > 0 && !hasExtendedCoverage) {
-    return {
-      ...menu,
-      verdict: "ask",
-      reasons: [`${extendedFoods.map((id) => FOOD_ALLERGEN_BY_ID.get(id)?.labelKo ?? id).join("·")} 세부 식품 정보는 매장 확인이 필요해요`],
-      evidence,
-    };
+    return { ...menu, verdict: "ask", reasons: [{ code: "extended-food-check-needed", foods: extendedFoods }], evidence };
   }
 
   if (menu.verifiedAt && evidence.capabilities.canSuggestCandidate) {
-    return { ...menu, verdict: "safe", reasons: ["매장에서 재료를 확인했어요"], evidence };
+    return { ...menu, verdict: "safe", reasons: [{ code: "store-verified" }], evidence };
   }
 
   if (isSourceBackedFranchiseDisclosure(menu) && evidence.capabilities.canSuggestCandidate) {
-    return { ...menu, verdict: "safe", reasons: ["브랜드 공개 알레르기표에서 선택 조건과 겹치는 항목을 찾지 못했어요"], evidence };
+    return { ...menu, verdict: "safe", reasons: [{ code: "brand-disclosure-no-conflict" }], evidence };
   }
 
   return {
     ...menu,
     verdict: "ask",
-    reasons: [menu.verificationClaim ? "매장 확인이 필요한 재료가 있어요" : "아직 매장 검증 전이에요"],
+    reasons: [{ code: menu.verificationClaim ? "store-check-needed" : "not-verified-yet" }],
     evidence,
   };
 }

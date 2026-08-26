@@ -30,7 +30,6 @@ export async function GET(request: Request) {
     console.error("Reference translation query failed", error);
     return NextResponse.json({
       error: error instanceof DatabaseConfigError ? "DATABASE_NOT_CONFIGURED" : "DATABASE_UNAVAILABLE",
-      message: "다국어 참고 데이터를 조회할 수 없습니다.",
     }, { status: 503, headers: { "Cache-Control": "no-store" } });
   }
 }

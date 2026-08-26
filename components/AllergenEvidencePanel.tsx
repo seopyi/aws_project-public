@@ -12,7 +12,7 @@ function FindingList({ findings }: { findings: AllergenFinding[] }) {
     {findings.slice(0, 8).map((finding) => <article className="finding" key={finding.allergen}>
       <div className="finding-summary">
         <span className={`likelihood ${finding.likelihood}`}>{t(finding.likelihood === "high" ? "evidence.high" : "evidence.possible")}</span>
-        <strong>{finding.labelKo}<small>{finding.labelEn} · {t("evidence.score", { score: Math.round(finding.score * 100) })}</small></strong>
+        <strong>{finding.labelKo}<small>{finding.labelEn}</small></strong>
       </div>
       <ul>{finding.evidence.slice(0, 3).map((item) => <li key={`${item.source}-${item.detail}`}><b>{item.label}</b><span>{item.detail}</span></li>)}</ul>
     </article>)}

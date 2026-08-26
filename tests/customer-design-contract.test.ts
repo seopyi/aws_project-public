@@ -109,7 +109,7 @@ test("nearby results start collapsed, rise after search, and keep three accessib
   assert.match(composition, /\.restaurant-bottom-sheet\.drawer \{[^}]*left: 50%; right: auto;[^}]*overflow-x: hidden;[^}]*transform: translateX\(-50%\);/);
 });
 
-test("personal allergy card gives staff an immediate O X unknown response without turning it into a safety verdict", () => {
+test("personal allergy card lets staff select O X unknown and explicitly save without turning it into a safety verdict", () => {
   const staffCard = source("components/StaffCommunicationCard.tsx");
   const globals = source("app/globals.css");
   const korean = source("locales/ko.json");
@@ -121,9 +121,11 @@ test("personal allergy card gives staff an immediate O X unknown response withou
   assert.match(korean, /"staff\.answerYesKo": "예"/);
   assert.match(korean, /"staff\.answerNoKo": "아니요"/);
   assert.match(korean, /"staff\.answerUnsureKo": "모름"/);
-  assert.match(staffCard, /saveAnswer\(question, "yes", true\)/);
-  assert.match(staffCard, /saveAnswer\(question, "no", true\)/);
-  assert.match(staffCard, /saveAnswer\(question, "unsure", true\)/);
+  assert.match(staffCard, /selectDirectAnswer\(question\.id, "yes"\)/);
+  assert.match(staffCard, /selectDirectAnswer\(question\.id, "no"\)/);
+  assert.match(staffCard, /selectDirectAnswer\(question\.id, "unsure"\)/);
+  assert.match(staffCard, /saveSelectedAnswers/);
+  assert.match(staffCard, /className="staff-save-answers"/);
   assert.match(staffCard, /if \(!reporting\)/);
   assert.match(staffCard, /staff\.localOnly/);
   assert.match(staffCard, /staff\.disclaimer/);
@@ -144,10 +146,10 @@ test("home typography has an offline-safe fallback and a compact scan action", (
   assert.match(composition, /\.app-shell:is\(\[data-screen="home"\], \[data-screen="scan"\]\) > \.topbar \{[^}]*position: absolute;/);
   assert.match(composition, /\.app-shell\[data-screen="home"\] main \{ padding-bottom: calc\(68px \+ env\(safe-area-inset-bottom\)\); \}/);
   assert.match(composition, /\.hero-grid\.home-screen \{ padding-top: 0; padding-bottom: 12px; \}/);
-  assert.match(composition, /\.location-button \{ width: 100%;/);
+  assert.match(composition, /\.location-button \{ width: 100px; min-width: 0; min-height: 46px;/);
   assert.match(composition, /\.summary strong \{[^}]*line-height: 1\.25;/);
-  assert.match(composition, /\.app-shell\[data-screen="results"\] \.menu-card \{[^}]*border-radius: 0;/);
-  assert.match(composition, /\.app-shell\[data-screen="results"\] \.applied-profile-summary \{[^}]*box-shadow: none;/);
+  assert.match(composition, /\.app-shell\[data-screen="results"\] \.menu-card \{[^}]*border-radius: var\(--radius-lg\);/);
+  assert.match(composition, /\.app-shell\[data-screen="results"\] \.applied-profile-summary \{[^}]*box-shadow: var\(--shadow-sm\);/);
 });
 
 test("customer scan uses a real photo and the live Bedrock route without a demo mode selector", () => {
@@ -159,4 +161,19 @@ test("customer scan uses a real photo and the live Bedrock route without a demo 
   assert.match(scanRoute, /analyzeMenu\(file, "live"\)/);
   assert.doesNotMatch(scanRoute, /requestedMode|"fixture"/);
   assert.match(scanEngine, /requestedMode === "fixture"/, "fixture remains available only to internal tests");
+});
+
+test("AI food copy stays general, sourced, and hidden before trustworthy enrichment", () => {
+  const scanEngine = source("lib/scan.ts");
+  const cultureGuide = source("components/MenuCultureGuide.tsx");
+  const customerApp = source("components/CustomerApp.tsx");
+  const korean = source("locales/ko.json");
+
+  assert.match(scanEngine, /특정 매장이 실제로 쓰는 재료·조리법·맛/);
+  assert.match(scanEngine, /모호하거나 충분히 아는 음식이 아니면/);
+  assert.match(cultureGuide, /enrichmentStatus === "available"/);
+  assert.match(cultureGuide, /enrichmentStatus === "recognition-review"/);
+  assert.match(cultureGuide, /culture\.source\.ai/);
+  assert.match(customerApp, /results\.description\.scope/);
+  assert.match(korean, /실제 매장의 맛·제공 방식과 다를 수 있어요/);
 });
