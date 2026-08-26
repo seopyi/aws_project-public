@@ -30,12 +30,27 @@ test("customer screens keep the warm day theme while loading remains visually se
 test("bottom navigation keeps five positions and an accessible central scan action", () => {
   const navigation = source("components/CustomerBottomNav.tsx");
   assert.match(navigation, /aria-label=\{t\("nav\.bottom"\)\}/);
-  assert.match(navigation, /aria-current=\{screen === "scan" \? "page" : undefined\}/);
+  assert.match(navigation, /aria-current=\{screen === "home" \? "page" : undefined\}/);
+  assert.match(navigation, /screen === "scan" \|\| screen === "results"/);
   assert.match(navigation, /className="es-tabbar"/);
   assert.equal((navigation.match(/className="es-tab"/g) ?? []).length, 4);
   assert.match(navigation, /className="es-fab"/);
-  assert.match(navigation, /onSettings/);
+  assert.match(navigation, /onAnalysis/);
+  assert.doesNotMatch(navigation, /onSettings/);
   assert.match(navigation, /aria-label=\{t\("scan\.start"\)\}/);
+});
+
+test("menu analysis has its own tab while conditions and device settings share My info", () => {
+  const customerApp = source("components/CustomerApp.tsx");
+  assert.match(customerApp, /useState<AppStep>\("home"\)/);
+  assert.match(customerApp, /step === "home"/);
+  assert.match(customerApp, /step === "scan"/);
+  assert.match(customerApp, /className="analysis-menu-preview"/);
+  assert.match(customerApp, /className="settings-card-heading"/);
+  assert.match(customerApp, /const cameraInput = useRef<HTMLInputElement>\(null\)/);
+  assert.match(customerApp, /accept="image\/\*" capture="environment" onChange=\{onCameraFile\}/);
+  assert.match(customerApp, /onScan=\{\(\) => cameraInput\.current\?\.click\(\)\}/);
+  assert.doesNotMatch(customerApp, /step === "settings"/);
 });
 
 test("visual rules use the supplied semantic tokens and primitives inside the customer shell", () => {
@@ -124,10 +139,24 @@ test("home typography has an offline-safe fallback and a compact scan action", (
   assert.doesNotMatch(tokens, /--font-(?:display|body):[^;]*monospace/);
   assert.doesNotMatch(tokens, /--font-display:[^;]*Galmuri/);
   assert.doesNotMatch(components, /-webkit-font-smoothing:\s*none/);
-  assert.match(composition, /\.scan-card > \.es-btn \{ min-height: 44px;/);
+  assert.match(composition, /:is\(\.scan-card, \.home-start-card\) > \.es-btn \{ min-height: 44px;/);
   assert.match(composition, /\.camera-view \{[^}]*height: 156px;/);
+  assert.match(composition, /\.app-shell:is\(\[data-screen="home"\], \[data-screen="scan"\]\) > \.topbar \{[^}]*position: absolute;/);
+  assert.match(composition, /\.app-shell\[data-screen="home"\] main \{ padding-bottom: calc\(68px \+ env\(safe-area-inset-bottom\)\); \}/);
+  assert.match(composition, /\.hero-grid\.home-screen \{ padding-top: 0; padding-bottom: 12px; \}/);
   assert.match(composition, /\.location-button \{ width: 100%;/);
   assert.match(composition, /\.summary strong \{[^}]*line-height: 1\.25;/);
   assert.match(composition, /\.app-shell\[data-screen="results"\] \.menu-card \{[^}]*border-radius: 0;/);
   assert.match(composition, /\.app-shell\[data-screen="results"\] \.applied-profile-summary \{[^}]*box-shadow: none;/);
+});
+
+test("customer scan uses a real photo and the live Bedrock route without a demo mode selector", () => {
+  const customerApp = source("components/CustomerApp.tsx");
+  const scanRoute = source("app/api/scan/route.ts");
+  const scanEngine = source("lib/scan.ts");
+  assert.doesNotMatch(customerApp, /demo-mode-switch|scan\.fixture|scan\("fixture"\)|demoMode/);
+  assert.match(customerApp, /body\.append\("image", file\)/);
+  assert.match(scanRoute, /analyzeMenu\(file, "live"\)/);
+  assert.doesNotMatch(scanRoute, /requestedMode|"fixture"/);
+  assert.match(scanEngine, /requestedMode === "fixture"/, "fixture remains available only to internal tests");
 });

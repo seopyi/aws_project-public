@@ -28,3 +28,5 @@
 - [2026-08-25 · 카카오 실연동 전용 주변 추천](2026-08-25-kakao-live-only-nearby-search.md)
 - [2026-08-25 · 설빙 공식 제공 워크북 알레르기표의 지점 연결과 최신성 경계](2026-08-25-sulbing-workbook-allergen-link.md)
 - [2026-08-25 · 유일 상호·자치구 관광 식당 연결과 충돌 행 제외](2026-08-25-unique-tourism-name-district-links.md)
+- [2026-08-26 · 메뉴 분석 탭과 통합 내 정보 화면](2026-08-26-menu-analysis-my-info-navigation.md)
+- [2026-08-26 · Bedrock 실연동 전용 메뉴판 스캔](2026-08-26-bedrock-live-only-menu-scan.md)

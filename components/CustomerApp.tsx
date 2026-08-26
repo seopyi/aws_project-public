@@ -18,6 +18,7 @@ import { AllergenChip, Button, Card, StatusBadge, StepIndicator, type SafetyStat
 import { browserLocale, detectPreferredLanguage } from "@/lib/app-language";
 import { CONSENT_STORAGE_KEY, readConsent, readConsentPreferences, serializeConsent, type ConsentPreferences, type ConsentState } from "@/lib/consent-storage";
 import { formatCurrency, formatDate, formatDateTime, translate, type TranslationKey, type TranslationParams } from "@/lib/i18n";
+import { MENU_ANALYSIS_STORAGE_KEY, readStoredMenuAnalysis, serializeStoredMenuAnalysis } from "@/lib/menu-analysis-storage";
 import { DEFAULT_TRIP_DAYS, LEGACY_PROFILE_STORAGE_KEY, PROFILE_SESSION_STORAGE_KEY, PROFILE_STORAGE_KEY, TRIP_DAY_OPTIONS, normalizeTripDays, readStoredProfile, serializeStoredProfile } from "@/lib/profile-storage";
 import { summarizeProfileConditions } from "@/lib/profile-condition-summary";
 import { compactMenuReason } from "@/lib/menu-verdict-display";
@@ -47,7 +48,6 @@ const verdictStatus: Record<Verdict, SafetyStatus> = {
 const initialProfile: Profile = { language: "ko", allergies: [], foodAllergens: [], diets: [], accessibilityMode: false, tripDays: DEFAULT_TRIP_DAYS };
 
 type ProfileMemoryState = "loading" | "idle" | "restored" | "saved" | "expired" | "cleared" | "unavailable";
-type DemoMode = "fixture" | "live";
 type ScanPlacePrompt = { observationId: string; candidate: ScanPlaceReference };
 
 function toggleValue<T extends string>(items: T[], item: T): T[] {
@@ -69,9 +69,7 @@ function currentCoordinates(): Promise<{ latitude: number; longitude: number }> 
 }
 
 export default function CustomerApp() {
-  const [step, setStep] = useState<AppStep>("scan");
-  const [demoMode, setDemoMode] = useState<DemoMode>("fixture");
-  const [activeDataMode, setActiveDataMode] = useState<DemoMode>("fixture");
+  const [step, setStep] = useState<AppStep>("home");
   const [file, setFile] = useState<File | null>(null);
   const [preview, setPreview] = useState<string | null>(null);
   const [menus, setMenus] = useState<MenuItem[]>([]);
@@ -97,8 +95,10 @@ export default function CustomerApp() {
   const profileStorageReady = useRef(false);
   const lastStoredProfile = useRef(`session:${JSON.stringify(initialProfile)}`);
   const fileInput = useRef<HTMLInputElement>(null);
+  const cameraInput = useRef<HTMLInputElement>(null);
   const attemptedPlaceObservations = useRef(new Set<string>());
   const activeScanObservation = useRef<string | null>(null);
+  const activeDataMode = "live" as const;
   const t = useMemo(() => (key: TranslationKey, params?: TranslationParams) => translate(profile.language, key, params), [profile.language]);
 
   useEffect(() => () => { if (preview) URL.revokeObjectURL(preview); }, [preview]);
@@ -113,6 +113,20 @@ export default function CustomerApp() {
     } catch {
       // 저장소를 못 쓰면 기록은 남기지 못하지만 고지는 그대로 보여준다.
       setConsent("pending");
+    }
+  }, []);
+
+  useEffect(() => {
+    try {
+      const stored = readStoredMenuAnalysis(window.localStorage.getItem(MENU_ANALYSIS_STORAGE_KEY));
+      if (stored.status === "restored") {
+        setMenus(stored.menus);
+        setJudged(stored.judged);
+      } else if (stored.status === "invalid") {
+        window.localStorage.removeItem(MENU_ANALYSIS_STORAGE_KEY);
+      }
+    } catch {
+      // 저장소를 사용할 수 없어도 현재 세션의 분석은 계속 제공한다.
     }
   }, []);
 
@@ -203,6 +217,7 @@ export default function CustomerApp() {
       window.localStorage.removeItem(LEGACY_PROFILE_STORAGE_KEY);
       window.localStorage.removeItem(CONSENT_STORAGE_KEY);
       window.localStorage.removeItem(REPORTER_TOKEN_KEY);
+      window.localStorage.removeItem(MENU_ANALYSIS_STORAGE_KEY);
       window.sessionStorage.removeItem(PROFILE_SESSION_STORAGE_KEY);
       lastStoredProfile.current = `session:${JSON.stringify(initialProfile)}`;
       const detectedLanguage = detectPreferredLanguage(navigator.languages?.length ? navigator.languages : [navigator.language]);
@@ -213,6 +228,9 @@ export default function CustomerApp() {
       setLocationSharingAllowed(false);
       setScanPlacePrompt(null);
       setConfirmedScanPlace(null);
+      setMenus([]);
+      setJudged([]);
+      setSelected(null);
       setConsent("pending");
       setNotice(t("profile.deleteDone"));
     } catch {
@@ -230,6 +248,11 @@ export default function CustomerApp() {
     if (!response.ok) throw new Error(t("scan.error.analysis"));
     const data = (await response.json()) as { menus: JudgedMenu[] };
     setJudged(data.menus);
+    try {
+      window.localStorage.setItem(MENU_ANALYSIS_STORAGE_KEY, serializeStoredMenuAnalysis(nextMenus, data.menus));
+    } catch {
+      // 기기 저장이 막혀도 현재 세션의 분석 결과는 유지한다.
+    }
   }
 
   useEffect(() => {
@@ -263,21 +286,25 @@ export default function CustomerApp() {
   const savedProfileReady = profileMemoryState === "restored" || profileMemoryState === "saved";
   const appliedConditions = useMemo(() => summarizeProfileConditions(profile), [profile]);
 
-  function onFile(event: ChangeEvent<HTMLInputElement>) {
-    const next = event.target.files?.[0] ?? null;
+  function selectPhoto(next: File | null) {
     setFile(next);
     if (preview) URL.revokeObjectURL(preview);
     setPreview(next ? URL.createObjectURL(next) : null);
   }
 
-  function chooseDemoMode(nextMode: DemoMode) {
-    setDemoMode(nextMode);
-    setNotice("");
-    if (nextMode === "fixture") {
-      setFile(null);
-      setPreview(null);
-      if (fileInput.current) fileInput.current.value = "";
+  function onFile(event: ChangeEvent<HTMLInputElement>) {
+    selectPhoto(event.currentTarget.files?.[0] ?? null);
+    event.currentTarget.value = "";
+  }
+
+  function onCameraFile(event: ChangeEvent<HTMLInputElement>) {
+    const next = event.currentTarget.files?.[0] ?? null;
+    if (next) {
+      selectPhoto(next);
+      setNotice("");
+      setStep("home");
     }
+    event.currentTarget.value = "";
   }
 
   async function offerScanPlaceOnce(observationId: string) {
@@ -328,14 +355,25 @@ export default function CustomerApp() {
     }
   }
 
-  async function scan(modeOverride: DemoMode = demoMode) {
-    if (modeOverride === "live" && !file) {
+  async function scan() {
+    if (!file) {
       setNotice(t("scan.error.photoRequired"));
       fileInput.current?.click();
       return;
     }
+    const previousAnalysis = { menus, judged };
     setLoading(true);
     setNotice("");
+    setMenus([]);
+    setJudged([]);
+    setSelected(null);
+    setStaffMenu(null);
+    setFilter("all");
+    try {
+      window.localStorage.removeItem(MENU_ANALYSIS_STORAGE_KEY);
+    } catch {
+      // 저장소를 사용할 수 없어도 새 분석은 진행한다.
+    }
     activeScanObservation.current = null;
     if (scanPlacePrompt) {
       const previous = scanPlacePrompt;
@@ -349,14 +387,12 @@ export default function CustomerApp() {
     setConfirmedScanPlace(null);
     try {
       const body = new FormData();
-      body.append("mode", modeOverride);
-      if (modeOverride === "live" && file) body.append("image", file);
+      body.append("image", file);
       const response = await fetch("/api/scan", { method: "POST", body });
-      const data = (await response.json()) as { menus?: MenuItem[]; mode?: DemoMode; scanner?: string; observationId?: string; knowledgeStats?: { reused: number; created: number; officialLocalizations: number }; error?: string };
+      const data = (await response.json()) as { menus?: MenuItem[]; mode?: "live"; scanner?: string; observationId?: string; knowledgeStats?: { reused: number; created: number; officialLocalizations: number }; error?: string };
       if (!response.ok || !data.menus) throw new Error(data.error ?? t("scan.error.analysis"));
       setMenus(data.menus);
-      setActiveDataMode(modeOverride);
-      if (modeOverride === "live" && data.observationId) {
+      if (data.observationId) {
         activeScanObservation.current = data.observationId;
         void offerScanPlaceOnce(data.observationId);
       }
@@ -366,9 +402,18 @@ export default function CustomerApp() {
         setNotice(t("scan.notice.savedResult", { count: data.menus.length }));
       } else {
         setStep("profile");
-        setNotice(t(modeOverride === "fixture" ? "scan.notice.fixtureReady" : "scan.notice.liveReady"));
+        setNotice(t("scan.notice.liveReady"));
       }
     } catch (error) {
+      setMenus(previousAnalysis.menus);
+      setJudged(previousAnalysis.judged);
+      if (previousAnalysis.menus.length > 0 || previousAnalysis.judged.length > 0) {
+        try {
+          window.localStorage.setItem(MENU_ANALYSIS_STORAGE_KEY, serializeStoredMenuAnalysis(previousAnalysis.menus, previousAnalysis.judged));
+        } catch {
+          // 저장소를 사용할 수 없어도 복구한 현재 세션 결과는 유지한다.
+        }
+      }
       setNotice(error instanceof Error ? error.message : t("scan.error.analysis"));
     } finally {
       setLoading(false);
@@ -441,7 +486,7 @@ export default function CustomerApp() {
           <div className="scan-place-actions"><button className="confirm" type="button" onClick={() => void resolveScanPlace("confirm")} disabled={placeLinkLoading}>{t("scan.place.confirm")}</button><button type="button" onClick={() => void resolveScanPlace("dismiss")} disabled={placeLinkLoading}>{t("scan.place.dismiss")}</button></div>
         </section>}
 
-        {step === "scan" && (
+        {step === "home" && (
           <section className="hero-grid home-screen">
             <header className="hero-copy home-intro">
               <div><div className="eyebrow">YOUR AI GUIDE TO EATING KOREA</div><h1 className="es-apptitle">{t("home.hero.line1")}<br /><em>{t("home.hero.line2")}</em></h1></div>
@@ -449,30 +494,35 @@ export default function CustomerApp() {
               <span className="home-pixel-mascot" aria-hidden="true">
                 <img src="/pixel-tiger-guide.png" alt="" data-pixel />
               </span>
-              <span className="home-pixel-callout" aria-hidden="true">{t("scan.start")}</span>
+              <button className="home-pixel-callout" type="button" onClick={() => setStep("scan")}>{t("nav.scan")}</button>
             </header>
 
-            <Card className="scan-card">
+            <Card className="home-start-card">
               <StepIndicator steps={[
                 { icon: <EatSafeIcon name="camera" size={20}/>, label: t("home.feature.scan.title"), tone: "primary" },
                 { icon: <EatSafeIcon name="book" size={20}/>, label: t("home.feature.guide.title"), tone: "accent" },
                 { icon: <EatSafeIcon name="shield" size={20}/>, label: t("home.feature.ask.title"), tone: "cool" },
               ]}/>
-              <div className="demo-mode-switch" role="group" aria-label={t("scan.mode.aria")}>
-                <button className={demoMode === "fixture" ? "selected" : ""} type="button" onClick={() => chooseDemoMode("fixture")} aria-pressed={demoMode === "fixture"}><span>🧪</span><strong>{t("scan.fixture.title")}</strong><small>{t("scan.fixture.body")}</small></button>
-                <button className={demoMode === "live" ? "selected" : ""} type="button" onClick={() => chooseDemoMode("live")} aria-pressed={demoMode === "live"}><span>📡</span><strong>{t("scan.live.title")}</strong><small>{t("scan.live.body")}</small></button>
-              </div>
-              <div className={`demo-mode-status ${demoMode}`}><i />{t(demoMode === "fixture" ? "scan.fixture.status" : "scan.live.status")}</div>
-              <button className={`camera-view ${preview ? "has-preview" : ""} ${demoMode}`} type="button" onClick={() => demoMode === "live" ? fileInput.current?.click() : void scan("fixture")} aria-label={t(demoMode === "live" ? "scan.choosePhoto" : "scan.startFixture")}>
-                {preview && demoMode === "live" ? <img src={preview} alt={t("scan.previewAlt")} /> : <div className="dish-illustration pixel-menu-scene"><img src="/pixel-menu-scene.png" alt="" data-pixel /><span className="pixel-scene-copy"><EatSafeIcon name="camera" size={22}/><small>{t(demoMode === "live" ? "scan.livePrompt" : "scan.fixturePrompt").split("\n").map((line, index) => <span key={line}>{index > 0 && <br/>}{line}</span>)}</small></span></div>}
+              <button className={`camera-view ${preview ? "has-preview" : ""} live`} type="button" onClick={() => fileInput.current?.click()} aria-label={t("scan.choosePhoto")}>
+                {preview ? <img src={preview} alt={t("scan.previewAlt")} /> : <div className="dish-illustration pixel-menu-scene"><img src="/pixel-menu-scene.png" alt="" data-pixel /><span className="pixel-scene-copy"><EatSafeIcon name="camera" size={22}/><small>{t("scan.livePrompt").split("\n").map((line, index) => <span key={line}>{index > 0 && <br/>}{line}</span>)}</small></span></div>}
                 <i className="corner tl"/><i className="corner tr"/><i className="corner bl"/><i className="corner br"/>
               </button>
-              <input ref={fileInput} className="sr-only" type="file" accept="image/png,image/jpeg,image/webp" capture="environment" onChange={onFile} />
-              <Button icon={<EatSafeIcon name="camera" size={22}/>} type="button" onClick={() => demoMode === "live" && !preview ? fileInput.current?.click() : void scan(demoMode)} disabled={loading}>{t(demoMode === "live" && !preview ? "scan.choosePhoto" : "scan.start")}</Button>
-              <p className="scan-hint">🔒 {t(demoMode === "fixture" ? savedProfileReady ? "scan.hint.fixtureSaved" : "scan.hint.fixtureNew" : preview ? savedProfileReady ? "scan.hint.liveSaved" : "scan.hint.liveNew" : "scan.hint.select")}</p>
+              <input ref={fileInput} className="sr-only" type="file" accept="image/png,image/jpeg,image/webp" onChange={onFile} />
+              <Button icon={<EatSafeIcon name="camera" size={22}/>} type="button" onClick={() => !preview ? fileInput.current?.click() : void scan()} disabled={loading}>{t(!preview ? "scan.choosePhoto" : "scan.start")}</Button>
+              <p className="scan-hint">🔒 {t(preview ? savedProfileReady ? "scan.hint.liveSaved" : "scan.hint.liveNew" : "scan.hint.select")}</p>
             </Card>
+          </section>
+        )}
 
-            {shownMenus.length > 0 && <section className="home-menu-preview"><h2 className="es-section-title">{t("results.found", { count: Math.min(shownMenus.length, 3) })}</h2><Card flush>{shownMenus.slice(0, 3).map((menu) => <button className="es-row" type="button" onClick={() => { setSelected(menu); setStep("results"); }} key={menu.id}><FoodPixelSprite food={menu} size="sm" className="es-row__thumb"/><span className="es-row__body"><span className="es-row__title">{menu.name}</span><span className="es-row__desc">{menu.description}</span></span><StatusBadge status={verdictStatus[menu.verdict]} label={t(verdictMeta[menu.verdict].labelKey)} /></button>)}</Card></section>}
+        {step === "scan" && (
+          <section className="hero-grid menu-analysis-screen">
+            <header className="analysis-intro">
+              <div className="eyebrow">AI MENU ANALYSIS</div>
+              <h1>{t("nav.scan")}</h1>
+              <p>{t("home.hero.lead")}</p>
+            </header>
+
+            {shownMenus.length > 0 ? <section className="analysis-menu-preview"><h2 className="es-section-title">{t("results.found", { count: Math.min(shownMenus.length, 3) })}</h2><Card flush>{shownMenus.slice(0, 3).map((menu) => <button className="es-row" type="button" onClick={() => { setSelected(menu); setStep("results"); }} key={menu.id}><FoodPixelSprite food={menu} size="sm" className="es-row__thumb"/><span className="es-row__body"><span className="es-row__title">{menu.name}</span><span className="es-row__desc">{menu.description}</span></span><StatusBadge status={verdictStatus[menu.verdict]} label={t(verdictMeta[menu.verdict].labelKey)} /></button>)}</Card></section> : <Card className="analysis-empty-card"><EatSafeIcon name="book" size={30}/><h2>{t("nav.scan")}</h2><p>{t("scan.hint.select")}</p><Button type="button" onClick={() => setStep("home")}>{t("scan.choosePhoto")}</Button></Card>}
           </section>
         )}
 
@@ -480,7 +530,7 @@ export default function CustomerApp() {
           <section className="profile-layout">
             <div className="profile-intro">
               <span className="round-icon">🧭</span>
-              <span className={`flow-mode-badge ${activeDataMode}`}>{t(activeDataMode === "fixture" ? "profile.fixtureFlow" : "profile.liveFlow")}</span>
+              <span className="flow-mode-badge live">{t("profile.liveFlow")}</span>
               <div className="eyebrow">PERSONAL FOOD GUIDE</div>
               <h1>{t("profile.title")}</h1>
               <p>{t("profile.lead")}</p>
@@ -489,15 +539,10 @@ export default function CustomerApp() {
             <Card className="profile-card">
               <FoodAllergenPicker profile={profile} setProfile={setProfile} />
               <fieldset><legend>{t("profile.diet")} <small>Diet</small></legend><div className="choice-grid diets">{dietOptions.map((option) => <button type="button" aria-pressed={profile.diets.includes(option.id)} className={profile.diets.includes(option.id) ? "selected" : ""} key={option.id} onClick={() => setProfile({ ...profile, diets: toggleValue(profile.diets, option.id) })}><span>{option.icon}</span>{t(option.labelKey)}</button>)}</div></fieldset>
-              <div className="button-row"><Button variant="ghost" type="button" onClick={() => setStep("scan")}>{t("common.back")}</Button><Button type="button" onClick={() => { if (menus.length > 0) { void showResults(); } else { setStep("scan"); setNotice(t("profile.saved")); } }} disabled={loading}>{loading ? t("profile.saving") : menus.length > 0 ? t("profile.saveAndResults") : t("common.save")}</Button></div>
+              <div className="button-row"><Button variant="ghost" type="button" onClick={() => setStep(menus.length > 0 ? "scan" : "home")}>{t("common.back")}</Button><Button type="button" onClick={() => { if (menus.length > 0) { void showResults(); } else { setStep("home"); setNotice(t("profile.saved")); } }} disabled={loading}>{loading ? t("profile.saving") : menus.length > 0 ? t("profile.saveAndResults") : t("common.save")}</Button></div>
             </Card>
-          </section>
-        )}
-
-        {step === "settings" && (
-          <section className="profile-layout settings-layout">
-            <div className="profile-intro"><span className="round-icon"><EatSafeIcon name="settings"/></span><div className="eyebrow">DEVICE & PRIVACY</div><h1>{t("profile.deviceSettings")}</h1><p>{t("profile.deviceSettingsHelp")}</p></div>
             <Card className="profile-card settings-card">
+              <div className="settings-card-heading"><span className="round-icon"><EatSafeIcon name="settings"/></span><div><div className="eyebrow">DEVICE & PRIVACY</div><h2>{t("profile.deviceSettings")}</h2><p>{t("profile.deviceSettingsHelp")}</p></div></div>
               <section className="profile-settings-footer" aria-label={t("profile.deviceSettings")}>
                 <label className="compact-setting"><span><strong>{t("profile.remember")}</strong><small>{rememberProfile ? profileExpiresAt ? t("profile.until", { date: formatDateTime(profile.language, profileExpiresAt) }) : t("profile.forDays", { count: tripDays }) : t("profile.thisTab")}</small></span><input type="checkbox" checked={rememberProfile} onChange={(event) => setRememberProfile(event.target.checked)} /></label>
                 <label className={`compact-setting compact-trip ${rememberProfile ? "" : "disabled"}`}><span><strong>{t("profile.trip")}</strong><small>{t("profile.maxDays")}</small></span><select value={tripDays} disabled={!rememberProfile} onChange={(event) => setProfile((current) => ({ ...current, tripDays: Number(event.target.value) }))}>{TRIP_DAY_OPTIONS.map((days) => <option value={days} key={days}>{t("common.days", { count: days })}</option>)}</select></label>
@@ -547,13 +592,15 @@ export default function CustomerApp() {
         )}
       </main>
 
+      <input ref={cameraInput} className="sr-only" type="file" accept="image/*" capture="environment" onChange={onCameraFile} aria-label={t("scan.start")} />
+
       <CustomerBottomNav
         screen={step}
-        onHome={() => setStep("scan")}
+        onHome={() => setStep("home")}
         onNearby={() => setStep("nearby")}
-        onScan={() => { if (step !== "scan") setStep("scan"); else if (demoMode === "live") fileInput.current?.click(); else void scan("fixture"); }}
+        onScan={() => cameraInput.current?.click()}
+        onAnalysis={() => setStep("scan")}
         onProfile={() => setStep("profile")}
-        onSettings={() => setStep("settings")}
       />
 
       {pending?.status === "pending" && <div className="pending-dock" role="status"><span className="pulse"/><div><strong>{t("results.pendingTitle")}</strong><small>{pending.textKo}</small></div><Link href="/partner" target="_blank">{t("results.openOwner")}</Link></div>}

@@ -87,18 +87,6 @@ main > section, .stepper, .notice { max-width: 1180px; margin-left: auto; margin
 .shutter span { display: block; width: 100%; height: 100%; border-radius: 50%; background: white; transition: .2s; }
 .shutter:hover span { background: var(--orange); transform: scale(.9); }
 .scan-hint { margin: 0; text-align: center; color: #98a2b3; font-size: 10px; }
-.demo-mode-switch { margin-bottom: 9px; padding: 3px; border: 1px solid rgba(255,255,255,.12); border-radius: 14px; display: grid; grid-template-columns: 1fr 1fr; gap: 3px; background: rgba(255,255,255,.055); }
-.demo-mode-switch button { min-width: 0; min-height: 45px; padding: 6px 7px; border: 0; border-radius: 10px; display: grid; grid-template-columns: 22px 1fr; grid-template-rows: auto auto; align-items: center; column-gap: 6px; color: #aeb6c2; background: transparent; text-align: left; cursor: pointer; }
-.demo-mode-switch button > span { grid-row: 1 / 3; font-size: 16px; }
-.demo-mode-switch button strong, .demo-mode-switch button small { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-.demo-mode-switch button strong { font-size: 9px; }
-.demo-mode-switch button small { color: #7f8997; font-size: 7px; }
-.demo-mode-switch button.selected { color: #fff; background: #f45c2a; box-shadow: 0 5px 14px rgba(244,92,42,.25); }
-.demo-mode-switch button.selected small { color: rgba(255,255,255,.78); }
-.demo-mode-switch button:last-child.selected { background: #167a55; box-shadow: 0 5px 14px rgba(22,122,85,.25); }
-.demo-mode-status { margin: 0 3px 9px; display: flex; align-items: center; gap: 6px; color: #9ea7b4; font-size: 8px; line-height: 1.35; }
-.demo-mode-status i { flex: none; width: 6px; height: 6px; border-radius: 50%; background: #f45c2a; box-shadow: 0 0 0 3px rgba(244,92,42,.15); }
-.demo-mode-status.live i { background: #34d399; box-shadow: 0 0 0 3px rgba(52,211,153,.15); }
 .gallery-button:disabled { opacity: .22; cursor: not-allowed; }
 .flow-mode-badge { width: fit-content; margin: 0 0 9px; padding: 5px 8px; border-radius: 999px; display: block; color: #b74419; background: #ffede5; font-size: 8px; font-weight: 900; }
 .flow-mode-badge.live { color: #087443; background: #dcfce7; }
