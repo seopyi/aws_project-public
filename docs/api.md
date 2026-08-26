@@ -2,7 +2,7 @@
 
 | Method | Path | 용도 |
 |---|---|---|
-| `POST` | `/api/scan` | multipart `mode=fixture|live`; live는 Bedrock으로 메뉴명·가격·사진에 보이는 매장 단서만 추출하고 음식 설명 DB를 재사용하며 `observationId`를 반환. 정확한 성분 자료 연결 전 `ingredients`는 비어 있음 |
+| `POST` | `/api/scan` | multipart 메뉴판 `image` 필수. 항상 Bedrock live로 메뉴명·가격·사진에 보이는 매장 단서만 추출하고 음식 설명 DB를 재사용하며 `observationId`를 반환. 정확한 성분 자료 연결 전 `ingredients`는 비어 있음 |
 | `POST` | `/api/scan-observations/{observationId}/place-candidate` | 동의받은 현재 좌표로 150m 안 카카오 음식점을 조회하고 사진 속 상호·전화번호·주소, 메뉴 조합 추론 업종, 카카오 업종, 거리를 점수화해 1순위 후보만 기록. 좌표는 저장하지 않음 |
 | `PATCH` | `/api/scan-observations/{observationId}/place` | 후보를 `confirm` 또는 `dismiss`. 한 번 처리한 촬영에는 다시 질문하지 않음 |
 | `GET` | `/api/menu/{storeId}` | 매장 메뉴와 최신 검증 상태 조회 |
@@ -39,7 +39,7 @@
 
 `/api/kfood/catalog`는 생성 JSON을 직접 검색하지 않고 PostgreSQL의 정규화 테이블을 조회한다. DB 연결이나 seed가 없으면 JSON으로 폴백하지 않고 `DATABASE_NOT_CONFIGURED` 또는 `DATABASE_UNAVAILABLE` 503을 반환한다.
 
-`fixture`와 `live`는 요청 단위의 강제 모드다. `live`에서 외부 키가 없거나 호출이 실패하면 fixture로 대체하지 않고 각 소스의 `healthy: false`와 오류 메시지를 반환한다.
+고객 `/api/scan`은 live 전용이며 `mode=fixture`를 실행 경로로 사용하지 않는다. 알레르겐 외부 소스의 내부 검사에서는 `fixture|live`를 구분하며, `live` 호출이 실패하면 fixture로 대체하지 않고 각 소스의 `healthy: false`와 오류 메시지를 반환한다.
 
 ## K-food 카탈로그
 

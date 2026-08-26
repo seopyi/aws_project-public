@@ -128,6 +128,17 @@ async function responseText(client: BedrockRuntimeClient, command: ConverseComma
   return result;
 }
 
+function bedrockClient(): BedrockRuntimeClient {
+  const bearerToken = process.env.AWS_BEARER_TOKEN_BEDROCK?.trim();
+  return new BedrockRuntimeClient({
+    region: process.env.AWS_REGION ?? "ap-northeast-2",
+    ...(bearerToken ? {
+      token: { token: bearerToken },
+      authSchemePreference: ["httpBearerAuth"],
+    } : {}),
+  });
+}
+
 async function extractMenuDocument(client: BedrockRuntimeClient, file: File): Promise<ExtractedMenuDocument> {
   const bytes = new Uint8Array(await file.arrayBuffer());
   const result = await responseText(client, new ConverseCommand({
@@ -137,7 +148,7 @@ async function extractMenuDocument(client: BedrockRuntimeClient, file: File): Pr
       role: "user",
       content: [
         { image: { format: imageFormat(file.type), source: { bytes } } },
-        { text: "이 한국 음식점 메뉴판에서 실제로 보이는 매장 단서와 메뉴명·가격·분류만 읽어 JSON으로 반환하세요. 상호·전화번호·주소는 이미지에 글자가 명확히 보일 때만 적고 추측하지 마세요. 보이지 않으면 빈 문자열로 두세요. 설명이나 일반 재료를 만들지 마세요. 스키마: {\"restaurant\":{\"nameText\":\"보이는 상호\",\"phoneText\":\"보이는 전화번호\",\"addressText\":\"보이는 주소\"},\"menus\":[{\"name\":\"한글 메뉴명\",\"price\":9000,\"category\":\"분류\"}]}" },
+        { text: "이 한국 음식점 메뉴판을 OCR 전사하듯 읽고, 실제로 보이는 매장 단서와 메뉴명·가격·분류만 JSON으로 반환하세요. 한글을 자연스러운 단어로 추측하거나 교정하지 말고 이미지의 각 글자를 그대로 옮기세요. 응답 전 상호·메뉴명의 모든 음절과 가격 숫자를 이미지에 한 번 더 대조하세요. 글자가 불명확한 메뉴는 추측해 포함하지 마세요. 상호·전화번호·주소도 이미지에 명확히 보일 때만 적고, 보이지 않으면 빈 문자열로 두세요. 설명이나 일반 재료를 만들지 마세요. JSON 외의 문장은 쓰지 마세요. 스키마: {\"restaurant\":{\"nameText\":\"보이는 상호\",\"phoneText\":\"보이는 전화번호\",\"addressText\":\"보이는 주소\"},\"menus\":[{\"name\":\"이미지와 글자 단위로 같은 한글 메뉴명\",\"price\":9000,\"category\":\"이미지에 보이는 분류\"}]}" },
       ],
     }],
   }));
@@ -226,9 +237,9 @@ export async function analyzeMenu(file: File | undefined, requestedMode: DataMod
     };
   }
   if (!file || file.size === 0) throw new Error("메뉴판 이미지를 첨부해 주세요.");
-  if (!process.env.BEDROCK_MODEL_ID?.trim()) throw new Error("실사용 데모에는 BEDROCK_MODEL_ID 설정이 필요합니다.");
+  if (!process.env.BEDROCK_MODEL_ID?.trim()) throw new Error("메뉴판 분석에는 BEDROCK_MODEL_ID 설정이 필요합니다.");
 
-  const client = new BedrockRuntimeClient({ region: process.env.AWS_REGION ?? "ap-northeast-2" });
+  const client = bedrockClient();
   const extracted = await extractMenuDocument(client, file);
   const identities = extracted.menus;
   const existing = await getDishKnowledge(identities.map((menu) => menu.name));
