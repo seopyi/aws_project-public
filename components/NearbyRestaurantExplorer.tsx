@@ -112,10 +112,16 @@ function restaurantBasis(recommendation: RestaurantRecommendation): RestaurantBa
 
 function RiskLegend() {
   const { t } = useI18n();
-  return <div className="risk-legend" aria-label={t("nearby.pinLegend")}>
-    {(Object.keys(RISK_LEVEL_META) as (keyof typeof RISK_LEVEL_META)[]).map((level) => <span className={level} key={level}><i>{RISK_LEVEL_META[level].icon}</i>{t(riskLabelKeys[level])}</span>)}
+  return <aside className="risk-legend" aria-label={t("nearby.pinLegend")}>
+    <strong className="risk-legend-title">{t("nearby.pinLegend")}</strong>
+    <div className="risk-legend-items">
+      {(Object.keys(RISK_LEVEL_META) as (keyof typeof RISK_LEVEL_META)[]).map((level) => <span className={level} title={t(riskHelperKeys[level])} key={level}>
+        <i aria-hidden="true">{RISK_LEVEL_META[level].icon}</i>
+        <b>{t(riskLabelKeys[level])}</b>
+      </span>)}
+    </div>
     <small>{t("nearby.legendHelp")}</small>
-  </div>;
+  </aside>;
 }
 
 function EvidenceGuide() {

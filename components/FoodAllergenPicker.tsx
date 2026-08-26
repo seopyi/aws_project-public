@@ -1,6 +1,6 @@
 "use client";
 
-import { Dispatch, SetStateAction, useEffect, useMemo, useState } from "react";
+import { Dispatch, SetStateAction, useEffect, useMemo, useRef, useState } from "react";
 import { useI18n } from "@/components/I18nProvider";
 import { FOOD_ALLERGEN_GROUPS, MAJOR_FOOD_SUBGROUPS, MAJOR_FOOD_SUBGROUP_BY_ALLERGEN } from "@/data/food-allergen-source-definitions";
 import { ALLERGEN_TAXONOMY } from "@/data/allergens";
@@ -26,13 +26,18 @@ type FoodAllergenOption = {
 type FoodCatalogSummary = { sourceRows: number; sources: number };
 
 export function FoodAllergenPicker({ profile, setProfile }: Props) {
-  const { t, number } = useI18n();
+  const { t } = useI18n();
   const [sources, setSources] = useState<FoodAllergenOption[]>([]);
   const [catalog, setCatalog] = useState<FoodCatalogSummary | null>(null);
   const [group, setGroup] = useState<PickerGroup | null>(null);
   const [majorSubgroup, setMajorSubgroup] = useState<MajorFoodSubgroupId | null>(null);
   const [query, setQuery] = useState("");
   const [loading, setLoading] = useState(true);
+  const groupTabs = useRef<HTMLDivElement>(null);
+
+  function scrollGroups(direction: -1 | 1) {
+    groupTabs.current?.scrollBy({ left: direction * 236, behavior: "smooth" });
+  }
 
   useEffect(() => {
     let active = true;
@@ -159,9 +164,22 @@ export function FoodAllergenPicker({ profile, setProfile }: Props) {
     {!normalizedQuery && <div className="food-group-accordion" aria-label={t("allergen.groupsAria")}>
       <p className="food-group-scroll-hint"><span aria-hidden="true">↔</span>{t("allergen.scrollHint")}</p>
       <div className="food-group-strip">
-        <div className="food-group-tabs">
+        <div
+          className="food-group-tabs"
+          ref={groupTabs}
+          tabIndex={0}
+          onKeyDown={(event) => {
+            if (event.key === "ArrowLeft") { event.preventDefault(); scrollGroups(-1); }
+            if (event.key === "ArrowRight") { event.preventDefault(); scrollGroups(1); }
+          }}
+          onWheel={(event) => {
+            if (Math.abs(event.deltaY) <= Math.abs(event.deltaX)) return;
+            event.currentTarget.scrollLeft += event.deltaY;
+          }}
+        >
           {pickerGroups.map((item) => <button type="button" aria-expanded={group === item.id} aria-controls={`food-group-panel-${item.id}`} className={group === item.id ? "selected" : ""} key={item.id} onClick={() => toggleGroup(item.id)}><span>{item.icon}</span><strong>{item.label}</strong><small>{item.description}</small><b className="group-expand-indicator" aria-hidden="true">{group === item.id ? "⌃" : "⌄"}</b></button>)}
         </div>
+        <button className="food-group-next" type="button" aria-label={t("allergen.scrollHint")} onClick={() => scrollGroups(1)}>›</button>
       </div>
       {group && <section className="food-group-inline-panel" id={`food-group-panel-${group}`}>
         {group === "official" && <div className="major-food-subgroups" role="tablist" aria-label={t("allergen.majorGroupsAria")}>
@@ -171,6 +189,5 @@ export function FoodAllergenPicker({ profile, setProfile }: Props) {
       </section>}
     </div>}
     {(normalizedQuery || group === null) && renderPickerResults()}
-    <div className="food-catalog-note">{t("allergen.catalog", { rows: catalog ? number(catalog.sourceRows) : "-", count: catalog?.sources ?? "-" })}</div>
   </fieldset>;
 }

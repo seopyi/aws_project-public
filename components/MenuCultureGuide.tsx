@@ -1,6 +1,6 @@
 "use client";
 
-import { comparisonRegionForLanguage, localized, menuComparison, menuCultureGuide, menuSourceLabel } from "@/lib/menu-experience";
+import { comparisonRegionForLanguage, localized, menuComparison, menuCultureGuide } from "@/lib/menu-experience";
 import { useI18n } from "@/components/I18nProvider";
 import type { FoodReferenceRegion, MenuItem, Profile } from "@/lib/types";
 import type { TranslationKey } from "@/lib/i18n";
@@ -19,7 +19,6 @@ export function MenuCultureGuide({ menu, language }: { menu: MenuItem; language:
   return <section className="culture-guide" aria-labelledby="culture-guide-title">
     <div className="culture-guide-heading">
       <div><span aria-hidden="true">🥢</span><div><h3 id="culture-guide-title">{t("culture.title")}</h3><p>{t("culture.lead")}</p></div></div>
-      <small>{menuSourceLabel(menu)}</small>
     </div>
     <div className="culture-sensory-grid">
       <article><span>👅</span><small>{t("culture.taste")}</small><strong>{localized(guide.taste, language)}</strong></article>

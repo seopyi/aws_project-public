@@ -7,7 +7,6 @@ import type { TranslationKey } from "@/lib/i18n";
 import type { Diet, Profile } from "@/lib/types";
 
 const dietOptions: { id: Diet; labelKey: TranslationKey; icon: string }[] = [
-  { id: "halal", labelKey: "profile.diet.halal", icon: "☾" },
   { id: "vegetarian", labelKey: "profile.diet.vegetarian", icon: "🥬" },
   { id: "vegan", labelKey: "profile.diet.vegan", icon: "🌱" },
   { id: "no-pork", labelKey: "profile.diet.noPork", icon: "🚫" },

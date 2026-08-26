@@ -46,7 +46,7 @@ test("menu analysis has its own tab while conditions and device settings share M
   assert.match(customerApp, /step === "home"/);
   assert.match(customerApp, /step === "scan"/);
   assert.match(customerApp, /className="analysis-menu-preview"/);
-  assert.match(customerApp, /className="settings-card-heading"/);
+  assert.match(customerApp, /className="settings-entry"/);
   assert.match(customerApp, /const cameraInput = useRef<HTMLInputElement>\(null\)/);
   assert.match(customerApp, /accept="image\/\*" capture="environment" onChange=\{onCameraFile\}/);
   assert.match(customerApp, /onScan=\{\(\) => cameraInput\.current\?\.click\(\)\}/);

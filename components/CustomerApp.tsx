@@ -22,11 +22,9 @@ import { MENU_ANALYSIS_STORAGE_KEY, readStoredMenuAnalysis, serializeStoredMenuA
 import { DEFAULT_TRIP_DAYS, LEGACY_PROFILE_STORAGE_KEY, PROFILE_SESSION_STORAGE_KEY, PROFILE_STORAGE_KEY, TRIP_DAY_OPTIONS, normalizeTripDays, readStoredProfile, serializeStoredProfile } from "@/lib/profile-storage";
 import { summarizeProfileConditions } from "@/lib/profile-condition-summary";
 import { compactMenuReason } from "@/lib/menu-verdict-display";
-import { menuSourceLabel } from "@/lib/menu-experience";
 import type { Diet, JudgedMenu, MenuItem, Profile, Question, ScanObservation, ScanPlaceReference, Verdict } from "@/lib/types";
 
 const dietOptions: { id: Diet; labelKey: TranslationKey; icon: string }[] = [
-  { id: "halal", labelKey: "profile.diet.halal", icon: "☾" },
   { id: "vegetarian", labelKey: "profile.diet.vegetarian", icon: "🥬" },
   { id: "vegan", labelKey: "profile.diet.vegan", icon: "🌱" },
   { id: "no-pork", labelKey: "profile.diet.noPork", icon: "🚫" },
@@ -35,7 +33,7 @@ const dietOptions: { id: Diet; labelKey: TranslationKey; icon: string }[] = [
 
 const verdictMeta: Record<Verdict, { labelKey: TranslationKey; icon: string; helperKey: TranslationKey }> = {
   safe: { labelKey: "results.safe.label", icon: "✓", helperKey: "results.safe.helper" },
-  ask: { labelKey: "results.ask.label", icon: "?", helperKey: "results.ask.helper" },
+  ask: { labelKey: "results.ask.label", icon: "△", helperKey: "results.ask.helper" },
   avoid: { labelKey: "results.avoid.label", icon: "!", helperKey: "results.avoid.helper" },
 };
 
@@ -91,6 +89,7 @@ export default function CustomerApp() {
   const [confirmedScanPlace, setConfirmedScanPlace] = useState<ScanPlaceReference | null>(null);
   const [placeLinkLoading, setPlaceLinkLoading] = useState(false);
   const [quickProfileOpen, setQuickProfileOpen] = useState(false);
+  const [profileSettingsOpen, setProfileSettingsOpen] = useState(false);
   const [nearbyProfileRevision, setNearbyProfileRevision] = useState(0);
   const profileStorageReady = useRef(false);
   const lastStoredProfile = useRef(`session:${JSON.stringify(initialProfile)}`);
@@ -476,6 +475,7 @@ export default function CustomerApp() {
       className={profile.accessibilityMode ? "app-shell accessibility" : "app-shell"}
       data-theme="day"
       data-screen={step}
+      data-language={profile.language}
     >
       <AppHeader language={profile.language} onLanguageChange={(language) => setProfile((current) => ({ ...current, language }))} />
       <main className={step === "nearby" ? "map-step" : undefined}>
@@ -494,7 +494,7 @@ export default function CustomerApp() {
               <span className="home-pixel-mascot" aria-hidden="true">
                 <img src="/pixel-tiger-guide.png" alt="" data-pixel />
               </span>
-              <button className="home-pixel-callout" type="button" onClick={() => setStep("scan")}>{t("nav.scan")}</button>
+              <button className="home-pixel-callout" type="button" onClick={() => setStep(shownMenus.length > 0 ? "results" : "scan")}>{t("nav.scan")}</button>
             </header>
 
             <Card className="home-start-card">
@@ -526,23 +526,33 @@ export default function CustomerApp() {
           </section>
         )}
 
-        {step === "profile" && (
+        {step === "profile" && !profileSettingsOpen && (
           <section className="profile-layout">
             <div className="profile-intro">
-              <span className="round-icon">🧭</span>
-              <span className="flow-mode-badge live">{t("profile.liveFlow")}</span>
               <div className="eyebrow">PERSONAL FOOD GUIDE</div>
               <h1>{t("profile.title")}</h1>
               <p>{t("profile.lead")}</p>
               <div className="promise"><strong>{t("profile.principle.title")}</strong><span>{t("profile.principle.body")}</span></div>
             </div>
+            <button className="settings-entry" type="button" onClick={() => { setProfileSettingsOpen(true); window.scrollTo({ top: 0, behavior: "instant" }); }}>
+              <span><strong>⚙ {t("profile.deviceSettings")}</strong></span>
+              <b aria-hidden="true">›</b>
+            </button>
             <Card className="profile-card">
               <FoodAllergenPicker profile={profile} setProfile={setProfile} />
               <fieldset><legend>{t("profile.diet")} <small>Diet</small></legend><div className="choice-grid diets">{dietOptions.map((option) => <button type="button" aria-pressed={profile.diets.includes(option.id)} className={profile.diets.includes(option.id) ? "selected" : ""} key={option.id} onClick={() => setProfile({ ...profile, diets: toggleValue(profile.diets, option.id) })}><span>{option.icon}</span>{t(option.labelKey)}</button>)}</div></fieldset>
               <div className="button-row"><Button variant="ghost" type="button" onClick={() => setStep(menus.length > 0 ? "scan" : "home")}>{t("common.back")}</Button><Button type="button" onClick={() => { if (menus.length > 0) { void showResults(); } else { setStep("home"); setNotice(t("profile.saved")); } }} disabled={loading}>{loading ? t("profile.saving") : menus.length > 0 ? t("profile.saveAndResults") : t("common.save")}</Button></div>
             </Card>
+          </section>
+        )}
+
+        {step === "profile" && profileSettingsOpen && (
+          <section className="profile-layout device-settings-screen">
+            <header className="device-settings-header">
+              <button type="button" aria-label={t("common.back")} onClick={() => { setProfileSettingsOpen(false); window.scrollTo({ top: 0, behavior: "instant" }); }}>‹</button>
+              <div><div className="eyebrow">DEVICE & PRIVACY</div><h1>{t("profile.deviceSettings")}</h1><p>{t("profile.deviceSettingsHelp")}</p></div>
+            </header>
             <Card className="profile-card settings-card">
-              <div className="settings-card-heading"><span className="round-icon"><EatSafeIcon name="settings"/></span><div><div className="eyebrow">DEVICE & PRIVACY</div><h2>{t("profile.deviceSettings")}</h2><p>{t("profile.deviceSettingsHelp")}</p></div></div>
               <section className="profile-settings-footer" aria-label={t("profile.deviceSettings")}>
                 <label className="compact-setting"><span><strong>{t("profile.remember")}</strong><small>{rememberProfile ? profileExpiresAt ? t("profile.until", { date: formatDateTime(profile.language, profileExpiresAt) }) : t("profile.forDays", { count: tripDays }) : t("profile.thisTab")}</small></span><input type="checkbox" checked={rememberProfile} onChange={(event) => setRememberProfile(event.target.checked)} /></label>
                 <label className={`compact-setting compact-trip ${rememberProfile ? "" : "disabled"}`}><span><strong>{t("profile.trip")}</strong><small>{t("profile.maxDays")}</small></span><select value={tripDays} disabled={!rememberProfile} onChange={(event) => setProfile((current) => ({ ...current, tripDays: Number(event.target.value) }))}>{TRIP_DAY_OPTIONS.map((days) => <option value={days} key={days}>{t("common.days", { count: days })}</option>)}</select></label>
@@ -579,7 +589,7 @@ export default function CustomerApp() {
                 return <article className={`menu-card ${menu.verdict}`} key={menu.id}>
                   <button className="menu-main" type="button" onClick={() => setSelected(menu)}>
                     <span className="food-art" aria-hidden="true"><FoodPixelSprite food={menu} size="md"/></span>
-                    <span className="menu-copy"><span className="menu-verdict-row"><StatusBadge status={verdictStatus[menu.verdict]} label={t(meta.labelKey)} icon={meta.icon}/>{compactReason && <small>{compactReason}</small>}</span><strong>{menu.name}<small>{menu.nameEn}</small></strong><span className="description">{menu.description}</span><span className="menu-source-badge">{menu.provenance?.source === "ai-menu-scan" ? "📷" : "◫"} {menuSourceLabel(menu)}</span>{menu.dishKnowledge && <span className={`dish-knowledge-badge ${menu.dishKnowledge.reused ? "reused" : "created"}`}>{menu.dishKnowledge.reused ? t("scan.knowledge.reused") : t(menu.dishKnowledge.localizationStatus === "official" ? "scan.knowledge.official" : "scan.knowledge.created")}</span>}<span className="tags">{menu.ingredients.slice(0, 3).map((item) => <AllergenChip key={item.name} name={item.name}/>)}</span></span>
+                    <span className="menu-copy"><span className="menu-verdict-row"><StatusBadge status={verdictStatus[menu.verdict]} label={t(meta.labelKey)} icon={meta.icon}/>{compactReason && <small>{compactReason}</small>}</span><strong>{menu.name}<small>{menu.nameEn}</small></strong><span className="description">{menu.description}</span><span className="tags">{menu.ingredients.slice(0, 3).map((item) => <AllergenChip key={item.name} name={item.name}/>)}</span></span>
                     <span className="price">{formatCurrency(profile.language, menu.price)}<i>{t("results.details")}</i></span>
                   </button>
                   <div className={`menu-action-row ${menu.verdict === "ask" ? "two" : ""}`}><button className="staff-show-button" type="button" onClick={() => setStaffMenu(menu)}>💬 {t("results.showStaff")}</button>{menu.verdict === "ask" && <button className="ask-button" type="button" onClick={() => askRestaurant(menu)} disabled={loading}>{t("results.requestStore")} <span>{t("results.demo")}</span></button>}</div>
@@ -599,7 +609,7 @@ export default function CustomerApp() {
         onHome={() => setStep("home")}
         onNearby={() => setStep("nearby")}
         onScan={() => cameraInput.current?.click()}
-        onAnalysis={() => setStep("scan")}
+        onAnalysis={() => setStep(shownMenus.length > 0 ? "results" : "scan")}
         onProfile={() => setStep("profile")}
       />
 
@@ -609,9 +619,9 @@ export default function CustomerApp() {
         <section className="detail-modal" role="dialog" aria-modal="true" aria-labelledby="detail-title" onMouseDown={(event) => event.stopPropagation()}>
           <button className="modal-close" type="button" onClick={() => setSelected(null)} aria-label={t("results.detailClose")}>×</button>
           <div className="detail-hero"><span><FoodPixelSprite food={selected} size="lg"/></span><div><div className={`verdict-pill ${selected.verdict}`}>{verdictMeta[selected.verdict].icon} {t(verdictMeta[selected.verdict].labelKey)}</div><h2 id="detail-title">{selected.name}<small>{selected.nameEn}</small></h2><strong>{formatCurrency(profile.language, selected.price)}</strong></div></div>
+          <section className="menu-description-card" aria-label={t("results.menuDescription")}><strong>{t("results.menuDescription")}</strong><p>{selected.description}</p></section>
           <AllergenEvidencePanel menu={selected} profile={profile} dataMode={activeDataMode}/>
           {selected.verifiedAt ? <div className="verified-box">✓ {t("results.verified", { name: selected.verifiedBy ?? "", date: formatDate(profile.language, selected.verifiedAt) })}<small>{t("results.verifiedHelp")}</small></div> : <div className="unverified-box">△ {t("results.unverified")}</div>}
-          <p>{selected.description}</p>
           <MenuCultureGuide menu={selected} language={profile.language}/>
           <h3>{t("results.ingredients")}</h3>
           <div className="ingredient-list">{selected.ingredients.map((ingredient) => <span key={ingredient.name}>{ingredient.name}<small>{ingredient.nameEn}</small></span>)}</div>
