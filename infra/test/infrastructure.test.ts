@@ -200,6 +200,8 @@ test("CI/CD 스택은 특정 GitHub 저장소 main 브랜치만 신뢰한다", (
   assert.match(rendered, /repo:seopyi\/aws_project:ref:refs\/heads\/main/);
   assert.match(rendered, /token\.actions\.githubusercontent\.com:aud/);
   assert.match(rendered, /cdk-hnb659fds-/);
+  assert.match(rendered, /secretsmanager:GetSecretValue/);
+  assert.match(rendered, /secret:ExternalApiKeys\*/);
 });
 
 test("저비용 MVP 스택은 단일 EC2와 로컬 PostgreSQL만 상시 실행한다", () => {

@@ -86,9 +86,6 @@ jobs:
       AWS_REGION: ${{ vars.AWS_REGION || 'ap-northeast-2' }}
       BEDROCK_MODEL_ID: ${{ vars.BEDROCK_MODEL_ID || 'global.amazon.nova-2-lite-v1:0' }}
       GITHUB_OIDC_PROVIDER_ARN: ${{ vars.GITHUB_OIDC_PROVIDER_ARN }}
-      # 로컬 배포와 값이 어긋나면 CloudFront와 Nginx가 서로 다른 값을 갖게 된다.
-      # scripts/deploy-aws-mvp.ps1이 .env에 만든 값과 같은 값을 저장소 시크릿에 넣어야 한다.
-      ORIGIN_VERIFY_SECRET: ${{ secrets.ORIGIN_VERIFY_SECRET }}
       ALARM_EMAIL: ${{ vars.ALARM_EMAIL }}
     steps:
       - name: Checkout
@@ -107,8 +104,23 @@ jobs:
       - name: Authenticate to AWS with GitHub OIDC
         uses: aws-actions/configure-aws-credentials@v6
         with:
-          role-to-assume: ${{ vars.AWS_ROLE_ARN }}
+          role-to-assume: ${{ vars.AWS_ROLE_ARN || 'arn:aws:iam::416604074357:role/EatSafeGitHubDeployRole' }}
           aws-region: ${{ env.AWS_REGION }}
+
+      - name: Load deployment secret from AWS
+        shell: bash
+        run: |
+          secret_name="$(aws cloudformation describe-stacks \
+            --stack-name EatSafeMvpStack \
+            --query "Stacks[0].Outputs[?OutputKey=='ExternalApiSecretName'].OutputValue | [0]" \
+            --output text)"
+          secret_json="$(aws secretsmanager get-secret-value \
+            --secret-id "${secret_name}" \
+            --query SecretString \
+            --output text)"
+          origin_verify_secret="$(jq -er '.ORIGIN_VERIFY_SECRET' <<<"${secret_json}")"
+          echo "::add-mask::${origin_verify_secret}"
+          echo "ORIGIN_VERIFY_SECRET=${origin_verify_secret}" >> "${GITHUB_ENV}"
 
       - name: Deploy CDK stacks
         working-directory: infra

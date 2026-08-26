@@ -42,6 +42,13 @@ export class EatSafeCicdStack extends Stack {
       actions: ["ssm:GetParameter", "cloudformation:DescribeStacks", "ecr:GetAuthorizationToken"],
       resources: ["*"],
     }));
+    deployRole.addToPolicy(new iam.PolicyStatement({
+      sid: "ReadDeploymentSecret",
+      actions: ["secretsmanager:GetSecretValue"],
+      resources: [
+        `arn:${this.partition}:secretsmanager:${this.region}:${this.account}:secret:ExternalApiKeys*`,
+      ],
+    }));
 
     new CfnOutput(this, "GitHubDeployRoleArn", {
       value: deployRole.roleArn,

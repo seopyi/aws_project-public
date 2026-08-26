@@ -105,7 +105,8 @@ function Sync-ExternalSecrets {
         "KAKAO_REST_API_KEY",
         "KAKAO_JAVASCRIPT_KEY",
         "CLOVA_OCR_INVOKE_URL",
-        "CLOVA_OCR_SECRET"
+        "CLOVA_OCR_SECRET",
+        "ORIGIN_VERIFY_SECRET"
     )
     $parsedValues = @{}
     foreach ($line in Get-Content -LiteralPath $environmentFile) {
@@ -283,7 +284,6 @@ if ($ConfigureGitHubVariables) {
     Invoke-Checked "gh" @("variable", "set", "AWS_ROLE_ARN", "--repo", $GitHubRepository, "--body", $roleArn)
     Invoke-Checked "gh" @("variable", "set", "AWS_REGION", "--repo", $GitHubRepository, "--body", $Region)
     Invoke-Checked "gh" @("variable", "set", "BEDROCK_MODEL_ID", "--repo", $GitHubRepository, "--body", $BedrockModelId)
-    Invoke-Checked "gh" @("secret", "set", "ORIGIN_VERIFY_SECRET", "--repo", $GitHubRepository, "--body", $originVerifySecret)
 }
 
 Write-Host ""
