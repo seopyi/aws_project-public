@@ -435,7 +435,7 @@ export function NearbyRestaurantExplorer({ profile, locationSharingAllowed, onAl
         onPointerMove={moveListSheetDrag}
         onPointerUp={finishListSheetDrag}
         onPointerCancel={cancelListSheetDrag}
-      ><span/><i aria-hidden="true">{listSheetSnap === "expanded" ? "⌄" : "⌃"}</i></button>
+      ><span/></button>
       <div className="nearby-control-card">
         <div className="active-allergy-row">
           <div><small>{t("nearby.activeAllergies")}</small>{allergyLabels.length ? allergyLabels.map((label) => <span key={label}>{label}</span>) : <span className="empty">{t("common.notSelected")}</span>}</div>
