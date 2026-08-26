@@ -76,9 +76,9 @@ export async function lookupC002(terms: string[], modeOverride?: DataModeOverrid
   if (!key) return {
     rows: [],
     status: {
-      id: "mfds-c002", name: "식약처 C002 (보조)", configured: stored.available, reachable: stored.available, healthy: stored.available,
+      id: "mfds-c002", name: "식약처 C002 (보조)", configured: stored.available, reachable: stored.available, healthy: false,
       mode: "live", message: stored.available
-        ? "PostgreSQL C002 스냅샷에 일치 제품이 없고 API 키도 없습니다."
+        ? "PostgreSQL C002 스냅샷에 일치 제품이 없고 MFDS_API_KEY도 없습니다."
         : "실사용 데모: MFDS_API_KEY가 설정되지 않았습니다.",
       recordCount: 0, checkedAt,
     },

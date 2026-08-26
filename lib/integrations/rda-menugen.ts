@@ -253,9 +253,9 @@ export async function lookupMenuGen(dishName: string, modeOverride?: DataModeOve
   if (!key) return {
     dishes: [],
     status: {
-      id: "rda-menugen", name: "농진청 메뉴젠", configured: stored.available, reachable: stored.available, healthy: stored.available,
+      id: "rda-menugen", name: "농진청 메뉴젠", configured: stored.available, reachable: stored.available, healthy: false,
       mode: "live", message: stored.available
-        ? "PostgreSQL 메뉴젠 스냅샷에 일치 음식이 없고 API 키도 없습니다."
+        ? "PostgreSQL 메뉴젠 스냅샷에 일치 음식이 없고 RDA_MENUGEN_API_KEY도 없습니다."
         : "실사용 데모: RDA_MENUGEN_API_KEY가 설정되지 않았습니다.",
       recordCount: 0, checkedAt,
     },

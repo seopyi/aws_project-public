@@ -62,5 +62,5 @@ test("scan 모드는 fixture와 live를 요청 단위로 강제한다", {
   assert.equal(fixture.scanner, "fixture");
   assert.ok(fixture.menus.length > 0);
   assert.equal(fixture.menus.some((menu) => menu.id.startsWith("scan-")), false);
-  await assert.rejects(() => analyzeMenu(undefined, "live"), /이미지를 첨부/);
+  await assert.rejects(() => analyzeMenu(undefined, "live"), /SCAN_IMAGE_REQUIRED/);
 });
