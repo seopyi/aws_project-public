@@ -52,6 +52,7 @@ const cicd = new EatSafeCicdStack(app, "EatSafeCicdStack", {
   env,
   githubRepository,
   githubBranch,
+  githubEnvironment: environmentName,
   githubOidcProviderArn,
   description: "GitHub Actions OIDC role for EatSafe Korea CDK deployments",
 });

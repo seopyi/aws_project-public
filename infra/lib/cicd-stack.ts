@@ -5,6 +5,7 @@ import type { Construct } from "constructs";
 export interface EatSafeCicdStackProps extends StackProps {
   githubRepository: string;
   githubBranch: string;
+  githubEnvironment?: string;
   githubOidcProviderArn?: string;
 }
 
@@ -19,7 +20,12 @@ export class EatSafeCicdStack extends Stack {
           clientIds: ["sts.amazonaws.com"],
         });
 
-    const subject = `repo:${props.githubRepository}:ref:refs/heads/${props.githubBranch}`;
+    // 잡이 `environment:`를 선언하면 GitHub은 sub 클레임을 브랜치가 아니라 환경 이름으로 발급한다.
+    // 배포 잡과 그 밖의 잡이 같은 역할을 쓰므로 두 형태를 모두 신뢰한다.
+    const subjects = [`repo:${props.githubRepository}:ref:refs/heads/${props.githubBranch}`];
+    if (props.githubEnvironment) {
+      subjects.push(`repo:${props.githubRepository}:environment:${props.githubEnvironment}`);
+    }
     const deployRole = new iam.Role(this, "GitHubDeployRole", {
       roleName: "EatSafeGitHubDeployRole",
       description: `CDK deploy role for ${props.githubRepository} ${props.githubBranch}`,
@@ -27,7 +33,7 @@ export class EatSafeCicdStack extends Stack {
       assumedBy: new iam.WebIdentityPrincipal(provider.openIdConnectProviderArn, {
         StringEquals: {
           "token.actions.githubusercontent.com:aud": "sts.amazonaws.com",
-          "token.actions.githubusercontent.com:sub": subject,
+          "token.actions.githubusercontent.com:sub": subjects,
         },
       }),
     });
@@ -54,6 +60,6 @@ export class EatSafeCicdStack extends Stack {
       value: deployRole.roleArn,
       description: "Set this value as the GitHub Actions repository variable AWS_ROLE_ARN",
     });
-    new CfnOutput(this, "GitHubSubject", { value: subject });
+    new CfnOutput(this, "GitHubSubject", { value: subjects.join(", ") });
   }
 }
