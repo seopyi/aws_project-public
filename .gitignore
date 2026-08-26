@@ -8,3 +8,7 @@ tmp/
 npm-debug.log*
 *.tsbuildinfo
 infra/cdk.out/
+
+# Repository documentation is maintained separately for the deployment copy.
+docs/
+*.md
