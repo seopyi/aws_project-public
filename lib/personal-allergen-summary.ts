@@ -65,7 +65,7 @@ export function summarizePersonalAllergenRisk(
   if (menu.verdict === "ask") {
     return {
       tone: "ask",
-      icon: "?",
+      icon: "△",
       title: configured ? "내 알레르기 충돌은 없지만 확인이 필요해요" : "등록된 알레르기 경고는 없어요",
       description: configured
         ? "현재 근거에서는 겹치지 않지만, 선택한 세부 식품 정보 또는 매장 검증이 부족해요."

@@ -80,9 +80,12 @@ test("상호와 메뉴명이 정확히 맞을 때만 촬영 메뉴에 공개표�
   assert.equal(wrongBrand.provenance, undefined);
 });
 
-test("같은 브랜드의 메뉴 2개가 맞으면 상호가 없어도 브랜드를 추론한다", () => {
-  const menus = enrichMenusWithFranchiseDisclosure([scannedMenu("양념치킨"), scannedMenu("청양고추마요치킨")]);
-  assert.equal(menus.every((menu) => menu.provenance?.brandId === "hosigi-two-chickens"), true);
+test("공통 메뉴가 여러 개 겹쳐도 상호가 없으면 브랜드를 추론하지 않는다", () => {
+  const chickenMenus = enrichMenusWithFranchiseDisclosure([scannedMenu("양념치킨"), scannedMenu("청양고추마요치킨")]);
+  assert.equal(chickenMenus.every((menu) => menu.provenance === undefined), true);
+
+  const cafeMenus = enrichMenusWithFranchiseDisclosure([scannedMenu("카푸치노"), scannedMenu("아메리카노")]);
+  assert.equal(cafeMenus.every((menu) => menu.provenance === undefined), true);
 });
 
 test("공개표 충돌은 회피하고 비충돌은 안전 보장이 아닌 조건상 후보로 판정한다", () => {

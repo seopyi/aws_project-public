@@ -34,9 +34,10 @@ test("공식 브랜드 자료도 현재 지점 판매 여부를 주장하지 않
   assert.match(evidence.limitationKo, /지점/);
 });
 
-test("공공 메뉴명과 카테고리 정보는 알레르겐 비교 근거가 아니다", () => {
+test("AI 추정 재료는 보수적 충돌 비교에만 쓰고 공공 메뉴명·카테고리는 쓰지 않는다", () => {
   assert.equal(evidenceAssessment("public-menu-only").capabilities.canCompareKnownConflicts, false);
-  assert.equal(evidenceAssessment("generic-dish-reference").capabilities.canCompareKnownConflicts, false);
+  assert.equal(evidenceAssessment("generic-dish-reference").capabilities.canCompareKnownConflicts, true);
+  assert.equal(evidenceAssessment("generic-dish-reference").capabilities.canSuggestCandidate, false);
   assert.equal(evidenceAssessment("category-only").capabilities.canCompareKnownConflicts, false);
 });
 

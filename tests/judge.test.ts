@@ -12,7 +12,7 @@ test("검증되지 않은 메뉴는 충돌이 없어도 safe가 아니다", () =
   assert.equal(judgeMenu(unverified, emptyProfile).verdict, "ask");
 });
 
-test("사진 OCR과 일반 음식 지식의 추정 재료는 알레르기 판정에 사용하지 않는다", () => {
+test("사진 OCR의 AI 추정 재료는 충돌 경고에 쓰되 안전 후보로 만들지 않는다", () => {
   const scanned: MenuItem = {
     id: "scan-ai-estimate", storeId: "scan:test", name: "해물파전", nameEn: "Seafood Pancake",
     price: 16000, category: "전", description: "", emoji: "🍽️", spiceLevel: 0, crossContact: [],
@@ -21,8 +21,10 @@ test("사진 OCR과 일반 음식 지식의 추정 재료는 알레르기 판정
   };
   const result = judgeMenu(scanned, { ...emptyProfile, allergies: ["shrimp"] });
   assert.equal(result.evidence.level, "generic-dish-reference");
-  assert.equal(result.evidence.capabilities.canCompareKnownConflicts, false);
-  assert.equal(result.verdict, "ask");
+  assert.equal(result.evidence.capabilities.canCompareKnownConflicts, true);
+  assert.equal(result.evidence.capabilities.canSuggestCandidate, false);
+  assert.equal(result.verdict, "avoid");
+  assert.ok(result.reasons.some((reason) => reason.includes("새우")));
 });
 
 test("검증된 메뉴이면서 프로필 충돌이 없을 때만 safe다", () => {

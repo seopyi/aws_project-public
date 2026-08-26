@@ -205,24 +205,12 @@ export function franchiseDisclosureForExactKakaoPlace(place: KakaoPlace): Franch
   return matched ? franchiseDisclosureForBrandId(matched.id) : undefined;
 }
 
-function inferBrandFromMenuCombination(menus: MenuItem[]): FranchiseCatalogBrand | undefined {
-  const observedNames = new Set(menus.map((menu) => normalizeDishName(menu.name)));
-  const ranked = FRANCHISE_ALLERGEN_CATALOG.brands
-    .map((brand) => ({
-      brand,
-      matches: brand.menus.filter((menu) => observedNames.has(normalizeDishName(menu.nameKo))).length,
-    }))
-    .sort((a, b) => b.matches - a.matches);
-  if (!ranked[0] || ranked[0].matches < 2 || ranked[0].matches === ranked[1]?.matches) return undefined;
-  return ranked[0].brand;
-}
-
-/** 상호 단서 또는 같은 브랜드의 메뉴 2개 이상이 정확 일치할 때만 공개표를 연결한다. */
+/** 메뉴판에서 상호가 명확히 식별된 경우에만 해당 브랜드 공개표를 연결한다. */
 export function enrichMenusWithFranchiseDisclosure(
   menus: MenuItem[],
   restaurantHints?: ScanRestaurantHints,
 ): MenuItem[] {
-  const brand = brandFromRestaurantHints(restaurantHints) ?? inferBrandFromMenuCombination(menus);
+  const brand = brandFromRestaurantHints(restaurantHints);
   if (!brand) return menus;
   const disclosureByName = new Map(brand.menus.map((menu) => [normalizeDishName(menu.nameKo), menu]));
   return menus.map((menu) => {

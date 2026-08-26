@@ -72,6 +72,9 @@ services:
       RUN_DB_SETUP: "false"
       SPEECH_MODE: ${SPEECH_MODE:-browser}
       AWS_REGION: ${AWS_REGION:-ap-northeast-2}
+      AWS_ACCESS_KEY_ID: ${AWS_ACCESS_KEY_ID:-}
+      AWS_SECRET_ACCESS_KEY: ${AWS_SECRET_ACCESS_KEY:-}
+      AWS_SESSION_TOKEN: ${AWS_SESSION_TOKEN:-}
       BEDROCK_MODEL_ID: ${BEDROCK_MODEL_ID:-global.amazon.nova-2-lite-v1:0}
       NEXT_PUBLIC_BASE_URL: ${NEXT_PUBLIC_BASE_URL:-http://localhost:3000}
       RDA_MENUGEN_ENDPOINT: ${RDA_MENUGEN_ENDPOINT:-https://apis.data.go.kr/1390803/AgriFood/FdFood1/getKoreanFoodFdFoodList1}

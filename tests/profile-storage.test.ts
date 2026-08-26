@@ -90,6 +90,19 @@ test("알 수 없는 중증도 값도 새 프로필에서 제거한다", () => {
   if (restored.status === "restored") assert.ok(!("severity" in restored.profile));
 });
 
+test("지원 범위에서 제외한 할랄 조건은 기존 저장 프로필에서도 제거한다", () => {
+  const now = Date.UTC(2026, 7, 19, 0, 0, 0);
+  const raw = JSON.stringify({
+    version: 2,
+    savedAt: now,
+    expiresAt: now + DAY_MS,
+    profile: { ...profile, diets: ["halal", "vegetarian"] },
+  });
+  const restored = readStoredProfile(raw, now);
+  assert.equal(restored.status, "restored");
+  if (restored.status === "restored") assert.deepEqual(restored.profile.diets, ["vegetarian"]);
+});
+
 test("잣 식품 선택을 저장하고 공식 분류도 복원한다", () => {
   const now = Date.UTC(2026, 7, 19, 0, 0, 0);
   const detailed: Profile = {

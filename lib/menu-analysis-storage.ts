@@ -1,9 +1,9 @@
 import type { JudgedMenu, MenuItem } from "@/lib/types";
 
-export const MENU_ANALYSIS_STORAGE_KEY = "eatsafe.menu-analysis.v1";
+export const MENU_ANALYSIS_STORAGE_KEY = "eatsafe.menu-analysis.v2";
 
 interface StoredMenuAnalysisEnvelope {
-  version: 1;
+  version: 2;
   savedAt: number;
   menus: MenuItem[];
   judged: JudgedMenu[];
@@ -49,7 +49,7 @@ function isJudgedMenu(value: unknown): value is JudgedMenu {
 }
 
 export function serializeStoredMenuAnalysis(menus: MenuItem[], judged: JudgedMenu[], savedAt = Date.now()): string {
-  const envelope: StoredMenuAnalysisEnvelope = { version: 1, savedAt, menus, judged };
+  const envelope: StoredMenuAnalysisEnvelope = { version: 2, savedAt, menus, judged };
   return JSON.stringify(envelope);
 }
 
@@ -58,7 +58,7 @@ export function readStoredMenuAnalysis(raw: string | null): StoredMenuAnalysisRe
   try {
     const parsed: unknown = JSON.parse(raw);
     if (!isRecord(parsed)
-      || parsed.version !== 1
+      || parsed.version !== 2
       || typeof parsed.savedAt !== "number"
       || !Number.isFinite(parsed.savedAt)
       || !Array.isArray(parsed.menus)

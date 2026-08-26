@@ -42,7 +42,8 @@ export type StoredProfileResult =
   | { status: "restored"; profile: Profile; savedAt: number; expiresAt: number };
 
 const allergenIds = new Set<Allergen>(ALLERGEN_TAXONOMY.map((item) => item.id));
-const dietIds = new Set<Diet>(["halal", "vegetarian", "vegan", "no-pork", "no-beef"]);
+// 할랄은 인증·도축·조리환경까지 확인해야 하므로 현재 재료 기반 판정 범위에서 제외한다.
+const dietIds = new Set<Diet>(["vegetarian", "vegan", "no-pork", "no-beef"]);
 
 function isRecord(value: unknown): value is Record<string, unknown> {
   return typeof value === "object" && value !== null;

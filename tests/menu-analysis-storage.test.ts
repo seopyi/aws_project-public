@@ -44,5 +44,5 @@ test("마지막 메뉴 분석 결과를 직렬화해 새로고침 뒤 복원한�
 test("저장값이 없거나 깨졌으면 메뉴 분석 결과로 사용하지 않는다", () => {
   assert.deepEqual(readStoredMenuAnalysis(null), { status: "empty" });
   assert.deepEqual(readStoredMenuAnalysis("{broken"), { status: "invalid" });
-  assert.deepEqual(readStoredMenuAnalysis(JSON.stringify({ version: 1, savedAt: Date.now(), menus: [{}], judged: [] })), { status: "invalid" });
+  assert.deepEqual(readStoredMenuAnalysis(JSON.stringify({ version: 2, savedAt: Date.now(), menus: [{}], judged: [] })), { status: "invalid" });
 });

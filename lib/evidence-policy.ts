@@ -58,10 +58,10 @@ const DEFINITIONS: Record<EvidenceLevel, EvidenceDefinition> = {
     },
   },
   "generic-dish-reference": {
-    labelKo: "성분 미확인",
-    limitationKo: "메뉴명과 가격만 확인했으며 일반 음식 지식은 이 매장의 재료·알레르기 판정에 사용하지 않아요.",
+    labelKo: "AI 추정 성분",
+    limitationKo: "메뉴명으로 추정한 일반적인 재료이며 실제 매장 레시피와 다를 수 있어요.",
     capabilities: {
-      canCompareKnownConflicts: false,
+      canCompareKnownConflicts: true,
       canSuggestCandidate: false,
       canClaimBranchAvailability: false,
       requiresStaffConfirmation: true,
