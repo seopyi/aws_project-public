@@ -20,12 +20,18 @@ export class EatSafeCicdStack extends Stack {
           clientIds: ["sts.amazonaws.com"],
         });
 
-    // 잡이 `environment:`를 선언하면 GitHub은 sub 클레임을 브랜치가 아니라 환경 이름으로 발급한다.
-    // 배포 잡과 그 밖의 잡이 같은 역할을 쓰므로 두 형태를 모두 신뢰한다.
-    const subjects = [`repo:${props.githubRepository}:ref:refs/heads/${props.githubBranch}`];
+    // sub 클레임은 두 축으로 달라진다.
+    // 1) 잡이 `environment:`를 선언하면 브랜치 대신 환경 이름이 담긴다.
+    // 2) 조직이 불변 ID 포함 설정을 켜면 소유자·저장소 이름 뒤에 숫자 ID가 붙는다
+    //    (`repo:org@320928149/repo@1346894276:...`). 이름에는 @가 올 수 없으므로
+    //    `@*`는 해당 조직·저장소의 ID 형태만 매칭한다.
+    const [owner, repository] = props.githubRepository.split("/");
+    const repositoryForms = [`${owner}/${repository}`, `${owner}@*/${repository}@*`];
+    const claims = [`ref:refs/heads/${props.githubBranch}`];
     if (props.githubEnvironment) {
-      subjects.push(`repo:${props.githubRepository}:environment:${props.githubEnvironment}`);
+      claims.push(`environment:${props.githubEnvironment}`);
     }
+    const subjects = repositoryForms.flatMap((form) => claims.map((claim) => `repo:${form}:${claim}`));
     const deployRole = new iam.Role(this, "GitHubDeployRole", {
       roleName: "EatSafeGitHubDeployRole",
       description: `CDK deploy role for ${props.githubRepository} ${props.githubBranch}`,
@@ -33,6 +39,8 @@ export class EatSafeCicdStack extends Stack {
       assumedBy: new iam.WebIdentityPrincipal(provider.openIdConnectProviderArn, {
         StringEquals: {
           "token.actions.githubusercontent.com:aud": "sts.amazonaws.com",
+        },
+        StringLike: {
           "token.actions.githubusercontent.com:sub": subjects,
         },
       }),
