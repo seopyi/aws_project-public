@@ -6,7 +6,7 @@ import "./customer-theme.css";
 
 export const metadata: Metadata = {
   title: "먹어도돼 · EatSafe Korea",
-  description: "알레르기와 식이 조건에 맞춰 다시 조립되는 검증형 한식 메뉴",
+  description: "알레르기 조건에 맞춰 다시 조립되는 검증형 한식 메뉴",
   manifest: "/manifest.webmanifest",
 };
 

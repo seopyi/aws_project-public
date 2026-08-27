@@ -1,0 +1,35 @@
+{
+  "Rules": [
+    {
+      "ID": "ExpireDatabaseBackups",
+      "Status": "Enabled",
+      "Filter": { "Prefix": "postgres/" },
+      "Expiration": { "Days": 14 },
+      "NoncurrentVersionExpiration": { "NoncurrentDays": 14 },
+      "AbortIncompleteMultipartUpload": { "DaysAfterInitiation": 1 }
+    },
+    {
+      "ID": "ExpireDatabaseImports",
+      "Status": "Enabled",
+      "Filter": { "Prefix": "imports/" },
+      "Expiration": { "Days": 30 },
+      "NoncurrentVersionExpiration": { "NoncurrentDays": 14 },
+      "AbortIncompleteMultipartUpload": { "DaysAfterInitiation": 1 }
+    },
+    {
+      "ID": "ExpireSsmDeploymentLogs",
+      "Status": "Enabled",
+      "Filter": { "Prefix": "ssm/" },
+      "Expiration": { "Days": 30 },
+      "NoncurrentVersionExpiration": { "NoncurrentDays": 14 },
+      "AbortIncompleteMultipartUpload": { "DaysAfterInitiation": 1 }
+    },
+    {
+      "ID": "RetainRecoveryTools",
+      "Status": "Enabled",
+      "Filter": { "Prefix": "admin-tools/" },
+      "NoncurrentVersionExpiration": { "NoncurrentDays": 30 },
+      "AbortIncompleteMultipartUpload": { "DaysAfterInitiation": 1 }
+    }
+  ]
+}

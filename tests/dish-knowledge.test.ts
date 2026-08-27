@@ -2,7 +2,7 @@ import assert from "node:assert/strict";
 import test from "node:test";
 import { seedMenus } from "@/data/seed";
 import { POPULAR_DISH_KNOWLEDGE, popularDishKnowledgeForName } from "@/data/popular-dish-guides";
-import { curatedDishKnowledge, dishKnowledgeLookupKeys, mergeDishKnowledge, normalizeDishName } from "@/lib/dish-knowledge";
+import { curatedDishKnowledge, dishKnowledgeLookupKeys, LEGACY_UNREVIEWED_DESCRIPTION, localizedDishDescription, mergeDishKnowledge, normalizeDishName, userFacingDishDescription } from "@/lib/dish-knowledge";
 
 test("공백·기호가 다른 같은 음식명은 하나의 재사용 키로 정규화한다", () => {
   assert.equal(normalizeDishName(" 김치 찌개 "), normalizeDishName("김치-찌개"));
@@ -36,4 +36,38 @@ test("재관찰은 기존 검수 콘텐츠를 덮지 않고 관찰 횟수만 올
   assert.equal(merged.description, existing.description);
   assert.equal(merged.observationCount, 3);
   assert.equal(merged.lastSeenAt, "2026-08-21T00:00:00.000Z");
+});
+
+test("내부 검수 대기 문구는 사용자용 일반 설명으로 바꾼다", () => {
+  assert.equal(
+    userFacingDishDescription(LEGACY_UNREVIEWED_DESCRIPTION, "북어국"),
+    "북어국에 대한 메뉴명 기반 일반 참고 정보예요. 실제 재료와 조리법은 매장마다 다를 수 있어요.",
+  );
+});
+
+test("검수 전 일반 문구는 사용자의 언어로 보여 주고 검수된 설명은 원문을 유지한다", () => {
+  const unreviewed = { name: "북어국", description: LEGACY_UNREVIEWED_DESCRIPTION };
+  assert.equal(
+    localizedDishDescription(unreviewed, "ko"),
+    "북어국에 대한 메뉴명 기반 일반 참고 정보예요. 실제 재료와 조리법은 매장마다 다를 수 있어요.",
+  );
+  assert.match(localizedDishDescription(unreviewed, "en"), /^General reference information based on the dish name "북어국"\./);
+  assert.match(localizedDishDescription(unreviewed, "ja"), /^「북어국」/);
+  const reviewed = { name: "북어국", description: "말린 명태를 맑게 끓인 국이다." };
+  assert.equal(localizedDishDescription(reviewed, "en"), reviewed.description);
+});
+
+test("예전 AI 임시 설명은 새로 생성된 음식 설명으로 교체한다", () => {
+  const existing = {
+    ...curatedDishKnowledge(seedMenus[0], "2026-08-20T00:00:00.000Z"),
+    source: "ai-generated" as const,
+    localizationStatus: "review-needed" as const,
+    description: LEGACY_UNREVIEWED_DESCRIPTION,
+  };
+  const incoming = {
+    ...existing,
+    description: "북어를 넣어 끓이는 국물 음식에 대한 일반 설명입니다.",
+  };
+  const merged = mergeDishKnowledge(existing, incoming, "2026-08-27T00:00:00.000Z");
+  assert.equal(merged.description, incoming.description);
 });

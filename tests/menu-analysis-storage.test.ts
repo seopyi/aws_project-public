@@ -1,6 +1,7 @@
 import assert from "node:assert/strict";
 import test from "node:test";
 import { readStoredMenuAnalysis, serializeStoredMenuAnalysis } from "@/lib/menu-analysis-storage";
+import { LEGACY_UNREVIEWED_DESCRIPTION } from "@/lib/dish-knowledge";
 import type { JudgedMenu, MenuItem } from "@/lib/types";
 
 const menu: MenuItem = {
@@ -50,4 +51,11 @@ test("저장값이 없거나 깨졌으면 메뉴 분석 결과로 사용하지 �
 test("근거를 문장으로 저장하던 예전 판은 복원하지 않는다", () => {
   const legacy = JSON.stringify({ version: 2, savedAt: Date.now(), menus: [menu], judged: [{ ...judged, reasons: ["직원 확인 필요"] }] });
   assert.deepEqual(readStoredMenuAnalysis(legacy), { status: "invalid" });
+});
+
+test("AI 설명이 없는 예전 저장 결과는 사용자에게 다시 보여주지 않는다", () => {
+  const legacyMenu = { ...menu, description: LEGACY_UNREVIEWED_DESCRIPTION };
+  const legacyJudged = { ...judged, description: LEGACY_UNREVIEWED_DESCRIPTION };
+  const restored = readStoredMenuAnalysis(serializeStoredMenuAnalysis([legacyMenu], [legacyJudged]));
+  assert.deepEqual(restored, { status: "invalid" });
 });

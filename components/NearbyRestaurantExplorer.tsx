@@ -17,12 +17,18 @@ type Coordinates = { latitude: number; longitude: number };
 type ListSheetSnap = "collapsed" | "peek" | "expanded";
 
 type KakaoPosition = object;
-type KakaoMapInstance = { panTo(position: KakaoPosition): void; relayout(): void };
+type KakaoMapInstance = {
+  panTo(position: KakaoPosition): void;
+  relayout(): void;
+  setBounds(bounds: KakaoBounds, paddingTop?: number, paddingRight?: number, paddingBottom?: number, paddingLeft?: number): void;
+};
+type KakaoBounds = { extend(position: KakaoPosition): void };
 type KakaoMarkerInstance = { setMap(map: KakaoMapInstance | null): void };
 type KakaoOverlayInstance = { setMap(map: KakaoMapInstance | null): void; setZIndex(zIndex: number): void };
 type KakaoMapsApi = {
   load(callback: () => void): void;
   LatLng: new (latitude: number, longitude: number) => KakaoPosition;
+  LatLngBounds: new () => KakaoBounds;
   Map: new (element: HTMLElement, options: { center: KakaoPosition; level: number }) => KakaoMapInstance;
   Marker: new (options: { map: KakaoMapInstance; position: KakaoPosition; title: string; clickable?: boolean }) => KakaoMarkerInstance;
   CustomOverlay: new (options: { map: KakaoMapInstance; position: KakaoPosition; content: HTMLElement; xAnchor: number; yAnchor: number; zIndex: number }) => KakaoOverlayInstance;
@@ -103,7 +109,7 @@ function restaurantBasis(recommendation: RestaurantRecommendation): RestaurantBa
     return { kind: "official", icon: "✓", titleKey: "nearby.evidenceGuideOfficial", bodyKey: "nearby.evidenceBasisOfficialBody" };
   }
   if (recommendation.evidence.level === "brand-reference-unverified") {
-    return { kind: "provided", icon: "DB", titleKey: "nearby.evidenceGuideProvided", bodyKey: "nearby.evidenceBasisProvidedBody" };
+    return { kind: "provided", icon: "▤", titleKey: "nearby.evidenceGuideProvided", bodyKey: "nearby.evidenceBasisProvidedBody" };
   }
   if (recommendation.linkStatus === "seoul-tourism-exact" || recommendation.linkStatus === "kakao-place-id") {
     return { kind: "menu-known", icon: "≡", titleKey: "nearby.evidenceGuidePublic", bodyKey: "nearby.evidenceBasisMenuBody" };
@@ -164,7 +170,7 @@ function EvidenceGuide() {
     <strong>{t("nearby.evidenceGuideTitle")}</strong>
     <div>
       <span className="official"><i>✓</i>{t("nearby.evidenceGuideOfficial")}</span>
-      <span className="provided"><i>DB</i>{t("nearby.evidenceGuideProvided")}</span>
+      <span className="provided"><i>▤</i>{t("nearby.evidenceGuideProvided")}</span>
       <span className="menu-known"><i>≡</i>{t("nearby.evidenceGuidePublic")}</span>
       <span className="place-only"><i>?</i>{t("nearby.evidenceGuidePlaceOnly")}</span>
     </div>
@@ -201,6 +207,7 @@ function LiveKakaoMap({ places, risks, selectedId, center, onSelect }: { places:
 
   const mapInstance = useRef<KakaoMapInstance | null>(null);
   const pins = useRef(new Map<string, { pin: HTMLButtonElement; overlay: KakaoOverlayInstance; position: KakaoPosition }>());
+  const centeredId = useRef<string | null>(null);
   // 지도가 화면 위에 고정돼 있으므로 선택할 때마다 지도를 다시 만들면 매번 깜빡인다. 콜백은 ref로 넘겨 생성 효과에서 뺀다.
   const selectHandler = useRef(onSelect);
   useEffect(() => { selectHandler.current = onSelect; }, [onSelect]);
@@ -210,12 +217,16 @@ function LiveKakaoMap({ places, risks, selectedId, center, onSelect }: { places:
     mapElement.current.replaceChildren();
     const map = new api.Map(mapElement.current, { center: new api.LatLng(places[0].latitude, places[0].longitude), level: 4 });
     mapInstance.current = map;
+    centeredId.current = places[0].id;
     const markers: KakaoMarkerInstance[] = [new api.Marker({ map, position: new api.LatLng(center.latitude, center.longitude), title: t("nearby.currentLocation") })];
+    const bounds = new api.LatLngBounds();
+    bounds.extend(new api.LatLng(center.latitude, center.longitude));
 
     // 기본 마커 대신 커스텀 오버레이를 쓰는 이유는 확인 항목 등급을 핀 자체에 색으로 얹기 위해서다.
     const created = new Map<string, { pin: HTMLButtonElement; overlay: KakaoOverlayInstance; position: KakaoPosition }>();
     for (const place of places) {
       const position = new api.LatLng(place.latitude, place.longitude);
+      bounds.extend(position);
       const risk = risks.get(place.id);
       const meta = risk ? RISK_LEVEL_META[risk.level] : undefined;
       const pin = document.createElement("button");
@@ -232,12 +243,16 @@ function LiveKakaoMap({ places, risks, selectedId, center, onSelect }: { places:
     }
     pins.current = created;
 
-    window.setTimeout(() => map.relayout(), 0);
+    window.setTimeout(() => {
+      map.relayout();
+      map.setBounds(bounds, 64, 76, 116, 76);
+    }, 0);
     return () => {
       markers.forEach((marker) => marker.setMap(null));
       created.forEach(({ overlay }) => overlay.setMap(null));
       pins.current = new Map();
       mapInstance.current = null;
+      centeredId.current = null;
     };
   }, [api, center.latitude, center.longitude, places, risks]);
 
@@ -251,7 +266,10 @@ function LiveKakaoMap({ places, risks, selectedId, center, onSelect }: { places:
       overlay.setZIndex(id === activeId ? 8 : 4);
     });
     const active = pins.current.get(activeId);
-    if (active) map.panTo(active.position);
+    if (active && centeredId.current !== activeId) {
+      centeredId.current = activeId;
+      map.panTo(active.position);
+    }
   }, [places, selectedId]);
 
   if (status === "unconfigured") return <div className="map-unavailable"><span>🗺️</span><strong>{t("nearby.mapKeyTitle")}</strong><p>{t("nearby.mapKeyBody")}</p></div>;
@@ -447,7 +465,6 @@ export function NearbyRestaurantExplorer({ profile, locationSharingAllowed, onAl
         <div><span className="eyebrow">NEARBY FOOD MATCH</span><h1>{t("nearby.title")}</h1></div>
         <div className="nearby-hero-tools">
           <button className="location-button" type="button" onClick={useCurrentLocation} disabled={locating}><span>⌖</span><small>{t("nearby.currentLocation")}</small><strong>{locating ? t("nearby.locating") : t(usingCurrentLocation ? "nearby.myLocation" : "nearby.demoLocation")}</strong></button>
-          <RiskLegend/>
         </div>
       </header>
 
@@ -456,6 +473,8 @@ export function NearbyRestaurantExplorer({ profile, locationSharingAllowed, onAl
         <input value={query} onChange={(event) => setQuery(event.target.value)} aria-label={t("nearby.searchAria")} placeholder={t("nearby.searchPlaceholder")}/>
         <button type="submit" disabled={loading}>{t(loading ? "common.searching" : "common.search")}</button>
       </form>
+
+      <RiskLegend/>
 
       <div className="nearby-map-frame">
         {response && response.recommendations.length > 0
@@ -503,7 +522,7 @@ export function NearbyRestaurantExplorer({ profile, locationSharingAllowed, onAl
             return <button className={`restaurant-recommendation ${active ? "selected" : ""} ${recommendation.recommendation}`} type="button" onClick={() => openPlace(recommendation.place.id)} key={recommendation.place.id}>
               <span className={`restaurant-rank ${risk?.level ?? ""}`}>{riskMeta?.icon ?? index + 1}</span>
               <span className="restaurant-copy"><strong>{recommendation.place.placeName}<small>{distanceLabel(recommendation.place.distanceMeters)}</small></strong>
-                {risk && riskMeta && <span className="risk-line"><i className={`risk-badge ${risk.level}`}>{t(riskLabelKeys[risk.level])}</i><em>{riskSummary(risk)}</em></span>}
+                {risk && riskMeta && <span className="risk-line"><i className={`risk-badge ${risk.level}`}>{riskSummary(risk)}</i></span>}
                 <span className={`restaurant-source-summary ${basis.kind}`}>
                   <i aria-hidden="true">{basis.icon}</i>
                   <span><b>{t(basis.titleKey)}</b><small>{t(basis.bodyKey)}</small></span>

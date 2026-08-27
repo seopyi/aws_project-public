@@ -1,6 +1,6 @@
 import { BedrockRuntimeClient, ConverseCommand } from "@aws-sdk/client-bedrock-runtime";
 import { apiError } from "@/lib/api-error";
-import { dishKnowledgeId, dishKnowledgeLookupKeys, normalizeDishName } from "@/lib/dish-knowledge";
+import { dishDescriptionNeedsRefresh, dishKnowledgeId, dishKnowledgeLookupKeys, generalDishDescription, normalizeDishName, userFacingDishDescription } from "@/lib/dish-knowledge";
 import type { DataModeOverride } from "@/lib/integrations/common";
 import { findOfficialKFoodByKoreanName } from "@/lib/kfood-catalog";
 import { getDishKnowledge } from "@/lib/store";
@@ -76,7 +76,6 @@ export interface MenuAnalysisResult {
   knowledgeStats: { reused: number; created: number; officialLocalizations: number };
 }
 
-const MAX_ON_DEMAND_MENUS = 3;
 
 function text(value: unknown, maximum: number): string {
   return typeof value === "string" ? value.trim().slice(0, maximum) : "";
@@ -255,7 +254,7 @@ async function generateMissingKnowledgeBatch(client: BedrockRuntimeClient, ident
 - description은 음식 종류를 이해하기 위한 짧은 일반 설명만 작성하고 특정 재료가 반드시 들어간다고 단정하지 마세요.
 - taste, texture, howToEat, pairing, orderTip도 일반적인 경향이나 선택 가능한 팁으로만 작성하세요. 특정 식당의 실제 제공 방식처럼 표현하지 마세요.
 - similarTo는 추천 메뉴가 아니라 이해를 돕는 음식 유형 비교입니다. 우열·동일함·정확한 맛을 단정하지 마세요.
-- 메뉴명이 모호하거나 충분히 아는 음식이 아니면 해당 설명은 빈 문자열, 재료·먹는 법은 빈 배열로 두세요. 그럴듯한 내용을 지어내지 마세요.
+- 메뉴명이 모호하거나 충분히 아는 음식이 아니어도 description은 확정할 수 있는 음식 종류 수준의 짧은 일반 설명을 작성하세요. 구체적인 맛·재료·조리법은 지어내지 말고, 재료·먹는 법은 빈 배열로 둘 수 있습니다.
 - typicalIngredients에는 이 음식에 흔히 쓰일 수 있는 대표 재료만 넣고, allergens에는 해당 재료에서 직접 유래하는 식약처 알레르겐 ID만 고르세요. 허용 ID: egg,milk,buckwheat,peanut,soy,wheat,mackerel,crab,shrimp,pork,peach,tomato,sulfites,walnut,chicken,beef,squid,shellfish,pine-nut. 불확실한 알레르겐은 넣지 마세요.
 
 스키마: {"menus":[{"name":"입력과 같은 메뉴명","nameEn":"English name","category":"분류","description":"일반적인 음식 설명","spiceLevel":0,"typicalIngredients":[{"name":"대표 재료","nameEn":"ingredient","allergens":["milk"]}],"cultureGuide":{"taste":{"ko":"일반적인 맛 경향","en":"typical taste tendency"},"texture":{"ko":"일반적인 식감 경향","en":"typical texture tendency"},"similarTo":{"ko":"이해를 돕는 음식 유형 비교","en":"a broad food-type comparison"},"howToEat":[{"ko":"선택 가능한 일반적 먹는 팁","en":"an optional general eating tip"}],"pairing":{"ko":"흔한 곁들임 예시","en":"a common pairing example"},"orderTip":{"ko":"확인을 권하는 일반 주문 팁","en":"a general ordering tip that encourages confirmation"}}}]}. 모든 출력은 메뉴명 기반의 일반 참고 정보이며 실제 매장 정보나 안전 보장이 아닙니다.`,
@@ -279,7 +278,7 @@ function buildKnowledgeRecord(identity: ExtractedMenuIdentity, generated: Genera
   const generatedNameEn = text(generated?.nameEn, 120);
   const generatedDescription = text(generated?.description, 500);
   const nameEn = official?.translations.en.name ?? (generatedNameEn || identity.name);
-  const description = official?.translations.ko.description ?? (generatedDescription || "메뉴판에서 처음 관찰한 음식입니다. 일반 설명은 추가 검수가 필요합니다.");
+  const description = official?.translations.ko.description ?? (generatedDescription || generalDishDescription(nameKo));
   const cultureGuide = validCultureGuide(generated?.cultureGuide);
   return {
     id: dishKnowledgeId(nameKo),
@@ -338,7 +337,7 @@ function menuFromKnowledge(
     nameEn: knowledge.nameEn,
     price: identity.price,
     category: identity.category ?? knowledge.category,
-    description: knowledge.description,
+    description: userFacingDishDescription(knowledge.description, knowledge.nameKo),
     emoji: "🍽️",
     spiceLevel: knowledge.typicalSpiceLevel,
     // AI가 만든 대표 재료이며 특정 매장의 실제 레시피가 아니다.
@@ -376,14 +375,30 @@ export async function analyzeMenu(file: File | undefined, requestedMode: DataMod
   const identities = extracted.menus;
   const trustedIdentities = identities.filter(trustedRecognition);
   const existing = await getDishKnowledge(trustedIdentities.map((menu) => menu.name));
-  const existingByName = new Map(existing.flatMap((record) => (
+  const reusableExisting = existing.filter((record) => !dishDescriptionNeedsRefresh(record.description));
+  const existingByName = new Map(reusableExisting.flatMap((record) => (
     dishKnowledgeLookupKeys(record).map((key) => [key, record] as const)
   )));
+  const missingByName = new Map<string, ExtractedMenuIdentity>();
+  for (const identity of trustedIdentities) {
+    const key = normalizeDishName(identity.name);
+    if (!existingByName.has(key) && !missingByName.has(key)) missingByName.set(key, identity);
+  }
+  const missingIdentities = [...missingByName.values()];
+  const generated = await generateMissingKnowledge(client, missingIdentities);
+  const generatedByName = new Map(generated.map((item) => [normalizeDishName(item.name), item]));
+  if (missingIdentities.some((identity) => {
+    const generatedItem = generatedByName.get(normalizeDishName(identity.name));
+    return !generatedItem
+      || (!findOfficialKFoodByKoreanName(identity.name) && text(generatedItem.description, 500).length === 0);
+  })) {
+    throw apiError("SCAN_MENU_PARSE_FAILED", 502);
+  }
   const observedAt = new Date().toISOString();
   const draftKnowledgeRecords = identities.map((identity) => {
     if (!trustedRecognition(identity)) return buildUnverifiedKnowledgeRecord(identity, observedAt);
     const key = normalizeDishName(identity.name);
-    return existingByName.get(key) ?? buildKnowledgeRecord(identity, undefined, observedAt);
+    return existingByName.get(key) ?? buildKnowledgeRecord(identity, generatedByName.get(key), observedAt);
   });
 
   // 알레르겐은 AI 출력을 그대로 쓰지 않는다.
@@ -398,18 +413,15 @@ export async function analyzeMenu(file: File | undefined, requestedMode: DataMod
 
   const scannedMenus = identities.map((identity, index) => {
     const existingRecord = existingByName.get(normalizeDishName(identity.name));
-    const status = !trustedRecognition(identity)
-      ? "recognition-review"
-      : existingRecord && existingRecord.typicalIngredients.length > 0 ? "ready" : "available";
+    const status = !trustedRecognition(identity) ? "recognition-review" : "ready";
     return menuFromKnowledge(identity, resolvedKnowledgeRecords[index], observedAt, index, Boolean(existingRecord), status);
   });
   const menus = enrichMenusWithFranchiseDisclosure(scannedMenus, extracted.restaurantHints);
-  // 1차 인식에서는 새 AI 지식을 만들지 않는다. 기존 지식만 저장·재사용하고,
-  // 새 메뉴는 사용자가 고른 경우에만 enrichSelectedMenus에서 한 번에 생성한다.
-  const knowledgeRecords = resolvedKnowledgeRecords.filter((_, index) => (
-    trustedRecognition(identities[index])
-    && existingByName.has(normalizeDishName(identities[index].name))
-  ));
+  // 메뉴판 인식이 신뢰 가능한 항목은 한 번의 분석 흐름에서 모두 정리한다.
+  // 같은 음식이 반복 노출된 경우 지식 레코드는 하나만 저장한다.
+  const knowledgeRecords = [...new Map(resolvedKnowledgeRecords.flatMap((record, index) => (
+    trustedRecognition(identities[index]) ? [[record.id, record] as const] : []
+  ))).values()];
 
   return {
     mode: "live",
@@ -418,67 +430,9 @@ export async function analyzeMenu(file: File | undefined, requestedMode: DataMod
     ...(extracted.restaurantHints ? { restaurantHints: extracted.restaurantHints } : {}),
     knowledgeRecords,
     knowledgeStats: {
-      reused: existing.length,
-      created: 0,
+      reused: reusableExisting.length,
+      created: missingIdentities.length,
       officialLocalizations: knowledgeRecords.filter((record) => record.localizationStatus === "official").length,
     },
   };
-}
-
-export async function enrichSelectedMenus(
-  menus: MenuItem[],
-  selectedMenuIds: string[],
-): Promise<{ menus: MenuItem[]; knowledgeRecords: DishKnowledgeRecord[] }> {
-  const uniqueIds = [...new Set(selectedMenuIds)];
-  if (uniqueIds.length === 0 || uniqueIds.length > MAX_ON_DEMAND_MENUS) {
-    throw apiError("SCAN_ENRICH_SELECTION_INVALID", 400);
-  }
-  if (!process.env.BEDROCK_MODEL_ID?.trim()) throw apiError("SCAN_MODEL_NOT_CONFIGURED", 503);
-
-  const selected = menus.filter((menu) => uniqueIds.includes(menu.id));
-  if (selected.length !== uniqueIds.length || selected.some((menu) => menu.dishKnowledge?.enrichmentStatus !== "available")) {
-    throw apiError("SCAN_ENRICH_SELECTION_INVALID", 400);
-  }
-
-  const identities = selected.map((menu) => ({ name: menu.name, price: menu.price, category: menu.category }));
-  const generated = await generateMissingKnowledgeBatch(bedrockClient(), identities);
-  const generatedByName = new Map(generated.map((item) => [normalizeDishName(item.name), item]));
-  if (identities.some((identity) => !generatedByName.has(normalizeDishName(identity.name)))) {
-    throw apiError("SCAN_MENU_PARSE_FAILED", 502);
-  }
-  const observedAt = new Date().toISOString();
-  const draftRecords = identities.map((identity) => (
-    buildKnowledgeRecord(identity, generatedByName.get(normalizeDishName(identity.name)), observedAt)
-  ));
-  const allergenFacts = await fetchIngredientAllergenFacts(
-    draftRecords.flatMap((record) => record.typicalIngredients.map((ingredient) => ingredient.name)),
-  );
-  const knowledgeRecords = draftRecords.map((record) => ({
-    ...record,
-    typicalIngredients: resolveIngredientListAllergens(record.typicalIngredients, allergenFacts),
-  }));
-  const selectedIndexById = new Map(selected.map((menu, index) => [menu.id, index]));
-  const enrichedMenus = menus.map((menu) => {
-    const selectedIndex = selectedIndexById.get(menu.id);
-    if (selectedIndex === undefined) return menu;
-    const knowledge = knowledgeRecords[selectedIndex];
-    return {
-      ...menu,
-      name: knowledge.nameKo,
-      nameEn: knowledge.nameEn,
-      category: knowledge.category,
-      description: knowledge.description,
-      spiceLevel: knowledge.typicalSpiceLevel,
-      ingredients: structuredClone(knowledge.typicalIngredients),
-      ...(knowledge.cultureGuide ? { cultureGuide: structuredClone(knowledge.cultureGuide) } : {}),
-      dishKnowledge: {
-        id: knowledge.id,
-        source: knowledge.source,
-        localizationStatus: knowledge.localizationStatus,
-        reused: false,
-        enrichmentStatus: "ready" as const,
-      },
-    };
-  });
-  return { menus: enrichedMenus, knowledgeRecords };
 }

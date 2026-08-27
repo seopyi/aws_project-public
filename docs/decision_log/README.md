@@ -33,3 +33,5 @@
 - [2026-08-26 · 기준 데이터 우선 재료·알레르겐 확정](2026-08-26-reference-first-ingredient-allergen-resolution.md)
 - [2026-08-26 · 서버는 사람이 읽는 문장을 만들지 않는다](2026-08-26-language-neutral-server-contract.md)
 - [2026-08-26 · 초기 AWS 런타임을 단일 EC2 MVP로 전환](2026-08-26-cost-optimized-ec2-mvp.md)
+- [2026-08-27 · EC2 PostgreSQL 전체 데이터 이관과 검증 가능한 S3 복구 경로](2026-08-27-ec2-postgresql-backup-restore.md)
+- [2026-08-27 · 메뉴 분석 중 전체 음식 지식 자동 보강](2026-08-27-automatic-full-menu-knowledge-enrichment.md)

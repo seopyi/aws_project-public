@@ -183,7 +183,6 @@ export function FoodAllergenPicker({ profile, setProfile }: Props) {
         >
           {pickerGroups.map((item) => <button type="button" aria-expanded={group === item.id} aria-controls={`food-group-panel-${item.id}`} className={group === item.id ? "selected" : ""} key={item.id} onClick={() => toggleGroup(item.id)}><span>{item.icon}</span><strong>{item.label}</strong><small>{item.description}</small><b className="group-expand-indicator" aria-hidden="true">{group === item.id ? "⌃" : "⌄"}</b></button>)}
         </div>
-        <button className="food-group-next" type="button" aria-label={t("allergen.scrollHint")} onClick={() => scrollGroups(1)}>›</button>
       </div>
       {group && <section className="food-group-inline-panel" id={`food-group-panel-${group}`}>
         {group === "official" && <div className="major-food-subgroups" role="tablist" aria-label={t("allergen.majorGroupsAria")}>

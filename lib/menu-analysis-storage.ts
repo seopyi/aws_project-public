@@ -1,4 +1,5 @@
 import type { JudgedMenu, MenuItem, MenuReason } from "@/lib/types";
+import { dishDescriptionNeedsRefresh } from "@/lib/dish-knowledge";
 
 export const MENU_ANALYSIS_STORAGE_KEY = "eatsafe.menu-analysis.v2";
 
@@ -68,6 +69,7 @@ export function readStoredMenuAnalysis(raw: string | null): StoredMenuAnalysisRe
       || !Number.isFinite(parsed.savedAt)
       || !Array.isArray(parsed.menus)
       || !parsed.menus.every(isMenuItem)
+      || parsed.menus.some((menu) => dishDescriptionNeedsRefresh(menu.description))
       || !Array.isArray(parsed.judged)
       || !parsed.judged.every(isJudgedMenu)) {
       return { status: "invalid" };

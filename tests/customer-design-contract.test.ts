@@ -40,13 +40,21 @@ test("bottom navigation keeps five positions and an accessible central scan acti
   assert.match(navigation, /aria-label=\{t\("scan\.start"\)\}/);
 });
 
-test("menu analysis has its own tab while conditions and device settings share My info", () => {
+test("menu analysis has its own tab while allergy and device settings share My info", () => {
   const customerApp = source("components/CustomerApp.tsx");
+  const quickEditor = source("components/ProfileQuickEditor.tsx");
+  const allergenPicker = source("components/FoodAllergenPicker.tsx");
+  const composition = source("app/customer-theme.css");
   assert.match(customerApp, /useState<AppStep>\("home"\)/);
   assert.match(customerApp, /step === "home"/);
   assert.match(customerApp, /step === "scan"/);
   assert.match(customerApp, /className="analysis-menu-preview"/);
+  assert.match(customerApp, /className="profile-title-row"/);
   assert.match(customerApp, /className="settings-entry"/);
+  assert.doesNotMatch(customerApp, /t\("profile\.diet"\)/);
+  assert.doesNotMatch(quickEditor, /t\("profile\.diet"\)/);
+  assert.doesNotMatch(allergenPicker, /className="food-group-next"/);
+  assert.doesNotMatch(composition, /\.food-group-next/);
   assert.match(customerApp, /const cameraInput = useRef<HTMLInputElement>\(null\)/);
   assert.match(customerApp, /accept="image\/\*" capture="environment" onChange=\{onCameraFile\}/);
   assert.match(customerApp, /onScan=\{\(\) => cameraInput\.current\?\.click\(\)\}/);
@@ -106,6 +114,8 @@ test("nearby results start collapsed, rise after search, and keep three accessib
   assert.match(composition, /--nearby-sheet-height: 52px/);
   assert.match(composition, /data-list-sheet="peek"[^}]*--nearby-sheet-height: clamp\(290px, 48%, 340px\)/);
   assert.match(composition, /\.nearby-sheet-grabber/);
+  assert.match(composition, /\.nearby-scroll \{[^}]*scrollbar-width: none;/);
+  assert.match(composition, /\.nearby-scroll::\-webkit-scrollbar \{ width: 0; height: 0; \}/);
   assert.match(composition, /\.restaurant-bottom-sheet\.drawer \{[^}]*left: 50%; right: auto;[^}]*overflow-x: hidden;[^}]*transform: translateX\(-50%\);/);
 });
 
@@ -146,10 +156,54 @@ test("home typography has an offline-safe fallback and a compact scan action", (
   assert.match(composition, /\.app-shell:is\(\[data-screen="home"\], \[data-screen="scan"\]\) > \.topbar \{[^}]*position: absolute;/);
   assert.match(composition, /\.app-shell\[data-screen="home"\] main \{ padding-bottom: calc\(68px \+ env\(safe-area-inset-bottom\)\); \}/);
   assert.match(composition, /\.hero-grid\.home-screen \{ padding-top: 0; padding-bottom: 12px; \}/);
-  assert.match(composition, /\.location-button \{ width: 100px; min-width: 0; min-height: 46px;/);
+  assert.match(composition, /\.location-button \{ width: 134px; min-width: 0; min-height: 48px;/);
   assert.match(composition, /\.summary strong \{[^}]*line-height: 1\.25;/);
   assert.match(composition, /\.app-shell\[data-screen="results"\] \.menu-card \{[^}]*border-radius: var\(--radius-lg\);/);
   assert.match(composition, /\.app-shell\[data-screen="results"\] \.applied-profile-summary \{[^}]*box-shadow: var\(--shadow-sm\);/);
+});
+
+test("results keep the safety warning visible and remove redundant actions", () => {
+  const customerApp = source("components/CustomerApp.tsx");
+  const composition = source("app/customer-theme.css");
+
+  assert.match(customerApp, /<div className="results-head">[\s\S]*<aside className="disclaimer safety-banner">[\s\S]*<section className="applied-profile-summary"/);
+  assert.match(customerApp, /className="applied-profile-title"[\s\S]*setStep\("profile"\)/);
+  assert.doesNotMatch(customerApp, /speakMenuList|results\.listen|head-actions/);
+  assert.doesNotMatch(customerApp, /className=\{filter === "all" \? "filter active"/);
+  assert.doesNotMatch(customerApp, /explore-strip|EXPLORE MORE/);
+  assert.doesNotMatch(customerApp, /className="promise"/);
+  assert.match(composition, /\.disclaimer\.safety-banner \{[^}]*margin-top: var\(--space-3\);/);
+});
+
+test("menu work uses a linear progress cue instead of rotating or bouncing dots", () => {
+  const customerApp = source("components/CustomerApp.tsx");
+  const composition = source("app/customer-theme.css");
+  const korean = source("locales/ko.json");
+
+  assert.match(customerApp, /className="loading-progress"/);
+  assert.doesNotMatch(customerApp, /className="loading-dots"/);
+  assert.match(composition, /\.loading-progress \{/);
+  assert.match(composition, /@keyframes loading-progress/);
+  assert.doesNotMatch(composition, /@keyframes loading-dot/);
+  assert.match(korean, /"common\.loading": "메뉴 정보를 차례로 정리하고 있어요"/);
+});
+
+test("nearby evidence, map pins, and restaurant cards explain one distinct idea at a time", () => {
+  const nearby = source("components/NearbyRestaurantExplorer.tsx");
+  const composition = source("app/customer-theme.css");
+  const korean = source("locales/ko.json");
+
+  assert.doesNotMatch(nearby, /<i>DB<\/i>/);
+  assert.match(nearby, /<RiskLegend\/>[\s\S]*<div className="nearby-map-frame">/);
+  assert.doesNotMatch(nearby, /<div className="nearby-hero-tools">[\s\S]{0,500}<RiskLegend\/>/);
+  assert.match(nearby, /map\.setBounds\(bounds, 64, 76, 116, 76\)/);
+  assert.match(nearby, /\{riskSummary\(risk\)\}<\/i><\/span>/);
+  assert.doesNotMatch(nearby, /\{t\(riskLabelKeys\[risk\.level\]\)\}<\/i><em>/);
+  assert.match(korean, /"nearby\.evidenceGuideProvided":"제공 알레르기표 · 원본 확인 전"/);
+  assert.match(korean, /"nearby\.evidenceGuidePublic":"메뉴만 확인 · 성분 정보 없음"/);
+  assert.match(korean, /"nearby\.pin\.checkHelp":"재료 확인 필요"/);
+  assert.match(composition, /\.risk-legend \{[^}]*width: 100%;[^}]*background: transparent;[^}]*box-shadow: none;/);
+  assert.match(composition, /\.restaurant-evidence-guide > div \{[^}]*grid-template-columns: repeat\(2, minmax\(0, 1fr\)\);/);
 });
 
 test("customer scan uses a real photo and the live Bedrock route without a demo mode selector", () => {
@@ -163,14 +217,18 @@ test("customer scan uses a real photo and the live Bedrock route without a demo 
   assert.match(scanEngine, /requestedMode === "fixture"/, "fixture remains available only to internal tests");
 });
 
-test("AI food copy stays general, sourced, and hidden before trustworthy enrichment", () => {
+test("AI food copy stays general and all trusted menu details are prepared during scanning", () => {
   const scanEngine = source("lib/scan.ts");
   const cultureGuide = source("components/MenuCultureGuide.tsx");
   const customerApp = source("components/CustomerApp.tsx");
   const korean = source("locales/ko.json");
 
   assert.match(scanEngine, /특정 매장이 실제로 쓰는 재료·조리법·맛/);
-  assert.match(scanEngine, /모호하거나 충분히 아는 음식이 아니면/);
+  assert.match(scanEngine, /메뉴명이 모호하거나 충분히 아는 음식이 아니어도 description/);
+  assert.match(scanEngine, /text\(generatedItem\.description, 500\)\.length === 0/);
+  assert.match(scanEngine, /generateMissingKnowledge\(client, missingIdentities\)/);
+  assert.doesNotMatch(scanEngine, /enrichSelectedMenus|MAX_ON_DEMAND_MENUS/);
+  assert.doesNotMatch(customerApp, /menu-enrichment-panel|menu-enrich-choice|menusToCheck|\/api\/scan\/enrich/);
   assert.match(cultureGuide, /enrichmentStatus === "available"/);
   assert.match(cultureGuide, /enrichmentStatus === "recognition-review"/);
   assert.match(cultureGuide, /culture\.source\.ai/);
