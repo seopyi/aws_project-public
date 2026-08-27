@@ -61,12 +61,21 @@ Codex가 깨끗한 원격 커밋 worktree에서 배포를 재현하고, SSM 실�
 
 ## Verification
 
-- Pending: 새 `.gitattributes`를 적용한 깨끗한 Windows worktree에서 SQL SHA-256이 운영 DB 값과 일치하는지 확인한다.
-- Pending: 새 이미지를 재배포해 012 마이그레이션 적용, 공개 상태 API와 실제 메뉴 분석을 확인한다.
+- `.gitattributes`를 적용한 깨끗한 Windows worktree에서 001~011 SQL SHA-256이 운영 DB 기록과 모두 일치했다. `001`은 양쪽 모두 `4edb749d...096aa0a`였다.
+- PowerShell 배포 스크립트 구문 검사: Passed.
+- 인프라 TypeScript 검사와 CDK 테스트: 6/6 Passed.
+- `EatSafeMvpStack` CloudFormation 업데이트: Passed.
+- 수정 후 SSM Association 실행은 2026-08-27 22:07 KST 한 건만 생성됐고 Success였다.
+- 새 컨테이너는 ECR asset `ca95dfdf...96f87d`를 사용해 `healthy` 상태가 됐으며 실패한 비활성 컨테이너 두 개는 활성 이름을 대조한 뒤 제거했다.
+- 운영 PostgreSQL은 001~011을 Skip하고 `012_menu_localized_descriptions.sql`을 적용했다.
+- 공개 `/`와 `/api/health`: HTTP 200. PostgreSQL 16.15와 기준 카탈로그 수량을 확인했다.
+- 공개 `/api/integrations/health`: 메뉴젠·C002·WHO/IUIS·자체 DB·식약처 19종 모두 Healthy.
+- 공개 실제 합성 메뉴판: HTTP 200, 4.41초, `clova-bedrock`, 김치찌개·비빔밥·불고기 3개 반환.
+- 같은 요청의 운영 DB `scan_observations` 최신 행에 메뉴 3개가 저장됐다.
 
 ## Result
 
-Pending. 배포 재시도와 실제 동작 검증 뒤 갱신한다.
+Windows의 Git 전역 줄바꿈 설정과 무관하게 불변 마이그레이션 체크섬이 유지된다. 배포 자동화는 CDK가 시작한 Association을 감지해 중복 실행하지 않았고, 새 이미지가 운영 트래픽으로 전환된 뒤 실제 OCR·Bedrock 분석과 PostgreSQL 저장까지 완료됐다.
 
 ## Failed Attempts and Changes
 
@@ -78,7 +87,7 @@ Pending. 배포 재시도와 실제 동작 검증 뒤 갱신한다.
 ## Remaining Risks
 
 - Git 속성을 무시하고 파일을 별도로 복사하거나 변환하는 비표준 빌드는 같은 문제가 생길 수 있다.
-- 배포 성공 전까지 새 이미지의 운영 전환은 Pending이다.
+- 실제 메뉴 분석 검증은 한 개 합성 표본이다. 성공률, p50·p95 지연과 Bedrock 비용은 Not measured.
 
 ## Retrospective
 
