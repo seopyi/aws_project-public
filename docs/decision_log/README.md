@@ -37,3 +37,4 @@
 - [2026-08-27 · 메뉴 분석 중 전체 음식 지식 자동 보강](2026-08-27-automatic-full-menu-knowledge-enrichment.md)
 - [2026-08-27 · Bedrock 가드레일 입력 경계와 메뉴 분석 부분 복구](2026-08-27-bedrock-guardrail-scope-and-scan-resilience.md)
 - [2026-08-27 · 핵심 모듈 공개 계약을 유지한 책임 분리](2026-08-27-core-module-boundaries.md)
+- [2026-08-27 · 마이그레이션 체크섬 입력의 LF 고정](2026-08-27-migration-line-ending-reproducibility.md)

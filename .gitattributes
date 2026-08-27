@@ -1,0 +1,5 @@
+# Linux deployment artifacts and immutable migration inputs must not depend on
+# the developer machine's core.autocrlf setting.
+db/migrations/*.sql text eol=lf
+infra/assets/ec2/*.sh text eol=lf
+scripts/**/*.sh text eol=lf
