@@ -101,8 +101,8 @@
 - [x] `npm run check`, `npm run db:test`, `npm run build`, `npm run infra:check`를 순서대로 실행한다.
 - [x] 실패하거나 건너뛴 검증이 있으면 원인과 미검증 범위를 기록하고 성공으로 주장하지 않는다.
 - [x] `output/` 등 임시 산출물을 제외하고 의도한 파일만 검토·커밋한다.
-- [ ] 원격 변경을 다시 fetch한 뒤 fast-forward 가능 여부를 확인하고 `eatsok/seopyi`에 푸시한다.
-- [ ] Verify: 원격 `eatsok/seopyi` 커밋 SHA와 로컬 HEAD가 같은지 확인한다.
+- [x] 원격 변경을 다시 fetch한 뒤 fast-forward 가능 여부를 확인하고 `eatsok/seopyi`에 푸시한다.
+- [x] Verify: 원격 `eatsok/seopyi` 커밋 SHA와 로컬 HEAD가 같은지 확인한다.
 
 ### Rollback Plan
 
