@@ -63,6 +63,15 @@ test("menu analysis has its own tab while allergy and device settings share My i
   assert.doesNotMatch(customerApp, /step === "settings"/);
 });
 
+test("first-run consent continues to one allergy picker before home", () => {
+  const customerApp = source("components/CustomerApp.tsx");
+  const requirements = source("docs/requirements.md");
+
+  assert.match(customerApp, /function agreeToSafetyNotice[\s\S]*if \(!reviewingConsent\) \{[\s\S]*setStep\("profile"\)/);
+  assert.equal((customerApp.match(/<FoodAllergenPicker/g) ?? []).length, 1);
+  assert.match(requirements, /동의 직후 알레르기 식품 선택 화면을 보여 주고, 저장하면 홈으로 이동한다/);
+});
+
 test("visual rules use the supplied semantic tokens and primitives inside the customer shell", () => {
   const tokens = source("app/eatsafe-theme.css");
   const components = source("app/eatsafe-components.css");

@@ -113,6 +113,10 @@ export default function CustomerApp() {
     setRememberProfile(onboarding.rememberProfile);
     setLocationSharingAllowed(preferences.locationSharing);
     setConsent("agreed");
+    if (!reviewingConsent) {
+      setProfileSettingsOpen(false);
+      setStep("profile");
+    }
     setReviewingConsent(false);
   }
 
