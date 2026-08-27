@@ -175,6 +175,23 @@ function Wait-AssociationSuccess {
     throw "EC2 배포 Association이 제한 시간 안에 완료되지 않았습니다."
 }
 
+function Get-LatestAssociationExecutionId {
+    param([Parameter(Mandatory)][string]$AssociationId)
+
+    $executionId = Invoke-Aws @(
+        "ssm", "describe-association-executions",
+        "--region", $Region,
+        "--association-id", $AssociationId,
+        "--max-results", "1",
+        "--query", "AssociationExecutions[0].ExecutionId",
+        "--output", "text"
+    )
+    if (-not $executionId -or $executionId -eq "None") {
+        return ""
+    }
+    return $executionId
+}
+
 Assert-Command "aws"
 Assert-Command "node"
 Assert-Command "npm"
@@ -190,6 +207,21 @@ $accountId = Invoke-Aws @(
 )
 Invoke-Checked "docker" @("version")
 $originVerifySecret = Get-OriginVerifySecret
+
+# CloudFormation은 Association 정의가 바뀌면 배포 명령을 자동 실행한다.
+# 배포 전 실행 ID를 보존해야 자동 실행과 별도의 수동 실행이 겹치지 않는다.
+$associationIdBeforeDeploy = ""
+$executionIdBeforeDeploy = ""
+try {
+    $candidateAssociationId = Get-StackOutput "EatSafeMvpStack" "DeploymentAssociationId"
+    if ($candidateAssociationId -and $candidateAssociationId -ne "None") {
+        $associationIdBeforeDeploy = $candidateAssociationId
+        $executionIdBeforeDeploy = Get-LatestAssociationExecutionId -AssociationId $candidateAssociationId
+    }
+}
+catch {
+    Write-Host "기존 배포 Association이 없는 신규 배포로 진행합니다."
+}
 
 Write-Host "[2/6] CDK 의존성 및 인프라 검증"
 Invoke-Checked "npm" @("ci", "--prefix", $infraDirectory)
@@ -247,22 +279,26 @@ if ($SyncSecrets) {
 else {
     Write-Host "[5/6] 무중단 컨테이너 재배포 (API 키 동기화는 -SyncSecrets로 활성화)"
 }
-# 컨테이너 교체와 Guardrail 버전 반영은 CloudFormation이 아니라 이 Association이 한다.
-# 여기서 기다리지 않으면 아래 스모크 테스트가 아직 살아 있는 이전 컨테이너를 통과시킨다.
-$previousExecutionId = Invoke-Aws @(
-    "ssm", "describe-association-executions",
-    "--region", $Region,
-    "--association-id", $associationId,
-    "--max-results", "1",
-    "--query", "AssociationExecutions[0].ExecutionId",
-    "--output", "text"
+# 컨테이너 교체와 Guardrail 버전 반영은 이 Association이 한다. 정의가 바뀌면
+# CloudFormation이 이미 실행하므로 그것을 기다리고, 변경이 없을 때만 한 번 수동 실행한다.
+$executionIdAfterDeploy = Get-LatestAssociationExecutionId -AssociationId $associationId
+$hasAutomaticExecution = $executionIdAfterDeploy -and (
+    $associationId -ne $associationIdBeforeDeploy -or
+    $executionIdAfterDeploy -ne $executionIdBeforeDeploy
 )
-$null = Invoke-Aws @(
-    "ssm", "start-associations-once",
-    "--region", $Region,
-    "--association-ids", $associationId
-)
-Wait-AssociationSuccess -AssociationId $associationId -PreviousExecutionId $previousExecutionId
+if ($hasAutomaticExecution) {
+    Write-Host "CloudFormation이 시작한 컨테이너 배포를 기다립니다."
+    Wait-AssociationSuccess -AssociationId $associationId -PreviousExecutionId $executionIdBeforeDeploy
+}
+else {
+    Write-Host "인프라 변경이 없어 컨테이너 배포를 한 번 실행합니다."
+    $null = Invoke-Aws @(
+        "ssm", "start-associations-once",
+        "--region", $Region,
+        "--association-ids", $associationId
+    )
+    Wait-AssociationSuccess -AssociationId $associationId -PreviousExecutionId $executionIdAfterDeploy
+}
 
 Write-Host "[6/6] 공개 URL 스모크 테스트"
 $healthy = $false
