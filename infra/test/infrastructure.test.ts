@@ -183,12 +183,13 @@ test("오리진 락은 값을 줬을 때만 켜지고 WAF가 헤더 없는 요�
   });
 });
 
-test("CI/CD 스택은 특정 GitHub 저장소 main 브랜치만 신뢰한다", () => {
+test("CI/CD 스택은 특정 GitHub 저장소의 브랜치·환경 subject만 신뢰한다", () => {
   const app = new App();
   const stack = new EatSafeCicdStack(app, "TestCicd", {
     env,
     githubRepository: "seopyi/aws_project",
     githubBranch: "main",
+    githubEnvironment: "demo",
   });
   const template = Template.fromStack(stack);
 
@@ -198,6 +199,8 @@ test("CI/CD 스택은 특정 GitHub 저장소 main 브랜치만 신뢰한다", (
   });
   const rendered = JSON.stringify(template.toJSON());
   assert.match(rendered, /repo:seopyi\/aws_project:ref:refs\/heads\/main/);
+  assert.match(rendered, /repo:seopyi\/aws_project:environment:demo/);
+  assert.match(rendered, /repo:seopyi@\*\/aws_project@\*:environment:demo/);
   assert.match(rendered, /token\.actions\.githubusercontent\.com:aud/);
   assert.match(rendered, /cdk-hnb659fds-/);
   assert.match(rendered, /secretsmanager:GetSecretValue/);
