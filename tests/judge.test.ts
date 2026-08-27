@@ -12,7 +12,7 @@ test("검증되지 않은 메뉴는 충돌이 없어도 safe가 아니다", () =
   assert.equal(judgeMenu(unverified, emptyProfile).verdict, "ask");
 });
 
-test("사진 OCR의 AI 추정 재료는 충돌 경고에 쓰되 안전 후보로 만들지 않는다", () => {
+test("사진 OCR의 AI 추정 알레르겐은 avoid가 아니라 확인 요청을 만든다", () => {
   const scanned: MenuItem = {
     id: "scan-ai-estimate", storeId: "scan:test", name: "해물파전", nameEn: "Seafood Pancake",
     price: 16000, category: "전", description: "", emoji: "🍽️", spiceLevel: 0, crossContact: [],
@@ -23,8 +23,8 @@ test("사진 OCR의 AI 추정 재료는 충돌 경고에 쓰되 안전 후보로
   assert.equal(result.evidence.level, "generic-dish-reference");
   assert.equal(result.evidence.capabilities.canCompareKnownConflicts, true);
   assert.equal(result.evidence.capabilities.canSuggestCandidate, false);
-  assert.equal(result.verdict, "avoid");
-  assert.ok(result.reasons.some((reason) => reason.code === "ingredient-conflict" && reason.ingredient === "새우"));
+  assert.equal(result.verdict, "ask");
+  assert.ok(result.reasons.some((reason) => reason.code === "unverified-estimate" && reason.ingredient === "새우"));
 });
 
 test("검증된 메뉴이면서 프로필 충돌이 없을 때만 safe다", () => {

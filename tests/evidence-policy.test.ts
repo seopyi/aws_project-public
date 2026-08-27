@@ -34,7 +34,7 @@ test("공식 브랜드 자료도 현재 지점 판매 여부를 주장하지 않
   assert.match(evidence.limitationKo, /지점/);
 });
 
-test("AI 추정 재료는 보수적 충돌 비교에만 쓰고 공공 메뉴명·카테고리는 쓰지 않는다", () => {
+test("일반 음식 재료는 기준 데이터 대조를 허용하지만 안전 후보로 만들지 않는다", () => {
   assert.equal(evidenceAssessment("public-menu-only").capabilities.canCompareKnownConflicts, false);
   assert.equal(evidenceAssessment("generic-dish-reference").capabilities.canCompareKnownConflicts, true);
   assert.equal(evidenceAssessment("generic-dish-reference").capabilities.canSuggestCandidate, false);

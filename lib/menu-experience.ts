@@ -148,31 +148,46 @@ export function menuComparison(guide: MenuCultureGuide, language: Profile["langu
  * 메뉴판 없이, 카카오 카테고리만으로 입장 전에 발급하는 질문 카드.
  * 매장 메뉴 DB가 없어도 동작하는 것이 목적이므로 메뉴 관련 질문은 넣지 않는다.
  */
-export function buildPlaceCommunication(place: KakaoPlace, assessment: PlaceRiskAssessment, profile: Profile): StaffCommunication {
+/**
+ * 프로필의 알레르기·세부 식품·식이 조건을 4개 언어 문구 목록으로 편다.
+ *
+ * 장소용 카드와 메뉴용 카드가 같은 조건을 같은 표기로 말해야 하므로 한 곳에서만 만든다.
+ * 일본어·중국어는 여행자용 표기(`allergenTravelerLabels`)를 쓰고, 공식 19종 밖의 세부 식품은
+ * 번역이 없어 영문 표기를 그대로 둔다.
+ */
+function profileConditions(profile: Profile) {
   const officialAllergens = profile.allergies.map((id) => ALLERGEN_BY_ID.get(id)).filter(Boolean);
   const extraFoods = (profile.foodAllergens ?? [])
     .map((id) => FOOD_ALLERGEN_BY_ID.get(id))
     .filter((food) => food && !food.officialAllergen);
-  const conditionsKo = unique([
-    ...officialAllergens.map((item) => item?.labelKo ?? ""),
-    ...extraFoods.map((item) => item?.labelKo ?? ""),
-    ...profile.diets.map((diet) => dietLabels[diet].ko),
-  ]);
-  const conditionsEn = unique([
-    ...officialAllergens.map((item) => item?.labelEn ?? ""),
-    ...extraFoods.map((item) => item?.labelEn ?? ""),
-    ...profile.diets.map((diet) => dietLabels[diet].en),
-  ]);
-  const conditionsJa = unique([
-    ...profile.allergies.map((id) => allergenTravelerLabels[id].ja),
-    ...extraFoods.map((item) => item?.labelEn ?? ""),
-    ...profile.diets.map((diet) => localized(dietLabels[diet], "ja")),
-  ]);
-  const conditionsZh = unique([
-    ...profile.allergies.map((id) => allergenTravelerLabels[id].zh),
-    ...extraFoods.map((item) => item?.labelEn ?? ""),
-    ...profile.diets.map((diet) => localized(dietLabels[diet], "zh")),
-  ]);
+  return {
+    officialAllergens,
+    extraFoods,
+    conditionsKo: unique([
+      ...officialAllergens.map((item) => item?.labelKo ?? ""),
+      ...extraFoods.map((item) => item?.labelKo ?? ""),
+      ...profile.diets.map((diet) => dietLabels[diet].ko),
+    ]),
+    conditionsEn: unique([
+      ...officialAllergens.map((item) => item?.labelEn ?? ""),
+      ...extraFoods.map((item) => item?.labelEn ?? ""),
+      ...profile.diets.map((diet) => dietLabels[diet].en),
+    ]),
+    conditionsJa: unique([
+      ...profile.allergies.map((id) => allergenTravelerLabels[id].ja),
+      ...extraFoods.map((item) => item?.labelEn ?? ""),
+      ...profile.diets.map((diet) => localized(dietLabels[diet], "ja")),
+    ]),
+    conditionsZh: unique([
+      ...profile.allergies.map((id) => allergenTravelerLabels[id].zh),
+      ...extraFoods.map((item) => item?.labelEn ?? ""),
+      ...profile.diets.map((diet) => localized(dietLabels[diet], "zh")),
+    ]),
+  };
+}
+
+export function buildPlaceCommunication(place: KakaoPlace, assessment: PlaceRiskAssessment, profile: Profile): StaffCommunication {
+  const { officialAllergens, extraFoods, conditionsKo, conditionsEn, conditionsJa, conditionsZh } = profileConditions(profile);
   const questions: StaffQuestion[] = [];
 
   if (assessment.rule) {
@@ -276,30 +291,7 @@ function unique(items: string[]): string[] {
 }
 
 export function buildStaffCommunication(menu: JudgedMenu | MenuItem, profile: Profile): StaffCommunication {
-  const officialAllergens = profile.allergies.map((id) => ALLERGEN_BY_ID.get(id)).filter(Boolean);
-  const extraFoods = (profile.foodAllergens ?? [])
-    .map((id) => FOOD_ALLERGEN_BY_ID.get(id))
-    .filter((food) => food && !food.officialAllergen);
-  const conditionsKo = unique([
-    ...officialAllergens.map((item) => item?.labelKo ?? ""),
-    ...extraFoods.map((item) => item?.labelKo ?? ""),
-    ...profile.diets.map((diet) => dietLabels[diet].ko),
-  ]);
-  const conditionsEn = unique([
-    ...officialAllergens.map((item) => item?.labelEn ?? ""),
-    ...extraFoods.map((item) => item?.labelEn ?? ""),
-    ...profile.diets.map((diet) => dietLabels[diet].en),
-  ]);
-  const conditionsJa = unique([
-    ...profile.allergies.map((id) => allergenTravelerLabels[id].ja),
-    ...extraFoods.map((item) => item?.labelEn ?? ""),
-    ...profile.diets.map((diet) => localized(dietLabels[diet], "ja")),
-  ]);
-  const conditionsZh = unique([
-    ...profile.allergies.map((id) => allergenTravelerLabels[id].zh),
-    ...extraFoods.map((item) => item?.labelEn ?? ""),
-    ...profile.diets.map((diet) => localized(dietLabels[diet], "zh")),
-  ]);
+  const { officialAllergens, extraFoods, conditionsKo, conditionsEn, conditionsJa, conditionsZh } = profileConditions(profile);
 
   const questions: StaffQuestion[] = [];
   const allergenConditionsKo = unique([...officialAllergens.map((item) => item?.labelKo ?? ""), ...extraFoods.map((item) => item?.labelKo ?? "")]);

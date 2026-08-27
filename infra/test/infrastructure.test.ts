@@ -109,10 +109,11 @@ test("운영 알람과 Bedrock Guardrail은 기본으로 만들어진다", () =>
   template.resourceCountIs("AWS::Bedrock::Guardrail", 1);
   template.resourceCountIs("AWS::Bedrock::GuardrailVersion", 1);
   template.hasResourceProperties("AWS::Bedrock::Guardrail", {
+    // 입력에서 BLOCK하면 메뉴판 사진에서 온 정상 입력까지 502가 된다. 차단은 출력에서만 한다.
     TopicPolicyConfig: Match.objectLike({
       TopicsConfig: Match.arrayWith([
-        Match.objectLike({ Name: "AllergySafetyVerdict", Type: "DENY" }),
-        Match.objectLike({ Name: "MedicalAdvice", Type: "DENY" }),
+        Match.objectLike({ Name: "AllergySafetyVerdict", Type: "DENY", InputAction: "NONE", OutputAction: "BLOCK" }),
+        Match.objectLike({ Name: "MedicalAdvice", Type: "DENY", InputAction: "NONE", OutputAction: "BLOCK" }),
       ]),
     }),
   });

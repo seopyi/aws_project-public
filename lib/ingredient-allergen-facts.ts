@@ -3,10 +3,10 @@ import {
   lookupStoredIngredientEvidence,
   lookupStoredMenuGenIngredients,
 } from "@/lib/db/allergen-reference-repository";
-import type { ReferenceAllergenFact } from "@/lib/ingredient-allergen-resolution";
-import type { Allergen } from "@/lib/types";
 
-function append(map: Map<string, ReferenceAllergenFact[]>, key: string, fact: ReferenceAllergenFact): void {
+import type { Allergen, IngredientAllergenEvidence } from "@/lib/types";
+
+function append(map: Map<string, IngredientAllergenEvidence[]>, key: string, fact: IngredientAllergenEvidence): void {
   const current = map.get(key) ?? [];
   current.push(fact);
   map.set(key, current);
@@ -18,9 +18,9 @@ function append(map: Map<string, ReferenceAllergenFact[]>, key: string, fact: Re
  */
 export async function fetchIngredientAllergenFacts(
   ingredientNames: string[],
-): Promise<Map<string, ReferenceAllergenFact[]>> {
+): Promise<Map<string, IngredientAllergenEvidence[]>> {
   const names = [...new Set(ingredientNames.map((name) => name.trim()).filter(Boolean))];
-  const facts = new Map<string, ReferenceAllergenFact[]>();
+  const facts = new Map<string, IngredientAllergenEvidence[]>();
   if (names.length === 0) return facts;
 
   const [menuGenRows, evidenceRows] = await Promise.all([

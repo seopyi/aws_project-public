@@ -6,6 +6,18 @@ export type RestaurantLinkStatus = "kakao-place-id" | "franchise-branch-exact" |
 export type PlaceDataTargetType = "seoul-tourism-restaurant" | "franchise-brand";
 export type PlaceDataLinkStatus = "auto-exact" | "manual-confirmed";
 export type PlaceDataMatchMethod = "name-branch-district-exact" | "name-district-unique" | "brand-alias-exact" | "manual";
+export type RestaurantLinkLabelKey =
+  | "nearby.link.franchiseExact"
+  | "nearby.link.brandReference"
+  | "nearby.link.publicExact"
+  | "nearby.link.publicSuggested"
+  | "nearby.link.publicAmbiguous"
+  | "nearby.link.unlinked"
+  | "nearby.link.placeDatabase";
+export type RestaurantMenuSourceKey =
+  | "nearby.menuSource.officialBrand"
+  | "nearby.menuSource.brandReference"
+  | "nearby.menuSource.placeDatabase";
 
 export interface PlaceDataLink {
   kakaoPlaceId: string;
@@ -98,11 +110,11 @@ export interface RestaurantRecommendation {
   place: KakaoPlace;
   evidence: EvidenceAssessment;
   linkStatus: RestaurantLinkStatus;
-  linkLabel: string;
+  linkLabelKey: RestaurantLinkLabelKey;
   placeIdentity: "exact" | "candidate" | "unlinked";
   menuDataScope: "verified-place" | "historical-public" | "brand-reference" | "none";
   placeLink?: PlaceDataLink;
-  menuSource?: string;
+  menuSourceKey?: RestaurantMenuSourceKey;
   menuVerifiedAt?: string;
   brandDisclosure?: {
     brandId: string;

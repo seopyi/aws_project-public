@@ -22,9 +22,16 @@ export function judgeMenu(menu: MenuItem, profile: Profile): JudgedMenu {
 
   if (evidence.capabilities.canCompareKnownConflicts) {
     for (const ingredient of menu.ingredients) {
-      const allergyHits = ingredient.allergens?.filter((item) => effectiveAllergies.has(item)) ?? [];
+      // 과거 저장본이나 외부 요청이 AI 추정을 `allergens`에 직접 넣어도 avoid로 승격하지 않는다.
+      const hasUnverifiedSource = ingredient.allergenSource === "ai-estimate"
+        || (menu.provenance?.source === "ai-menu-scan" && ingredient.allergenSource === undefined);
+      const allergyHits = hasUnverifiedSource
+        ? []
+        : ingredient.allergens?.filter((item) => effectiveAllergies.has(item)) ?? [];
       const foodHits = ingredient.foodAllergens?.filter((item) => selectedFoodAllergens.includes(item)) ?? [];
-      const dietHits = ingredient.violates?.filter((item) => profile.diets.includes(item)) ?? [];
+      const dietHits = hasUnverifiedSource
+        ? []
+        : ingredient.violates?.filter((item) => profile.diets.includes(item)) ?? [];
       if (allergyHits.length > 0 || foodHits.length > 0 || dietHits.length > 0) {
         conflicts.set(ingredient.name, {
           code: "ingredient-conflict",
@@ -34,7 +41,10 @@ export function judgeMenu(menu: MenuItem, profile: Profile): JudgedMenu {
       }
       for (const food of foodHits) conflictingFoods.add(food);
 
-      const unverifiedHits = ingredient.unverifiedAllergens?.filter((item) => effectiveAllergies.has(item)) ?? [];
+      const unverifiedHits = [...new Set([
+        ...(ingredient.unverifiedAllergens ?? []),
+        ...(hasUnverifiedSource ? ingredient.allergens ?? [] : []),
+      ])].filter((item) => effectiveAllergies.has(item));
       if (unverifiedHits.length > 0) {
         unverified.set(ingredient.name, {
           code: "unverified-estimate",

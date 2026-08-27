@@ -6,16 +6,15 @@ import {
   hasUnverifiedAllergenEstimate,
   resolveIngredientAllergens,
   resolveIngredientListAllergens,
-  type ReferenceAllergenFact,
 } from "@/lib/ingredient-allergen-resolution";
-import type { Ingredient } from "@/lib/types";
+import type { Ingredient, IngredientAllergenEvidence } from "@/lib/types";
 
 function ingredient(value: Partial<Ingredient> & { name: string }): Ingredient {
   return { nameEn: value.name, ...value };
 }
 
 test("기준 데이터가 재료를 알면 AI 추정 알레르겐을 대체한다", () => {
-  const facts: ReferenceAllergenFact[] = [
+  const facts: IngredientAllergenEvidence[] = [
     { source: "rda-menugen", allergens: ["milk"], detail: "메뉴젠 표준 재료 생크림" },
   ];
   const resolved = resolveIngredientAllergens(
@@ -29,20 +28,20 @@ test("기준 데이터가 재료를 알면 AI 추정 알레르겐을 대체한�
   assert.deepEqual(resolved.unverifiedAllergens, ["peanut"]);
 });
 
-test("기준 데이터가 모르는 재료는 AI 추정을 유지하고 출처를 표시한다", () => {
+test("기준 데이터가 모르는 재료의 AI 추정은 확인 후보로만 유지한다", () => {
   const resolved = resolveIngredientAllergens(
     ingredient({ name: "특제소스", allergens: ["soy"] }),
     [],
   );
 
-  assert.deepEqual(resolved.allergens, ["soy"]);
+  assert.equal(resolved.allergens, undefined);
   assert.equal(resolved.allergenSource, "ai-estimate");
-  assert.equal(resolved.unverifiedAllergens, undefined);
+  assert.deepEqual(resolved.unverifiedAllergens, ["soy"]);
 });
 
 test("여러 기준 자료의 알레르겐은 합집합으로 확정한다", () => {
   // 메뉴젠에 등록된 알레르겐이 없어도 자체 Ingredient DB가 아는 간장은 대두·밀을 유지해야 한다.
-  const facts: ReferenceAllergenFact[] = [
+  const facts: IngredientAllergenEvidence[] = [
     { source: "rda-menugen", allergens: [], detail: "메뉴젠 표준 재료 간장 · 등록된 알레르겐 없음" },
   ];
   const resolved = resolveIngredientAllergens(ingredient({ name: "간장", allergens: [] }), facts);
@@ -52,7 +51,7 @@ test("여러 기준 자료의 알레르겐은 합집합으로 확정한다", () 
 });
 
 test("기준 데이터가 알레르겐 없음을 확인하면 AI 주장만 남는다", () => {
-  const facts: ReferenceAllergenFact[] = [
+  const facts: IngredientAllergenEvidence[] = [
     { source: "rda-menugen", allergens: [], detail: "메뉴젠 표준 재료 무 · 등록된 알레르겐 없음" },
   ];
   const resolved = resolveIngredientAllergens(
@@ -65,7 +64,7 @@ test("기준 데이터가 알레르겐 없음을 확인하면 AI 주장만 남�
 });
 
 test("식약처 C002 보조 근거만으로는 AI 추정을 대체하지 않는다", () => {
-  const facts: ReferenceAllergenFact[] = [
+  const facts: IngredientAllergenEvidence[] = [
     { source: "reference-db", allergens: ["wheat"], detail: "C002 신고 원재료 사례" },
   ];
   const resolved = resolveIngredientAllergens(
@@ -73,13 +72,24 @@ test("식약처 C002 보조 근거만으로는 AI 추정을 대체하지 않는�
     facts,
   );
 
-  // 보조 근거는 경고를 늘리는 방향으로만 합쳐지고 출처는 미확인으로 남는다.
-  assert.deepEqual([...resolved.allergens ?? []].sort(), ["soy", "wheat"]);
+  // 보조 근거는 확인 후보를 늘리지만 확정 알레르겐으로 승격되지 않는다.
+  assert.equal(resolved.allergens, undefined);
+  assert.deepEqual([...resolved.unverifiedAllergens ?? []].sort(), ["soy", "wheat"]);
   assert.equal(resolved.allergenSource, "ai-estimate");
 });
 
+test("권위 자료가 있어도 C002 보조 알레르겐은 확정 목록으로 승격하지 않는다", () => {
+  const resolved = resolveIngredientAllergens(ingredient({ name: "혼합소스" }), [
+    { source: "rda-menugen", allergens: ["soy"], detail: "메뉴젠 표준 재료" },
+    { source: "reference-db", allergens: ["wheat"], detail: "C002 신고 원재료 사례" },
+  ]);
+
+  assert.deepEqual(resolved.allergens, ["soy"]);
+  assert.deepEqual(resolved.unverifiedAllergens, ["wheat"]);
+});
+
 test("확정된 알레르겐에서 식단 제약을 다시 파생한다", () => {
-  const facts: ReferenceAllergenFact[] = [
+  const facts: IngredientAllergenEvidence[] = [
     { source: "rda-menugen", allergens: ["pork"], detail: "메뉴젠 표준 재료 삼겹살" },
   ];
   const resolved = resolveIngredientAllergens(ingredient({ name: "삼겹살" }), facts);
@@ -90,7 +100,7 @@ test("확정된 알레르겐에서 식단 제약을 다시 파생한다", () => 
 });
 
 test("기존 식단 제약은 알레르겐이 바뀌어도 제거하지 않는다", () => {
-  const facts: ReferenceAllergenFact[] = [
+  const facts: IngredientAllergenEvidence[] = [
     { source: "rda-menugen", allergens: [], detail: "메뉴젠 표준 재료 어묵" },
   ];
   const resolved = resolveIngredientAllergens(
@@ -127,7 +137,7 @@ test("자체 Ingredient DB와 식약처 분류어를 코드만으로 확인한�
 test("재료 목록에 정규화한 이름으로 근거를 연결한다", () => {
   const resolved = resolveIngredientListAllergens(
     [ingredient({ name: "생 크림", allergens: ["peanut"] })],
-    new Map([["생크림", [{ source: "rda-menugen", allergens: ["milk"], detail: "메뉴젠" } as ReferenceAllergenFact]]]),
+    new Map([["생크림", [{ source: "rda-menugen", allergens: ["milk"], detail: "메뉴젠" } as IngredientAllergenEvidence]]]),
   );
 
   assert.deepEqual(resolved[0].allergens, ["milk"]);
@@ -140,7 +150,7 @@ test("미확인 추정이 남아 있는지 알려준다", () => {
   ]), false);
 
   assert.equal(hasUnverifiedAllergenEstimate([
-    ingredient({ name: "특제소스", allergens: ["soy"], allergenSource: "ai-estimate" }),
+    ingredient({ name: "특제소스", unverifiedAllergens: ["soy"], allergenSource: "ai-estimate" }),
   ]), true);
 });
 

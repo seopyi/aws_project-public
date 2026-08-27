@@ -68,6 +68,13 @@ test("표준 PostgreSQL 스키마와 실제 카탈로그 행 수가 일치한다
       AND column_name = 'normalized_aliases'
   `);
   assert.equal(aliasColumn.rowCount, 1);
+  const localizedMenuColumn = await queryDatabase<{ column_name: string }>(`
+    SELECT column_name FROM information_schema.columns
+    WHERE table_schema = current_schema()
+      AND table_name = 'menus'
+      AND column_name = 'localized_descriptions'
+  `);
+  assert.equal(localizedMenuColumn.rowCount, 1);
 });
 
 test("장소 정확 링크는 멱등 저장되고 같은 카카오 장소의 다른 대상은 덮어쓰지 않는다", { skip: !databaseConfigured }, async () => {
@@ -159,6 +166,7 @@ test("촬영 메뉴는 사용자 확인 전에는 미연결이고 확인 뒤에�
     price: 16000,
     category: "파스타",
     description: "",
+    localizedDescriptions: { ko: "조개를 넣은 파스타", en: "Pasta with clams" },
     emoji: "🍝",
     spiceLevel: 0,
     ingredients: [],
@@ -167,6 +175,8 @@ test("촬영 메뉴는 사용자 확인 전에는 미연결이고 확인 뒤에�
   assert.equal(observation.placeLinkStatus, "unlinked");
   assert.equal(observation.restaurantHints?.nameText, "오후의 파스타");
   assert.equal(observation.menus[0].storeId, `scan:${observation.id}`);
+  const reloadedMenu = await store.getMenu("scan-db-place-link-test");
+  assert.deepEqual(reloadedMenu?.localizedDescriptions, { ko: "조개를 넣은 파스타", en: "Pasta with clams" });
 
   await store.recordScanPlaceCandidate(observation.id, {
     id: "kakao-place-123",

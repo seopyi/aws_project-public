@@ -25,7 +25,8 @@ DB 대조 함수(`lookupStoredIngredientEvidence`, `menuGenIngredientAllergens`,
 - 대체 자격이 있는 자료: 메뉴젠 표준 재료(`menugen_ingredients`), 메뉴젠 매핑 스냅샷
   (`ingredient_allergen_evidence`), 자체 Ingredient DB, 식약처 19종 명칭 매칭
 - 대체 자격이 없는 보조 자료: 식약처 C002 가공제품 신고 사례. 신뢰도 0.42의 간접 근거라
-  단독으로 재료를 확정하지 못한다. 경고를 늘리는 방향으로만 합친다.
+  단독으로 재료를 확정하지 못하고, 권위 자료가 함께 있어도 검증 알레르겐으로 승격하지 않는다.
+  C002 알레르겐은 `unverifiedAllergens`에 남아 직원 확인 질문만 만든다.
 - 여러 자료가 같은 재료를 알면 **합집합**으로 확정한다. 한 자료의 누락이 다른 자료의 확인을
   지우지 않게 하기 위해서다.
 
@@ -63,9 +64,16 @@ DB 대조 함수(`lookupStoredIngredientEvidence`, `menuGenIngredientAllergens`,
 - 추가: `lib/ingredient-allergen-resolution.ts`(순수 함수), `lib/ingredient-allergen-facts.ts`(DB 조회)
 - 추가: `lookupStoredMenuGenIngredients()` in `lib/db/allergen-reference-repository.ts`
 - 변경: `lib/types.ts`에 `allergenSource`, `allergenSourceDetail`, `unverifiedAllergens` 추가
-- 변경: `lib/scan.ts`가 저장 전에 해석을 적용하고, 식단 제약 파생 로직을 공유 함수로 이동
+- 변경: `lib/scan.ts` 파사드와 `lib/scan/*` 내부 모듈이 저장 전에 해석을 적용하고, 식단 제약 파생 로직을 공유 함수로 이동
 - 변경: `lib/judge.ts`가 미확인 주장을 `ask`로 처리
-- 검증: `tests/ingredient-allergen-resolution.test.ts` 12건
+- 검증: `tests/ingredient-allergen-resolution.test.ts`가 AI 단독 추정과 C002 보조 자료를 검증 목록에서 분리하는 계약을 포함
+
+## 2026-08-27 재검증
+
+- 전체 앱 검사: 221개 중 210 Passed, 선택적 PostgreSQL 통합 11개 Skipped, 0 Failed. TypeScript 검사도 통과했다.
+- 실제 PostgreSQL 통합 검사: 16/16 Passed.
+- 로컬 Docker 메뉴 분석 표본: HTTP 200, `clova-bedrock` 경로에서 메뉴 3개를 반환하고 관찰 기록을 저장했다.
+- 모듈 책임 분리와 공개 파사드 유지 근거는 [2026-08-27 핵심 모듈 책임 경계](./2026-08-27-core-module-boundaries.md)에 기록했다.
 
 ## 한계
 

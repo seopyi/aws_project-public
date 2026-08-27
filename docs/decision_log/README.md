@@ -35,3 +35,5 @@
 - [2026-08-26 · 초기 AWS 런타임을 단일 EC2 MVP로 전환](2026-08-26-cost-optimized-ec2-mvp.md)
 - [2026-08-27 · EC2 PostgreSQL 전체 데이터 이관과 검증 가능한 S3 복구 경로](2026-08-27-ec2-postgresql-backup-restore.md)
 - [2026-08-27 · 메뉴 분석 중 전체 음식 지식 자동 보강](2026-08-27-automatic-full-menu-knowledge-enrichment.md)
+- [2026-08-27 · Bedrock 가드레일 입력 경계와 메뉴 분석 부분 복구](2026-08-27-bedrock-guardrail-scope-and-scan-resilience.md)
+- [2026-08-27 · 핵심 모듈 공개 계약을 유지한 책임 분리](2026-08-27-core-module-boundaries.md)

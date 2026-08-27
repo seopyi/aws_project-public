@@ -64,6 +64,17 @@ export type IngredientAllergenSource =
   | "taxonomy"
   | "ai-estimate";
 
+/**
+ * 재료 하나의 알레르겐을 뒷받침한 근거 한 줄이다.
+ * 대표 출처(`Ingredient.allergenSource`)로 접히기 전의 원본이라, 화면이 "왜 이렇게 판단했는지"를
+ * 출처별로 펼쳐 보여줄 때 사용한다.
+ */
+export interface IngredientAllergenEvidence {
+  source: IngredientAllergenSource;
+  allergens: Allergen[];
+  detail: string;
+}
+
 export interface Ingredient {
   name: string;
   nameEn: string;
@@ -73,6 +84,8 @@ export interface Ingredient {
   allergenSource?: IngredientAllergenSource;
   /** 근거로 남길 사람이 읽는 설명. 화면에서 "왜 이렇게 판단했는지" 표시에 쓴다. */
   allergenSourceDetail?: string;
+  /** 대표 출처 하나로 접기 전의 근거 전부. 근거 패널이 출처별로 펼쳐 보여준다. */
+  allergenEvidence?: IngredientAllergenEvidence[];
   /**
    * 기준 데이터가 확인하지 못한 AI 주장 알레르겐이다.
    * 버리지 않고 남겨서 `avoid` 대신 `ask`를 유발하는 데만 사용한다.
@@ -203,6 +216,8 @@ export interface DishKnowledgeRecord {
   nameEn: string;
   category: string;
   description: string;
+  /** AI 또는 공식 카탈로그가 제공한 지원 언어별 일반 설명이다. */
+  localizedDescriptions?: Partial<Record<AppLanguage, string>>;
   typicalSpiceLevel: number;
   typicalIngredients: Ingredient[];
   cultureGuide?: MenuCultureGuide;
@@ -219,7 +234,7 @@ export interface MenuDishKnowledgeReference {
   localizationStatus: DishKnowledgeRecord["localizationStatus"];
   reused: boolean;
   /** 추가 AI 호출 없이 바로 쓸 수 있는지, 사용자가 상세 확인을 선택할 수 있는지 표시한다. */
-  enrichmentStatus?: "ready" | "available" | "recognition-review";
+  enrichmentStatus?: "ready" | "available" | "recognition-review" | "safety-review";
 }
 
 export interface MenuItem {
@@ -230,6 +245,7 @@ export interface MenuItem {
   price: number;
   category: string;
   description: string;
+  localizedDescriptions?: Partial<Record<AppLanguage, string>>;
   emoji: string;
   spiceLevel: number;
   ingredients: Ingredient[];
@@ -441,17 +457,6 @@ export interface RuntimeState {
   scanObservations: ScanObservation[];
 }
 
-export type EvidenceSource = "vlm" | "menu" | "ingredient-db" | "rda-menugen" | "mfds-c002" | "restaurant";
-export type Likelihood = "high" | "possible";
-
-export interface AllergenEvidence {
-  source: EvidenceSource;
-  label: string;
-  detail: string;
-  confidence: number;
-  observedAt?: string;
-}
-
 export interface IuisProteinDetail {
   allergenId?: string;
   name: string;
@@ -480,17 +485,6 @@ export interface IuisIsoallergenDetail {
   updatedAt?: string;
 }
 
-export interface AllergenFinding {
-  allergen: Allergen;
-  code: number;
-  labelKo: string;
-  labelEn: string;
-  likelihood: Likelihood;
-  score: number;
-  evidence: AllergenEvidence[];
-  standardDetails: IuisProteinDetail[];
-}
-
 export interface DataSourceStatus {
   id: "rda-menugen" | "mfds-c002" | "who-iuis" | "ingredient-db" | "taxonomy";
   name: string;
@@ -501,12 +495,4 @@ export interface DataSourceStatus {
   message: string;
   recordCount?: number;
   checkedAt: string;
-}
-
-export interface AllergenAnalysis {
-  dishName: string;
-  findings: AllergenFinding[];
-  sources: DataSourceStatus[];
-  requiresRestaurantConfirmation: true;
-  generatedAt: string;
 }

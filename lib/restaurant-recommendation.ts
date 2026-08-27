@@ -171,13 +171,15 @@ export function recommendRestaurants(
         place,
         evidence,
         linkStatus: franchisePlaceLink ? "franchise-branch-exact" : "official-brand-reference",
-        linkLabel: franchisePlaceLink
-          ? "카카오 지점 ↔ 프랜차이즈 브랜드 정확 연결 · 지점 판매 미확인"
-          : "카카오 상호 ↔ 브랜드 알레르기 자료 참고 연결",
+        linkLabelKey: franchisePlaceLink
+          ? "nearby.link.franchiseExact"
+          : "nearby.link.brandReference",
         placeIdentity: franchisePlaceLink ? "exact" : "candidate",
         menuDataScope: "brand-reference",
         ...(franchisePlaceLink ? { placeLink: franchisePlaceLink } : {}),
-        menuSource: brandDisclosure.evidenceLevel === "official-brand" ? "브랜드 공식 알레르기 자료" : "출처 미검증 브랜드 참고표",
+        menuSourceKey: brandDisclosure.evidenceLevel === "official-brand"
+          ? "nearby.menuSource.officialBrand"
+          : "nearby.menuSource.brandReference",
         menuVerifiedAt: brandDisclosure.dataAsOf,
         brandDisclosure: {
           brandId: brandDisclosure.brandId,
@@ -203,9 +205,9 @@ export function recommendRestaurants(
       linkStatus: datasetMatch.status === "exact"
         ? "seoul-tourism-exact"
         : datasetMatch.status === "suggested" ? "seoul-tourism-suggested" : "seoul-tourism-ambiguous",
-      linkLabel: datasetMatch.status === "exact"
-        ? "카카오 지점 ↔ 서울관광재단 식당 정확 연결 · 현재 판매 미확인"
-        : datasetMatch.status === "suggested" ? "서울관광재단 메뉴 1순위 후보" : "서울관광재단 동명 식당 후보 확인 필요",
+      linkLabelKey: datasetMatch.status === "exact"
+        ? "nearby.link.publicExact"
+        : datasetMatch.status === "suggested" ? "nearby.link.publicSuggested" : "nearby.link.publicAmbiguous",
       placeIdentity: datasetMatch.status === "exact" ? "exact" : "candidate",
       menuDataScope: "historical-public",
       ...(datasetMatch.placeLink ? { placeLink: datasetMatch.placeLink } : {}),
@@ -224,7 +226,7 @@ export function recommendRestaurants(
       place,
       evidence,
       linkStatus: "unlinked",
-      linkLabel: "카카오 장소만 · 실제 메뉴 미연결",
+      linkLabelKey: "nearby.link.unlinked",
       placeIdentity: "unlinked",
       menuDataScope: "none",
       menus: [],
@@ -245,10 +247,10 @@ export function recommendRestaurants(
       place,
       evidence,
       linkStatus: "kakao-place-id",
-      linkLabel: "카카오 식당 ID ↔ 우리 메뉴 DB 일치",
+      linkLabelKey: "nearby.link.placeDatabase",
       placeIdentity: "exact",
       menuDataScope: "verified-place",
-      menuSource: record.source,
+      menuSourceKey: "nearby.menuSource.placeDatabase",
       menuVerifiedAt: record.verifiedAt,
       menus,
       checkableMenuCount: menus.length,

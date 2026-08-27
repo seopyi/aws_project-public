@@ -1,9 +1,9 @@
 import { queryDatabase } from "@/lib/db/pool";
 import {
-  searchableKFoodText,
   type KFoodCatalogSearchOptions,
   type LocalizedKFoodCatalogItem,
 } from "@/lib/kfood-catalog-core";
+import { normalizeFoodText } from "@/lib/food-text";
 import type { KFoodCatalog, KFoodRecipeIngredient, KFoodRecipeRecord } from "@/lib/types";
 
 interface CatalogMetaRow {
@@ -76,7 +76,7 @@ export async function getKFoodCatalogCounts(): Promise<{
 
 async function searchOfficial(options: KFoodCatalogSearchOptions): Promise<{ total: number; items: LocalizedKFoodCatalogItem[] }> {
   const locale = options.locale ?? "ko";
-  const query = searchableKFoodText((options.query ?? "").slice(0, 100));
+  const query = normalizeFoodText((options.query ?? "").slice(0, 100));
   const limit = Math.min(100, Math.max(1, Math.trunc(options.limit ?? 20)));
   const result = await queryDatabase<OfficialRow>(`
     SELECT
@@ -137,7 +137,7 @@ function compactRecipe(row: RecipeRow): LocalizedKFoodCatalogItem["recipe"] {
 
 async function searchRecipes(options: KFoodCatalogSearchOptions): Promise<{ total: number; items: LocalizedKFoodCatalogItem[] }> {
   const locale = options.locale ?? "ko";
-  const query = searchableKFoodText((options.query ?? "").slice(0, 100));
+  const query = normalizeFoodText((options.query ?? "").slice(0, 100));
   const status = options.status ?? "all";
   const limit = Math.min(100, Math.max(1, Math.trunc(options.limit ?? 20)));
   const result = await queryDatabase<RecipeRow>(`

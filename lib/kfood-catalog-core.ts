@@ -1,10 +1,7 @@
+import { normalizeFoodText } from "@/lib/food-text";
 import type { KFoodLocale, KFoodLocalizationStatus, KFoodRecipeRecord } from "@/lib/types";
 
 export const KFOOD_LOCALES: KFoodLocale[] = ["ko", "en", "ja", "zh-CN", "zh-TW"];
-
-export function searchableKFoodText(value: string): string {
-  return value.normalize("NFC").toLocaleLowerCase().replace(/[\s\p{P}\p{S}]+/gu, "");
-}
 
 export function normalizeKFoodLocale(value: unknown): KFoodLocale {
   const locale = typeof value === "string" ? value.trim().toLowerCase().replace("_", "-") : "";

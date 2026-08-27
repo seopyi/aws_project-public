@@ -1,12 +1,12 @@
 import { apiError } from "@/lib/api-error";
 import { handleRoute } from "@/lib/api-response";
 import { judgeMenus } from "@/lib/judge";
-import type { MenuItem, Profile } from "@/lib/types";
+import { parseJudgeRequest } from "@/lib/judge-request";
 
 export async function POST(request: Request) {
   return handleRoute(async () => {
-    const body = (await request.json()) as { menus?: MenuItem[]; profile?: Profile };
-    if (!body.profile || !Array.isArray(body.menus)) throw apiError("JUDGE_INPUT_REQUIRED", 400);
-    return { menus: judgeMenus(body.menus, body.profile) };
+    const parsed = parseJudgeRequest(await request.json());
+    if (!parsed.ok) throw apiError(parsed.error, 400);
+    return { menus: judgeMenus(parsed.value.menus, parsed.value.profile) };
   }, { fallback: "REQUEST_BODY_INVALID", fallbackStatus: 400 });
 }

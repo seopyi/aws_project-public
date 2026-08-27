@@ -14,7 +14,7 @@ const comparisonBasisKeys: Record<FoodReferenceRegion, TranslationKey> = {
 
 export function MenuCultureGuide({ menu, language }: { menu: MenuItem; language: Profile["language"] }) {
   const { t } = useI18n();
-  if (menu.dishKnowledge?.enrichmentStatus === "available" || menu.dishKnowledge?.enrichmentStatus === "recognition-review") return null;
+  if (menu.dishKnowledge?.enrichmentStatus === "available" || menu.dishKnowledge?.enrichmentStatus === "recognition-review" || menu.dishKnowledge?.enrichmentStatus === "safety-review") return null;
   const guide = menuCultureGuide(menu);
   const comparisonRegion = comparisonRegionForLanguage(language);
   const sourceKey: TranslationKey = menu.dishKnowledge?.source === "ai-generated" ? "culture.source.ai" : "culture.source.reference";

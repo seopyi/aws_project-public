@@ -2,7 +2,7 @@ import type { C002Row } from "@/data/fixtures/c002";
 import { normalizeReferenceName } from "@/lib/allergen-reference";
 import { DatabaseConfigError, queryDatabase } from "@/lib/db/pool";
 import type { MenuGenDish } from "@/lib/integrations/rda-menugen";
-import type { Allergen, EvidenceSource } from "@/lib/types";
+import type { Allergen } from "@/lib/types";
 
 interface StoredLookup<T> {
   available: boolean;
@@ -35,7 +35,7 @@ interface C002StoredRow extends C002Row {
 export interface StoredIngredientEvidence {
   ingredient: string;
   allergen: Allergen;
-  source: Extract<EvidenceSource, "rda-menugen" | "mfds-c002">;
+  source: "rda-menugen" | "mfds-c002";
   detail: string;
   confidence: number;
   observedAt: string;

@@ -5,6 +5,7 @@ import { AppHeader } from "@/components/AppHeader";
 import { AllergenEvidencePanel } from "@/components/AllergenEvidencePanel";
 import { NearbyRestaurantExplorer } from "@/components/NearbyRestaurantExplorer";
 import { FoodAllergenPicker } from "@/components/FoodAllergenPicker";
+import { DietaryNeedsPicker } from "@/components/DietaryNeedsPicker";
 import { MenuCultureGuide } from "@/components/MenuCultureGuide";
 import { ProfileQuickEditor } from "@/components/ProfileQuickEditor";
 import { SafetyConsentGate, type OnboardingPreferences } from "@/components/SafetyConsentGate";
@@ -13,19 +14,19 @@ import { I18nProvider } from "@/components/I18nProvider";
 import { CustomerBottomNav, type CustomerScreen as AppStep } from "@/components/CustomerBottomNav";
 import { useProfileMemory } from "@/components/hooks/useProfileMemory";
 import { useScanPlaceLink } from "@/components/hooks/useScanPlaceLink";
+import { useCustomerMenuAnalysis } from "@/components/hooks/useCustomerMenuAnalysis";
 import { EatSafeIcon } from "@/components/ui/EatSafeIcons";
 import { FoodPixelSprite } from "@/components/ui/FoodPixelSprite";
 import { AllergenChip, Button, Card, StatusBadge, StepIndicator, type SafetyStatus } from "@/components/ui/EatSafePrimitives";
 import { browserLocale } from "@/lib/app-language";
 import { localizedDishDescription } from "@/lib/dish-knowledge";
 import { CONSENT_STORAGE_KEY, readConsent, readConsentPreferences, serializeConsent, type ConsentPreferences, type ConsentState } from "@/lib/consent-storage";
-import { ApiFailure } from "@/lib/api-error";
 import { formatCurrency, formatDate, formatDateTime, translate, translateApiFailure, type TranslationKey, type TranslationParams } from "@/lib/i18n";
-import { MENU_ANALYSIS_STORAGE_KEY, readStoredMenuAnalysis, serializeStoredMenuAnalysis } from "@/lib/menu-analysis-storage";
+import { MENU_ANALYSIS_STORAGE_KEY } from "@/lib/menu-analysis-storage";
 import { TRIP_DAY_OPTIONS, normalizeTripDays } from "@/lib/profile-storage";
 import { summarizeProfileConditions } from "@/lib/profile-condition-summary";
 import { compactMenuReason } from "@/lib/menu-verdict-display";
-import type { JudgedMenu, MenuItem, Profile, Verdict } from "@/lib/types";
+import type { JudgedMenu, MenuItem, Verdict } from "@/lib/types";
 
 const verdictMeta: Record<Verdict, { labelKey: TranslationKey; icon: string; helperKey: TranslationKey }> = {
   safe: { labelKey: "results.safe.label", icon: "✓", helperKey: "results.safe.helper" },
@@ -41,14 +42,9 @@ const verdictStatus: Record<Verdict, SafetyStatus> = {
 
 export default function CustomerApp() {
   const [step, setStep] = useState<AppStep>("home");
-  const [file, setFile] = useState<File | null>(null);
-  const [preview, setPreview] = useState<string | null>(null);
-  const [menus, setMenus] = useState<MenuItem[]>([]);
-  const [judged, setJudged] = useState<JudgedMenu[]>([]);
   const [filter, setFilter] = useState<Verdict | "all">("all");
   const [selected, setSelected] = useState<JudgedMenu | null>(null);
   const [staffMenu, setStaffMenu] = useState<JudgedMenu | null>(null);
-  const [loading, setLoading] = useState(false);
   const [notice, setNotice] = useState("");
   const [consent, setConsent] = useState<ConsentState | "checking">("checking");
   const [reviewingConsent, setReviewingConsent] = useState(false);
@@ -56,7 +52,6 @@ export default function CustomerApp() {
   const [quickProfileOpen, setQuickProfileOpen] = useState(false);
   const [profileSettingsOpen, setProfileSettingsOpen] = useState(false);
   const [nearbyProfileRevision, setNearbyProfileRevision] = useState(0);
-  const [scanObservationId, setScanObservationId] = useState<string | null>(null);
   const fileInput = useRef<HTMLInputElement>(null);
   const cameraInput = useRef<HTMLInputElement>(null);
   const activeDataMode = "live" as const;
@@ -68,13 +63,21 @@ export default function CustomerApp() {
   // 서버는 오류 코드만 보내므로 사용자에게 보여줄 문구는 항상 앱 언어로 여기서 고른다.
   const failureNotice = useMemo(() => (error: unknown, fallbackKey: TranslationKey) => translateApiFailure(profile.language, error, fallbackKey), [profile.language]);
   const scanPlace = useScanPlaceLink({ locationSharingAllowed, t, failureNotice, onNotice: setNotice });
-
-  useEffect(() => {
-    if (profile.diets.length === 0) return;
-    setProfile((current) => current.diets.length > 0 ? { ...current, diets: [] } : current);
-  }, [profile.diets.length, setProfile]);
-
-  useEffect(() => () => { if (preview) URL.revokeObjectURL(preview); }, [preview]);
+  const analysis = useCustomerMenuAnalysis({
+    profile,
+    savedProfileReady: profileMemory.ready,
+    scanPlace,
+    t,
+    failureNotice,
+    onNotice: setNotice,
+    onStep: setStep,
+    onBeforeScan: () => {
+      setSelected(null);
+      setStaffMenu(null);
+      setFilter("all");
+    },
+  });
+  const { preview, menus, judged, loading } = analysis;
 
   useEffect(() => {
     try {
@@ -84,20 +87,6 @@ export default function CustomerApp() {
     } catch {
       // 저장소를 못 쓰면 기록은 남기지 못하지만 고지는 그대로 보여준다.
       setConsent("pending");
-    }
-  }, []);
-
-  useEffect(() => {
-    try {
-      const stored = readStoredMenuAnalysis(window.localStorage.getItem(MENU_ANALYSIS_STORAGE_KEY));
-      if (stored.status === "restored") {
-        setMenus(stored.menus);
-        setJudged(stored.judged);
-      } else if (stored.status === "invalid") {
-        window.localStorage.removeItem(MENU_ANALYSIS_STORAGE_KEY);
-      }
-    } catch {
-      // 저장소를 사용할 수 없어도 현재 세션의 분석은 계속 제공한다.
     }
   }, []);
 
@@ -145,28 +134,10 @@ export default function CustomerApp() {
     }
     setLocationSharingAllowed(false);
     scanPlace.reset();
-    setMenus([]);
-    setJudged([]);
+    analysis.reset();
     setSelected(null);
-    setScanObservationId(null);
     setConsent("pending");
     setNotice(t(cleared ? "profile.deleteDone" : "profile.deleteFailed"));
-  }
-
-  async function applyJudgement(nextMenus = menus, nextProfile = profile) {
-    const response = await fetch("/api/judge", {
-      method: "POST",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ menus: nextMenus, profile: nextProfile }),
-    });
-    if (!response.ok) throw new ApiFailure(((await response.json().catch(() => ({}))) as { error?: string }).error);
-    const data = (await response.json()) as { menus: JudgedMenu[] };
-    setJudged(data.menus);
-    try {
-      window.localStorage.setItem(MENU_ANALYSIS_STORAGE_KEY, serializeStoredMenuAnalysis(nextMenus, data.menus));
-    } catch {
-      // 기기 저장이 막혀도 현재 세션의 분석 결과는 유지한다.
-    }
   }
 
   const tripDays = normalizeTripDays(profile.tripDays);
@@ -180,21 +151,15 @@ export default function CustomerApp() {
   const savedProfileReady = profileMemory.ready;
   const appliedConditions = useMemo(() => summarizeProfileConditions(profile), [profile]);
 
-  function selectPhoto(next: File | null) {
-    setFile(next);
-    if (preview) URL.revokeObjectURL(preview);
-    setPreview(next ? URL.createObjectURL(next) : null);
-  }
-
   function onFile(event: ChangeEvent<HTMLInputElement>) {
-    selectPhoto(event.currentTarget.files?.[0] ?? null);
+    analysis.selectPhoto(event.currentTarget.files?.[0] ?? null);
     event.currentTarget.value = "";
   }
 
   function onCameraFile(event: ChangeEvent<HTMLInputElement>) {
     const next = event.currentTarget.files?.[0] ?? null;
     if (next) {
-      selectPhoto(next);
+      analysis.selectPhoto(next);
       setNotice("");
       setStep("home");
     }
@@ -202,71 +167,11 @@ export default function CustomerApp() {
   }
 
   async function scan() {
-    if (!file) {
-      setNotice(t("scan.error.photoRequired"));
-      fileInput.current?.click();
-      return;
-    }
-    const previousAnalysis = { menus, judged };
-    setLoading(true);
-    setNotice("");
-    setMenus([]);
-    setJudged([]);
-    setSelected(null);
-    setStaffMenu(null);
-    setFilter("all");
-    setScanObservationId(null);
-    try {
-      window.localStorage.removeItem(MENU_ANALYSIS_STORAGE_KEY);
-    } catch {
-      // 저장소를 사용할 수 없어도 새 분석은 진행한다.
-    }
-    scanPlace.startScan();
-    try {
-      const body = new FormData();
-      body.append("image", file);
-      body.append("language", profile.language);
-      const response = await fetch("/api/scan", { method: "POST", body });
-      const data = (await response.json()) as { menus?: MenuItem[]; mode?: "live"; scanner?: string; observationId?: string; knowledgeStats?: { reused: number; created: number; officialLocalizations: number }; error?: string };
-      if (!response.ok || !data.menus) throw new ApiFailure(data.error);
-      setMenus(data.menus);
-      if (data.observationId) {
-        setScanObservationId(data.observationId);
-        scanPlace.trackObservation(data.observationId);
-      }
-      if (savedProfileReady) {
-        await applyJudgement(data.menus, profile);
-        setStep("results");
-        setNotice(t("scan.notice.savedResult", { count: data.menus.length }));
-      } else {
-        setStep("profile");
-        setNotice(t("scan.notice.liveReady"));
-      }
-    } catch (error) {
-      setMenus(previousAnalysis.menus);
-      setJudged(previousAnalysis.judged);
-      if (previousAnalysis.menus.length > 0 || previousAnalysis.judged.length > 0) {
-        try {
-          window.localStorage.setItem(MENU_ANALYSIS_STORAGE_KEY, serializeStoredMenuAnalysis(previousAnalysis.menus, previousAnalysis.judged));
-        } catch {
-          // 저장소를 사용할 수 없어도 복구한 현재 세션 결과는 유지한다.
-        }
-      }
-      setNotice(failureNotice(error, "scan.error.analysis"));
-    } finally {
-      setLoading(false);
-    }
+    if (await analysis.scan() === "photo-required") fileInput.current?.click();
   }
 
   async function showResults() {
-    setLoading(true);
-    try {
-      await applyJudgement(menus, profile);
-      setStep("results");
-      setNotice("");
-    } finally {
-      setLoading(false);
-    }
+    await analysis.showResults();
   }
 
   const visibleMenus = filter === "all" ? shownMenus : shownMenus.filter((item) => item.verdict === filter);
@@ -349,6 +254,7 @@ export default function CustomerApp() {
             </div>
             <Card className="profile-card">
               <FoodAllergenPicker profile={profile} setProfile={setProfile} />
+              <DietaryNeedsPicker profile={profile} setProfile={setProfile} />
               <div className="button-row"><Button variant="ghost" type="button" onClick={() => setStep(menus.length > 0 ? "scan" : "home")}>{t("common.back")}</Button><Button type="button" onClick={() => { if (menus.length > 0) { void showResults(); } else { setStep("home"); setNotice(t("profile.saved")); } }} disabled={loading}>{loading ? t("profile.saving") : menus.length > 0 ? t("profile.saveAndResults") : t("common.save")}</Button></div>
             </Card>
           </section>
@@ -384,6 +290,7 @@ export default function CustomerApp() {
             <section className="applied-profile-summary" aria-label={t("results.applied")}>
               <div className="applied-profile-title"><span><strong>{t("results.applied")}</strong><small>{t("results.appliedHelp")}</small></span><button type="button" onClick={() => setStep("profile")}>{t("results.edit")}</button></div>
               <div className="applied-profile-row"><b>{t("results.allergies")}</b><div>{appliedConditions.allergies.length > 0 ? appliedConditions.allergies.map((label) => <span className="allergy" key={label}>{label}</span>) : <span className="empty">{t("common.none")}</span>}</div></div>
+              <div className="applied-profile-row"><b>{t("profile.diet")}</b><div>{appliedConditions.diets.length > 0 ? appliedConditions.diets.map((label) => <span className="diet" key={label}>{label}</span>) : <span className="empty">{t("common.none")}</span>}</div></div>
             </section>
             <div className="summary-grid" aria-label={t("results.summaryAria")}>
               {(["safe", "ask", "avoid"] as Verdict[]).map((verdict) => <button type="button" key={verdict} className={`summary ${verdict} ${filter === verdict ? "selected" : ""}`} onClick={() => setFilter(filter === verdict ? "all" : verdict)}><span className="status-icon">{verdictMeta[verdict].icon}</span><div><strong>{counts[verdict]}</strong><small>{t(verdictMeta[verdict].labelKey)}</small></div></button>)}
@@ -401,6 +308,7 @@ export default function CustomerApp() {
                   </button>
                   <div className="menu-action-row">
                     {menu.dishKnowledge?.enrichmentStatus === "recognition-review" && <span className="menu-recognition-review">△ {t("results.enrich.recognitionReview")}</span>}
+                    {menu.dishKnowledge?.enrichmentStatus === "safety-review" && <span className="menu-recognition-review">△ {t("results.enrich.safetyReview")}</span>}
                     <button className="staff-show-button" type="button" onClick={() => setStaffMenu(menu)}>💬 {t("results.showStaff")}</button>
                   </div>
                 </article>;
@@ -426,7 +334,7 @@ export default function CustomerApp() {
           <button className="modal-close" type="button" onClick={() => setSelected(null)} aria-label={t("results.detailClose")}>×</button>
           <div className="detail-hero"><span><FoodPixelSprite food={selected} size="lg"/></span><div><div className="detail-status-row"><div className={`verdict-pill ${selected.verdict}`}>{verdictMeta[selected.verdict].icon} {t(verdictMeta[selected.verdict].labelKey)}</div>{!selected.verifiedAt && <span className="verification-note">{t("results.unverifiedShort")}</span>}</div><h2 id="detail-title">{selected.name}<small>{selected.nameEn}</small></h2><strong>{formatCurrency(profile.language, selected.price)}</strong></div></div>
           <section className="menu-description-card" aria-label={t("results.menuDescription")}><strong>{t(descriptionLabel(selected))}</strong><p>{localizedDishDescription(selected, profile.language)}</p><small>{t("results.description.scope")}</small></section>
-          <AllergenEvidencePanel menu={selected} profile={profile} dataMode={activeDataMode}/>
+          <AllergenEvidencePanel menu={selected} profile={profile}/>
           {selected.verifiedAt && <div className="verified-box">✓ {t("results.verified", { name: selected.verifiedBy ?? "", date: formatDate(profile.language, selected.verifiedAt) })}<small>{t("results.verifiedHelp")}</small></div>}
           <MenuCultureGuide menu={selected} language={profile.language}/>
           <div className="detail-actions"><button className="button staff full" type="button" onClick={() => setStaffMenu(selected)}>💬 {t("results.confirmMenu")}</button></div>

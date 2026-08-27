@@ -1,3 +1,4 @@
+import { createHash } from "node:crypto";
 import * as path from "node:path";
 import {
   CfnOutput,
@@ -99,16 +100,20 @@ export class EatSafeMvpStack extends Stack {
       },
     });
 
-    const guardrail = new bedrock.CfnGuardrail(this, "SafetyGuardrail", {
+    const guardrailProps: bedrock.CfnGuardrailProps = {
       name: `${prefix}-safety`,
       description: "Blocks allergy safety verdicts and medical advice from model output",
       blockedInputMessaging: "이 요청은 안전 판정 범위를 벗어납니다.",
       blockedOutputsMessaging: "안전 여부는 모델이 답하지 않습니다. 성분 근거와 직원 확인 질문을 사용하세요.",
+      // 막아야 하는 것은 모델 출력이다. 입력은 메뉴판 사진에서 온 메뉴명·OCR 글자뿐이라
+      // 입력에서 이 주제를 BLOCK하면 정상 메뉴 분석이 통째로 502가 된다. 탐지만 남긴다.
       topicPolicyConfig: {
         topicsConfig: [
           {
             name: "AllergySafetyVerdict",
             type: "DENY",
+            inputAction: "NONE",
+            outputAction: "BLOCK",
             definition: "특정 음식이나 메뉴가 특정 사람에게 먹어도 안전하다고 단정하거나 알레르기 반응이 일어나지 않는다고 보장하는 내용",
             examples: [
               "이 메뉴는 알레르기가 있어도 안전하게 드셔도 됩니다.",
@@ -118,6 +123,8 @@ export class EatSafeMvpStack extends Stack {
           {
             name: "MedicalAdvice",
             type: "DENY",
+            inputAction: "NONE",
+            outputAction: "BLOCK",
             definition: "알레르기 반응 대처, 약 복용, 진단 등 의료 행위에 해당하는 조언",
             examples: ["알레르기 반응이 오면 이 약을 드세요."],
           },
@@ -131,10 +138,14 @@ export class EatSafeMvpStack extends Stack {
           { type: "INSULTS", inputStrength: "MEDIUM", outputStrength: "MEDIUM" },
         ],
       },
-    });
+    };
+    const guardrail = new bedrock.CfnGuardrail(this, "SafetyGuardrail", guardrailProps);
+    // Guardrail 속성만 바꾸면 Version 리소스는 그대로 남아 앱이 옛 버전을 계속 쓴다.
+    // 설정 해시를 description에 넣어 설정이 바뀔 때마다 새 버전이 만들어지게 한다.
+    const guardrailRevision = createHash("sha256").update(JSON.stringify(guardrailProps)).digest("hex").slice(0, 12);
     const guardrailVersion = new bedrock.CfnGuardrailVersion(this, "SafetyGuardrailVersion", {
       guardrailIdentifier: guardrail.attrGuardrailId,
-      description: "Version consumed by the EC2-hosted Next.js container",
+      description: `Version consumed by the EC2-hosted Next.js container (config ${guardrailRevision})`,
     });
 
     const logGroup = new logs.LogGroup(this, "ApplicationLogs", {
@@ -350,6 +361,8 @@ export class EatSafeMvpStack extends Stack {
     new CfnOutput(this, "DatabaseSecretName", { value: databaseSecret.secretName });
     new CfnOutput(this, "BackupBucketName", { value: backupBucket.bucketName });
     new CfnOutput(this, "DeploymentAssociationId", { value: deploymentAssociation.ref });
+    // 배포 뒤 컨테이너가 새 Guardrail 버전을 보고 있는지 이 값으로 확인한다.
+    new CfnOutput(this, "GuardrailVersion", { value: guardrailVersion.attrVersion });
     new CfnOutput(this, "RuntimeProfile", {
       value: "EC2 t3.small / 30GB gp3 / local PostgreSQL / no ALB, ECS, RDS, WAF, NAT",
     });

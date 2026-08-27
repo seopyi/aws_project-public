@@ -2,11 +2,11 @@ import rawCatalog from "@/data/generated/kfood-catalog.json";
 import {
   KFOOD_LOCALES,
   normalizeKFoodLocale,
-  searchableKFoodText,
   type KFoodCatalogKind,
   type KFoodCatalogSearchOptions,
   type LocalizedKFoodCatalogItem,
 } from "@/lib/kfood-catalog-core";
+import { normalizeFoodText } from "@/lib/food-text";
 import type {
   KFoodCatalog,
   KFoodLocale,
@@ -25,7 +25,7 @@ export const kfoodCatalog = rawCatalog as unknown as KFoodCatalog;
 const officialById = new Map(kfoodCatalog.officialMenus.map((menu) => [menu.id, menu]));
 
 function searchable(value: string): string {
-  return searchableKFoodText(value);
+  return normalizeFoodText(value);
 }
 
 function officialSearchText(menu: KFoodOfficialMenu): string {

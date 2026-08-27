@@ -1,5 +1,6 @@
 import assert from "node:assert/strict";
 import test from "node:test";
+import { ALLERGEN_BY_CODE, ALLERGEN_TAXONOMY } from "@/data/allergens";
 import {
   allergenIdsFromText,
   c002MaterialAllergens,
@@ -28,4 +29,11 @@ test("C002 원재료 사례에서는 제품명이 아니라 원재료명의 알�
     PRDLST_NM: "크림맛 과자",
     RAWMTRL_NM: "탈지대두, 소맥(밀)",
   }), ["soy", "wheat"]);
+});
+
+test("공식 taxonomy는 1~19 코드를 빠짐없이 가진다", () => {
+  assert.equal(ALLERGEN_TAXONOMY.length, 19);
+  assert.deepEqual(ALLERGEN_TAXONOMY.map((item) => item.code), Array.from({ length: 19 }, (_, index) => index + 1));
+  assert.equal(ALLERGEN_BY_CODE.get(9)?.id, "shrimp");
+  assert.equal(ALLERGEN_BY_CODE.get(17)?.id, "squid");
 });

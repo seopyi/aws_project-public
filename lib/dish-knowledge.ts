@@ -1,3 +1,4 @@
+import { normalizeFoodText } from "@/lib/food-text";
 import { translate } from "@/lib/i18n";
 import type { AppLanguage, DishKnowledgeRecord, MenuItem } from "@/lib/types";
 
@@ -20,15 +21,18 @@ export function userFacingDishDescription(description: string, name: string): st
 }
 
 /** 검수 전 일반 문구만 사용자의 언어로 바꾸고, 검수된 설명 원문은 그대로 보여 준다. */
-export function localizedDishDescription(menu: Pick<MenuItem, "name" | "description">, language: AppLanguage): string {
-  if (!dishDescriptionNeedsRefresh(menu.description)) return menu.description;
+export function localizedDishDescription(menu: Pick<MenuItem, "name" | "description" | "localizedDescriptions">, language: AppLanguage): string {
+  const localized = menu.localizedDescriptions?.[language]?.trim();
+  if (localized) return localized;
+  if (language === "ko" && !dishDescriptionNeedsRefresh(menu.description)) return menu.description;
   const dishName = menu.name.trim();
   if (language === "ko" || !dishName) return generalDishDescription(menu.name);
   return translate(language, "results.description.general", { name: dishName });
 }
 
+/** 음식 지식 레코드의 조회 키다. `dishKnowledgeId`가 이 값을 DB id로 굳히므로 규칙을 바꾸면 기존 키가 어긋난다. */
 export function normalizeDishName(value: string): string {
-  return value.normalize("NFC").toLocaleLowerCase().replace(/[\s\p{P}\p{S}]+/gu, "");
+  return normalizeFoodText(value);
 }
 
 export function dishKnowledgeId(nameKo: string): string {
@@ -48,6 +52,7 @@ export function curatedDishKnowledge(menu: MenuItem, observedAt: string): DishKn
     nameEn: menu.nameEn,
     category: menu.category,
     description: menu.description,
+    ...(menu.localizedDescriptions ? { localizedDescriptions: structuredClone(menu.localizedDescriptions) } : {}),
     typicalSpiceLevel: menu.spiceLevel,
     typicalIngredients: structuredClone(menu.ingredients),
     ...(menu.cultureGuide ? { cultureGuide: structuredClone(menu.cultureGuide) } : {}),
@@ -67,6 +72,9 @@ export function mergeDishKnowledge(existing: DishKnowledgeRecord, incoming: Dish
     && !dishDescriptionNeedsRefresh(incoming.description);
   return {
     ...existing,
+    ...(incoming.localizedDescriptions ? {
+      localizedDescriptions: { ...existing.localizedDescriptions, ...incoming.localizedDescriptions },
+    } : {}),
     ...(replacesLegacyAiDescription ? {
       nameEn: incoming.nameEn,
       category: incoming.category,

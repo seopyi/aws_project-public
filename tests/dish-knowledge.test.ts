@@ -45,7 +45,7 @@ test("내부 검수 대기 문구는 사용자용 일반 설명으로 바꾼다"
   );
 });
 
-test("검수 전 일반 문구는 사용자의 언어로 보여 주고 검수된 설명은 원문을 유지한다", () => {
+test("언어별 설명을 우선 사용하고 번역이 없으면 한국어 원문을 외국어 화면에 노출하지 않는다", () => {
   const unreviewed = { name: "북어국", description: LEGACY_UNREVIEWED_DESCRIPTION };
   assert.equal(
     localizedDishDescription(unreviewed, "ko"),
@@ -53,8 +53,13 @@ test("검수 전 일반 문구는 사용자의 언어로 보여 주고 검수된
   );
   assert.match(localizedDishDescription(unreviewed, "en"), /^General reference information based on the dish name "북어국"\./);
   assert.match(localizedDishDescription(unreviewed, "ja"), /^「북어국」/);
-  const reviewed = { name: "북어국", description: "말린 명태를 맑게 끓인 국이다." };
-  assert.equal(localizedDishDescription(reviewed, "en"), reviewed.description);
+  const reviewed = {
+    name: "북어국",
+    description: "말린 명태를 맑게 끓인 국이다.",
+    localizedDescriptions: { en: "A clear soup commonly made with dried pollock." },
+  };
+  assert.equal(localizedDishDescription(reviewed, "en"), reviewed.localizedDescriptions.en);
+  assert.match(localizedDishDescription(reviewed, "ja"), /^「북어국」/);
 });
 
 test("예전 AI 임시 설명은 새로 생성된 음식 설명으로 교체한다", () => {

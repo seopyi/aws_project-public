@@ -1,61 +1,82 @@
 "use client";
 
-import { useEffect, useState } from "react";
 import { useI18n } from "@/components/I18nProvider";
-import type { AllergenAnalysis, AllergenFinding, JudgedMenu, Profile } from "@/lib/types";
+import type { IngredientAllergenSource, JudgedMenu, Profile } from "@/lib/types";
+import type { TranslationKey } from "@/lib/i18n";
 import { evidenceLabelKey, evidenceLimitationKey } from "@/lib/evidence-policy";
-import { summarizePersonalAllergenRisk } from "@/lib/personal-allergen-summary";
+import { summarizePersonalAllergenRisk, type PersonalAllergenMatch } from "@/lib/personal-allergen-summary";
 
-function FindingList({ findings, language }: { findings: AllergenFinding[]; language: Profile["language"] }) {
+const SOURCE_KEYS: Record<IngredientAllergenSource, TranslationKey> = {
+  "rda-menugen": "evidence.source.rdaMenugen",
+  "reference-db": "evidence.source.referenceDb",
+  "ingredient-db": "evidence.source.ingredientDb",
+  taxonomy: "evidence.source.taxonomy",
+  "ai-estimate": "evidence.source.aiEstimate",
+};
+
+function MatchList({ matches, language }: { matches: PersonalAllergenMatch[]; language: Profile["language"] }) {
   const { t } = useI18n();
   return <div className="finding-list">
-    {findings.slice(0, 8).map((finding) => <article className="finding" key={finding.allergen}>
+    {matches.slice(0, 8).map((match) => <article className="finding" key={match.allergen}>
       <div className="finding-summary">
-        <span className={`likelihood ${finding.likelihood}`}>{t(finding.likelihood === "high" ? "evidence.high" : "evidence.possible")}</span>
-        <strong>{language === "ko" ? finding.labelKo : finding.labelEn}{language === "ko" && <small>{finding.labelEn}</small>}</strong>
+        {/* 기준 데이터 확인 여부가 곧 avoid/ask를 가르는 기준이라, 판정과 같은 값을 그대로 보여준다. */}
+        <span className={`likelihood ${match.verified ? "high" : "possible"}`}>
+          {t(match.verified ? "evidence.verified" : "evidence.unverified")}
+        </span>
+        <strong>{language === "ko" ? match.labelKo : match.labelEn}{language === "ko" && <small>{match.labelEn}</small>}</strong>
       </div>
-      <ul>{finding.evidence.slice(0, 3).map((item) => <li key={`${item.source}-${item.detail}`}><b>{item.label}</b><span>{item.detail}</span></li>)}</ul>
+      <ul>{match.ingredients.slice(0, 3).map((ingredient) => <li key={ingredient.name}>
+        <b>{language === "ko" ? ingredient.name : ingredient.nameEn}</b>
+        <span>{[t(SOURCE_KEYS[ingredient.source]), ingredient.detail].filter(Boolean).join(" · ")}</span>
+      </li>)}</ul>
     </article>)}
   </div>;
 }
 
-export function AllergenEvidencePanel({ menu, profile, dataMode }: { menu: JudgedMenu; profile: Profile; dataMode: "fixture" | "live" }) {
+/**
+ * 판정 근거 패널.
+ *
+ * 판정에 이미 사용한 `menu.ingredients`만 읽는다. 예전에는 재료 이름만 서버로 보내
+ * 별도 엔진이 알레르겐을 처음부터 다시 계산했고, 그 결과가 `menu.verdict`와 어긋날 수 있었다.
+ */
+export function AllergenEvidencePanel({ menu, profile }: { menu: JudgedMenu; profile: Profile }) {
   const { t } = useI18n();
-  const [analysis, setAnalysis] = useState<AllergenAnalysis | null>(null);
-  const [error, setError] = useState("");
   const canCompareKnownConflicts = menu.evidence.capabilities.canCompareKnownConflicts;
+  const summary = summarizePersonalAllergenRisk(menu, profile);
 
-  useEffect(() => {
-    let cancelled = false;
-    setAnalysis(null);
-    setError("");
-    if (!canCompareKnownConflicts) return () => { cancelled = true; };
-    fetch("/api/allergens/analyze", {
-      method: "POST",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ dishName: menu.name, ingredients: menu.ingredients.map((item) => item.name), dataMode }),
-    }).then(async (response) => {
-      const data = (await response.json()) as { analysis?: AllergenAnalysis; error?: string };
-      if (!response.ok || !data.analysis) throw new Error(data.error ?? t("evidence.fetchFailed"));
-      if (!cancelled) setAnalysis(data.analysis);
-    }).catch((reason) => { if (!cancelled) setError(reason instanceof Error ? reason.message : t("evidence.fetchFailed")); });
-    return () => { cancelled = true; };
-  }, [menu, dataMode, canCompareKnownConflicts, t]);
+  return <section className={`allergen-evidence ${summary.tone}`} aria-labelledby="allergen-evidence-title">
+    <div className="evidence-heading">
+      <div>
+        <span>{summary.icon}</span>
+        <div>
+          <h3 id="allergen-evidence-title">{t("evidence.title")}</h3>
+          <p>{t("evidence.lead")}</p>
+        </div>
+      </div>
+      {summary.matches.length > 0 && <small>{t("evidence.warningCount", { count: summary.matches.length })}</small>}
+    </div>
 
-  const summary = analysis ? summarizePersonalAllergenRisk(menu, profile, analysis.findings) : null;
-  const panelTone = summary?.tone ?? (menu.verdict === "safe" ? "safe" : menu.verdict === "avoid" ? "avoid" : "ask");
+    {menu.evidence.level !== "generic-dish-reference" && <div className={`evidence-scope-row ${menu.evidence.level}`}>
+      <div><strong>{t(evidenceLabelKey(menu.evidence.level))}</strong><p>{t(evidenceLimitationKey(menu.evidence.level))}</p></div>
+    </div>}
 
-  return <section className={`allergen-evidence ${panelTone}`} aria-labelledby="allergen-evidence-title">
-    <div className="evidence-heading"><div><span>{panelTone === "safe" ? "✓" : panelTone === "avoid" ? "!" : panelTone === "info" ? "i" : "△"}</span><div><h3 id="allergen-evidence-title">{t("evidence.title")}</h3><p>{t("evidence.lead")}</p></div></div>{summary && summary.matchingFindings.length > 0 && <small>{t("evidence.warningCount", { count: summary.matchingFindings.length })}</small>}</div>
-    {menu.evidence.level !== "generic-dish-reference" && <div className={`evidence-scope-row ${menu.evidence.level}`}><div><strong>{t(evidenceLabelKey(menu.evidence.level))}</strong><p>{t(evidenceLimitationKey(menu.evidence.level))}</p></div></div>}
-    {!canCompareKnownConflicts && <div className="restaurant-warning"><p><strong>{t("evidence.unverifiedWarning")}</strong>{t(evidenceLimitationKey(menu.evidence.level))}</p></div>}
-    {canCompareKnownConflicts && !analysis && !error && <div className="evidence-loading"><span/><p>{t("evidence.loadingSimple")}</p></div>}
-    {canCompareKnownConflicts && error && <div className="evidence-error">{t("evidence.error", { error })}</div>}
-    {canCompareKnownConflicts && analysis && summary && <>
-      <div className={`personal-allergen-summary ${summary.tone}`} role="status"><span>{summary.icon}</span><div><strong>{summary.title}</strong><p>{summary.description}</p></div></div>
+    {!canCompareKnownConflicts && <div className="restaurant-warning">
+      <p><strong>{t("evidence.unverifiedWarning")}</strong>{t(evidenceLimitationKey(menu.evidence.level))}</p>
+    </div>}
 
-      {summary.matchingFindings.length > 0 && <section className="personal-allergen-matches" aria-label={t("evidence.matchesAria")}><h4>{t("evidence.matches")}</h4><FindingList findings={summary.matchingFindings} language={profile.language}/></section>}
+    {canCompareKnownConflicts && <>
+      <div className={`personal-allergen-summary ${summary.tone}`} role="status">
+        <span>{summary.icon}</span>
+        <div>
+          <strong>{t(summary.titleKey, summary.params)}</strong>
+          <p>{t(summary.descriptionKey, summary.params)}</p>
+        </div>
+      </div>
 
+      {summary.matches.length > 0 && <section className="personal-allergen-matches" aria-label={t("evidence.matchesAria")}>
+        <h4>{t("evidence.matches")}</h4>
+        <MatchList matches={summary.matches} language={profile.language}/>
+      </section>}
     </>}
   </section>;
 }

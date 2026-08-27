@@ -237,29 +237,32 @@ $secretName = Get-StackOutput "EatSafeMvpStack" "ExternalApiSecretName"
 $associationId = Get-StackOutput "EatSafeMvpStack" "DeploymentAssociationId"
 $instanceId = Get-StackOutput "EatSafeMvpStack" "InstanceId"
 $backupBucket = Get-StackOutput "EatSafeMvpStack" "BackupBucketName"
+$guardrailVersion = Get-StackOutput "EatSafeMvpStack" "GuardrailVersion"
 $roleArn = Get-StackOutput "EatSafeCicdStack" "GitHubDeployRoleArn"
 
 if ($SyncSecrets) {
     Write-Host "[5/6] 외부 API 키 동기화와 무중단 컨테이너 재배포"
     Sync-ExternalSecrets -SecretName $secretName
-    $previousExecutionId = Invoke-Aws @(
-        "ssm", "describe-association-executions",
-        "--region", $Region,
-        "--association-id", $associationId,
-        "--max-results", "1",
-        "--query", "AssociationExecutions[0].ExecutionId",
-        "--output", "text"
-    )
-    $null = Invoke-Aws @(
-        "ssm", "start-associations-once",
-        "--region", $Region,
-        "--association-ids", $associationId
-    )
-    Wait-AssociationSuccess -AssociationId $associationId -PreviousExecutionId $previousExecutionId
 }
 else {
-    Write-Host "[5/6] API 키 동기화 생략 (-SyncSecrets로 활성화)"
+    Write-Host "[5/6] 무중단 컨테이너 재배포 (API 키 동기화는 -SyncSecrets로 활성화)"
 }
+# 컨테이너 교체와 Guardrail 버전 반영은 CloudFormation이 아니라 이 Association이 한다.
+# 여기서 기다리지 않으면 아래 스모크 테스트가 아직 살아 있는 이전 컨테이너를 통과시킨다.
+$previousExecutionId = Invoke-Aws @(
+    "ssm", "describe-association-executions",
+    "--region", $Region,
+    "--association-id", $associationId,
+    "--max-results", "1",
+    "--query", "AssociationExecutions[0].ExecutionId",
+    "--output", "text"
+)
+$null = Invoke-Aws @(
+    "ssm", "start-associations-once",
+    "--region", $Region,
+    "--association-ids", $associationId
+)
+Wait-AssociationSuccess -AssociationId $associationId -PreviousExecutionId $previousExecutionId
 
 Write-Host "[6/6] 공개 URL 스모크 테스트"
 $healthy = $false
@@ -290,5 +293,6 @@ Write-Host ""
 Write-Host "EC2 MVP 배포 완료: $websiteUrl"
 Write-Host "상태 확인: $websiteUrl/api/health"
 Write-Host "SSM 관리 인스턴스: $instanceId"
+Write-Host "적용된 Bedrock Guardrail 버전: $guardrailVersion"
 Write-Host "PostgreSQL 백업 버킷: $backupBucket"
 Write-Host "확장형 EatSafeApplicationStack은 이 명령으로 배포하거나 변경하지 않습니다."

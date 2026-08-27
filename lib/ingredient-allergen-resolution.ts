@@ -1,17 +1,8 @@
 import { allergensMentionedIn } from "@/data/allergens";
 import { findIngredientKnowledge } from "@/data/ingredient-db";
 import { normalizeReferenceName } from "@/lib/allergen-reference";
-import type { Allergen, Diet, Ingredient, IngredientAllergenSource } from "@/lib/types";
+import type { Allergen, Diet, Ingredient, IngredientAllergenEvidence, IngredientAllergenSource } from "@/lib/types";
 
-/**
- * 재료 하나에 대한 기준 데이터 확인 결과다.
- * AI 추정과 명확히 구분하기 위해 어떤 자료가 무엇을 근거로 말했는지 함께 남긴다.
- */
-export interface ReferenceAllergenFact {
-  source: IngredientAllergenSource;
-  allergens: Allergen[];
-  detail: string;
-}
 
 /**
  * AI 추정을 대체할 자격이 있는 자료다.
@@ -55,8 +46,8 @@ export function dietViolationsFromAllergens(allergens: Allergen[]): Diet[] {
  * 코드에 내장된 기준 데이터만으로 재료를 확인한다.
  * PostgreSQL이 없거나 스냅샷이 비어 있어도 이 경로는 항상 동작한다.
  */
-export function builtInReferenceFacts(ingredientName: string): ReferenceAllergenFact[] {
-  const facts: ReferenceAllergenFact[] = [];
+export function builtInReferenceFacts(ingredientName: string): IngredientAllergenEvidence[] {
+  const facts: IngredientAllergenEvidence[] = [];
 
   const knowledge = findIngredientKnowledge(ingredientName);
   if (knowledge) {
@@ -79,7 +70,7 @@ export function builtInReferenceFacts(ingredientName: string): ReferenceAllergen
   return facts;
 }
 
-function representativeSource(facts: ReferenceAllergenFact[]): ReferenceAllergenFact {
+function representativeSource(facts: IngredientAllergenEvidence[]): IngredientAllergenEvidence {
   const ranked = [...facts].sort(
     (a, b) => SOURCE_PRIORITY.indexOf(a.source) - SOURCE_PRIORITY.indexOf(b.source),
   );
@@ -97,30 +88,33 @@ function representativeSource(facts: ReferenceAllergenFact[]): ReferenceAllergen
  */
 export function resolveIngredientAllergens(
   ingredient: Ingredient,
-  databaseFacts: ReferenceAllergenFact[] = [],
+  databaseFacts: IngredientAllergenEvidence[] = [],
 ): Ingredient {
   const facts = [...databaseFacts, ...builtInReferenceFacts(ingredient.name)];
   // 이전에 미확인으로 남겨둔 주장도 다시 후보에 넣는다.
   // 그래야 나중에 스냅샷이 갱신됐을 때 같은 재료가 확인 상태로 승격된다.
   const claimed = [...new Set([...(ingredient.allergens ?? []), ...(ingredient.unverifiedAllergens ?? [])])];
   const authoritative = facts.filter((fact) => AUTHORITATIVE_SOURCES.has(fact.source));
+  const supporting = facts.filter((fact) => !AUTHORITATIVE_SOURCES.has(fact.source));
 
   if (authoritative.length === 0) {
-    // 기준 데이터가 모르는 재료다. C002 같은 보조 사례는 경고를 늘리는 방향으로만 합친다.
-    const supporting = facts.flatMap((fact) => fact.allergens);
-    const allergens = [...new Set([...claimed, ...supporting])];
-    const { unverifiedAllergens: _previous, ...rest } = ingredient;
+    // 기준 데이터가 모르는 재료다. AI와 C002 보조 사례는 확정 목록이 아니라 확인 후보로만 남긴다.
+    const unverified = [...new Set([...claimed, ...supporting.flatMap((fact) => fact.allergens)])];
+    const { allergens: _claimed, unverifiedAllergens: _previous, ...rest } = ingredient;
     return {
       ...rest,
-      ...(allergens.length > 0 ? { allergens } : {}),
+      ...(unverified.length > 0 ? { unverifiedAllergens: unverified } : {}),
       allergenSource: "ai-estimate",
       allergenSourceDetail: "기준 데이터에 없는 재료라 AI 추정을 유지했어요. 매장 확인이 필요합니다.",
-      ...dietFields(ingredient, allergens),
+      ...evidenceField(facts),
     };
   }
 
-  const verified = [...new Set(facts.flatMap((fact) => fact.allergens))];
-  const unverified = claimed.filter((allergen) => !verified.includes(allergen));
+  const verified = [...new Set(authoritative.flatMap((fact) => fact.allergens))];
+  const unverified = [...new Set([
+    ...claimed,
+    ...supporting.flatMap((fact) => fact.allergens),
+  ])].filter((allergen) => !verified.includes(allergen));
   const representative = representativeSource(authoritative);
   const { unverifiedAllergens: _previous, ...rest } = ingredient;
 
@@ -130,8 +124,32 @@ export function resolveIngredientAllergens(
     allergenSource: representative.source,
     allergenSourceDetail: representative.detail,
     ...(unverified.length > 0 ? { unverifiedAllergens: unverified } : {}),
+    ...evidenceField(facts),
     ...dietFields(ingredient, verified),
   };
+}
+
+/**
+ * 대표 출처 하나로 접기 전의 근거를 그대로 남긴다.
+ * 근거 패널이 "메뉴젠은 이렇게 말하고 자체 DB는 이렇게 말한다"를 나란히 보여줄 수 있어야 하므로,
+ * 판정에 쓰는 대표 출처와 별개로 원본을 보관한다. 같은 출처가 같은 문장을 반복하면 한 줄로 합친다.
+ */
+function evidenceField(facts: IngredientAllergenEvidence[]): Pick<Ingredient, "allergenEvidence"> {
+  const unique = new Map<string, IngredientAllergenEvidence>();
+  for (const fact of facts) {
+    if (fact.allergens.length === 0 && !fact.detail) continue;
+    const key = `${fact.source}::${fact.detail}`;
+    const current = unique.get(key);
+    if (current) {
+      current.allergens = [...new Set([...current.allergens, ...fact.allergens])];
+      continue;
+    }
+    unique.set(key, { source: fact.source, allergens: [...fact.allergens], detail: fact.detail });
+  }
+  const allergenEvidence = [...unique.values()].sort(
+    (a, b) => SOURCE_PRIORITY.indexOf(a.source) - SOURCE_PRIORITY.indexOf(b.source),
+  );
+  return allergenEvidence.length > 0 ? { allergenEvidence } : {};
 }
 
 function dietFields(ingredient: Ingredient, allergens: Allergen[]): Pick<Ingredient, "violates"> {
@@ -142,7 +160,7 @@ function dietFields(ingredient: Ingredient, allergens: Allergen[]): Pick<Ingredi
 /** 재료 목록 전체에 규칙을 적용한다. `factsByIngredient`의 키는 정규화한 재료명이다. */
 export function resolveIngredientListAllergens(
   ingredients: Ingredient[],
-  factsByIngredient: ReadonlyMap<string, ReferenceAllergenFact[]> = new Map(),
+  factsByIngredient: ReadonlyMap<string, IngredientAllergenEvidence[]> = new Map(),
 ): Ingredient[] {
   return ingredients.map((ingredient) => resolveIngredientAllergens(
     ingredient,

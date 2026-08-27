@@ -28,7 +28,7 @@ export function CustomerBottomNav({ screen, onHome, onNearby, onScan, onAnalysis
         <EatSafeIcon name="camera" size={27}/>
       </button>
       <button className="es-tab" type="button" onClick={onAnalysis} aria-current={screen === "scan" || screen === "results" ? "page" : undefined}>
-        <span className="es-tab__icon"><EatSafeIcon name="book"/></span><span>{t("nav.scan")}</span>
+        <span className="es-tab__icon"><EatSafeIcon name="book"/></span><span>{t("nav.analysisShort")}</span>
       </button>
       <button className="es-tab" type="button" onClick={onProfile} aria-current={screen === "profile" ? "page" : undefined}>
         <span className="es-tab__icon"><EatSafeIcon name="profile"/></span><span>{t("nav.profile")}</span>
