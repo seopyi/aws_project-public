@@ -51,11 +51,10 @@ test("menu analysis has its own tab while allergy and device settings share My i
   assert.match(customerApp, /className="analysis-menu-preview"/);
   assert.match(customerApp, /className="profile-title-row"/);
   assert.match(customerApp, /className="settings-entry"/);
-  const dietaryNeeds = source("components/DietaryNeedsPicker.tsx");
-  assert.match(customerApp, /<DietaryNeedsPicker profile=\{profile\} setProfile=\{setProfile\}/);
-  assert.match(quickEditor, /<DietaryNeedsPicker profile=\{draft\} setProfile=\{setDraft\}/);
-  assert.match(dietaryNeeds, /profile\.diet\.vegetarian/);
-  assert.doesNotMatch(customerApp, /profile\.diets\.length === 0/);
+  assert.doesNotMatch(customerApp, /DietaryNeedsPicker|t\("profile\.diet"\)/);
+  assert.doesNotMatch(quickEditor, /DietaryNeedsPicker|t\("profile\.diet"\)/);
+  assert.match(customerApp, /profile\.diets\.length === 0/);
+  assert.match(quickEditor, /diets: \[\]/);
   assert.doesNotMatch(allergenPicker, /className="food-group-next"/);
   assert.doesNotMatch(composition, /\.food-group-next/);
   assert.match(customerApp, /const cameraInput = useRef<HTMLInputElement>\(null\)/);

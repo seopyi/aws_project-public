@@ -2,7 +2,6 @@
 
 import { useState } from "react";
 import { FoodAllergenPicker } from "@/components/FoodAllergenPicker";
-import { DietaryNeedsPicker } from "@/components/DietaryNeedsPicker";
 import { useI18n } from "@/components/I18nProvider";
 import type { Profile } from "@/lib/types";
 
@@ -16,7 +15,7 @@ export function ProfileQuickEditor({ profile, onSave, onClose }: {
     ...profile,
     allergies: [...profile.allergies],
     foodAllergens: [...(profile.foodAllergens ?? [])],
-    diets: [...profile.diets],
+    diets: [],
   }));
 
   return <div className="quick-profile-backdrop" role="presentation" onMouseDown={onClose}>
@@ -27,7 +26,6 @@ export function ProfileQuickEditor({ profile, onSave, onClose }: {
         <button type="button" onClick={onClose} aria-label={t("quick.close")}>×</button>
       </header>
       <FoodAllergenPicker profile={draft} setProfile={setDraft}/>
-      <DietaryNeedsPicker profile={draft} setProfile={setDraft}/>
       <div className="quick-profile-actions"><button className="button ghost" type="button" onClick={onClose}>{t("common.cancel")}</button><button className="button primary" type="button" onClick={() => onSave(draft)}>{t("quick.save")}</button></div>
     </section>
   </div>;

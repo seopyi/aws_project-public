@@ -10,10 +10,10 @@ const menu = {
   crossContact: [],
 };
 
-test("판정 요청의 프로필과 메뉴를 중첩 구조까지 검사한다", () => {
+test("판정 요청의 중첩 구조를 검사하고 제거된 식이 조건은 판정에 전달하지 않는다", () => {
   const parsed = parseJudgeRequest({ profile, menus: [menu] });
   assert.equal(parsed.ok, true);
-  if (parsed.ok) assert.deepEqual(parsed.value.profile.diets, ["vegetarian"]);
+  if (parsed.ok) assert.deepEqual(parsed.value.profile.diets, []);
 });
 
 test("필수 판정 입력이 없으면 전용 오류를 반환한다", () => {

@@ -5,7 +5,6 @@ import { AppHeader } from "@/components/AppHeader";
 import { AllergenEvidencePanel } from "@/components/AllergenEvidencePanel";
 import { NearbyRestaurantExplorer } from "@/components/NearbyRestaurantExplorer";
 import { FoodAllergenPicker } from "@/components/FoodAllergenPicker";
-import { DietaryNeedsPicker } from "@/components/DietaryNeedsPicker";
 import { MenuCultureGuide } from "@/components/MenuCultureGuide";
 import { ProfileQuickEditor } from "@/components/ProfileQuickEditor";
 import { SafetyConsentGate, type OnboardingPreferences } from "@/components/SafetyConsentGate";
@@ -78,6 +77,12 @@ export default function CustomerApp() {
     },
   });
   const { preview, menus, judged, loading } = analysis;
+
+  // 고객 조건은 알레르기 식품만 받는다. 이전 버전에서 저장된 식이 조건도 다시 노출하거나 판정에 쓰지 않는다.
+  useEffect(() => {
+    if (profile.diets.length === 0) return;
+    setProfile((current) => current.diets.length > 0 ? { ...current, diets: [] } : current);
+  }, [profile.diets.length, setProfile]);
 
   useEffect(() => {
     try {
@@ -254,7 +259,6 @@ export default function CustomerApp() {
             </div>
             <Card className="profile-card">
               <FoodAllergenPicker profile={profile} setProfile={setProfile} />
-              <DietaryNeedsPicker profile={profile} setProfile={setProfile} />
               <div className="button-row"><Button variant="ghost" type="button" onClick={() => setStep(menus.length > 0 ? "scan" : "home")}>{t("common.back")}</Button><Button type="button" onClick={() => { if (menus.length > 0) { void showResults(); } else { setStep("home"); setNotice(t("profile.saved")); } }} disabled={loading}>{loading ? t("profile.saving") : menus.length > 0 ? t("profile.saveAndResults") : t("common.save")}</Button></div>
             </Card>
           </section>
@@ -290,7 +294,6 @@ export default function CustomerApp() {
             <section className="applied-profile-summary" aria-label={t("results.applied")}>
               <div className="applied-profile-title"><span><strong>{t("results.applied")}</strong><small>{t("results.appliedHelp")}</small></span><button type="button" onClick={() => setStep("profile")}>{t("results.edit")}</button></div>
               <div className="applied-profile-row"><b>{t("results.allergies")}</b><div>{appliedConditions.allergies.length > 0 ? appliedConditions.allergies.map((label) => <span className="allergy" key={label}>{label}</span>) : <span className="empty">{t("common.none")}</span>}</div></div>
-              <div className="applied-profile-row"><b>{t("profile.diet")}</b><div>{appliedConditions.diets.length > 0 ? appliedConditions.diets.map((label) => <span className="diet" key={label}>{label}</span>) : <span className="empty">{t("common.none")}</span>}</div></div>
             </section>
             <div className="summary-grid" aria-label={t("results.summaryAria")}>
               {(["safe", "ask", "avoid"] as Verdict[]).map((verdict) => <button type="button" key={verdict} className={`summary ${verdict} ${filter === verdict ? "selected" : ""}`} onClick={() => setFilter(filter === verdict ? "all" : verdict)}><span className="status-icon">{verdictMeta[verdict].icon}</span><div><strong>{counts[verdict]}</strong><small>{t(verdictMeta[verdict].labelKey)}</small></div></button>)}

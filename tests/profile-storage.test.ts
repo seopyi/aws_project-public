@@ -21,7 +21,7 @@ const profile: Profile = {
 };
 
 /** 복원된 프로필에는 정규화된 보관 기간이 항상 채워진다. */
-const restoredShape: Profile = { ...profile, foodAllergens: [], tripDays: DEFAULT_TRIP_DAYS };
+const restoredShape: Profile = { ...profile, foodAllergens: [], diets: [], tripDays: DEFAULT_TRIP_DAYS };
 
 test("여행 기간을 정하지 않으면 기본 보관 일수 뒤 만료되는 형식으로 저장하고 복원한다", () => {
   const now = Date.UTC(2026, 7, 19, 0, 0, 0);
@@ -90,7 +90,7 @@ test("알 수 없는 중증도 값도 새 프로필에서 제거한다", () => {
   if (restored.status === "restored") assert.ok(!("severity" in restored.profile));
 });
 
-test("지원 범위에서 제외한 할랄 조건은 기존 저장 프로필에서도 제거한다", () => {
+test("이전 버전의 식이 조건은 기존 저장 프로필에서도 모두 제거한다", () => {
   const now = Date.UTC(2026, 7, 19, 0, 0, 0);
   const raw = JSON.stringify({
     version: 2,
@@ -100,7 +100,7 @@ test("지원 범위에서 제외한 할랄 조건은 기존 저장 프로필에�
   });
   const restored = readStoredProfile(raw, now);
   assert.equal(restored.status, "restored");
-  if (restored.status === "restored") assert.deepEqual(restored.profile.diets, ["vegetarian"]);
+  if (restored.status === "restored") assert.deepEqual(restored.profile.diets, []);
 });
 
 test("잣 식품 선택을 저장하고 공식 분류도 복원한다", () => {

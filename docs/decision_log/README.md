@@ -38,3 +38,4 @@
 - [2026-08-27 · Bedrock 가드레일 입력 경계와 메뉴 분석 부분 복구](2026-08-27-bedrock-guardrail-scope-and-scan-resilience.md)
 - [2026-08-27 · 핵심 모듈 공개 계약을 유지한 책임 분리](2026-08-27-core-module-boundaries.md)
 - [2026-08-27 · EC2 배포의 재현 가능한 마이그레이션과 단일 실행](2026-08-27-migration-line-ending-reproducibility.md)
+- [2026-08-28 · 알레르기 전용 프로필 계약 복구](2026-08-28-allergy-only-profile-regression-recovery.md)

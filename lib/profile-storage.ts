@@ -1,6 +1,6 @@
 import { ALLERGEN_TAXONOMY } from "@/data/allergens";
 import { FOOD_ALLERGEN_BY_ID } from "@/data/food-allergens";
-import type { Allergen, Diet, Profile } from "@/lib/types";
+import type { Allergen, Profile } from "@/lib/types";
 
 /** 사용자가 여행 중 기억하기를 명시적으로 켠 경우에만 쓰는 장기 저장 키. */
 export const PROFILE_STORAGE_KEY = "eatsafe.profile.v2";
@@ -42,8 +42,6 @@ export type StoredProfileResult =
   | { status: "restored"; profile: Profile; savedAt: number; expiresAt: number };
 
 const allergenIds = new Set<Allergen>(ALLERGEN_TAXONOMY.map((item) => item.id));
-// 할랄은 인증·도축·조리환경까지 확인해야 하므로 현재 재료 기반 판정 범위에서 제외한다.
-const dietIds = new Set<Diet>(["vegetarian", "vegan", "no-pork", "no-beef"]);
 
 function isRecord(value: unknown): value is Record<string, unknown> {
   return typeof value === "object" && value !== null;
@@ -55,7 +53,6 @@ export function sanitizeProfile(value: unknown): Profile | null {
   if (typeof value.accessibilityMode !== "boolean") return null;
 
   const allergies = [...new Set(value.allergies.filter((item): item is Allergen => typeof item === "string" && allergenIds.has(item as Allergen)))];
-  const diets = [...new Set(value.diets.filter((item): item is Diet => typeof item === "string" && dietIds.has(item as Diet)))];
   const foodAllergens = Array.isArray(value.foodAllergens)
     ? [...new Set(value.foodAllergens.filter((item): item is string => typeof item === "string" && FOOD_ALLERGEN_BY_ID.has(item)))]
     : [];
@@ -68,7 +65,8 @@ export function sanitizeProfile(value: unknown): Profile | null {
     language: value.language,
     allergies,
     foodAllergens,
-    diets,
+    // 식이 조건은 고객 프로필 지원 범위에서 제거됐다. 기존 저장값도 복원하지 않는다.
+    diets: [],
     accessibilityMode: value.accessibilityMode,
     tripDays: normalizeTripDays(value.tripDays),
   };
