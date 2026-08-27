@@ -187,6 +187,39 @@ test("results keep the safety warning visible and remove redundant actions", () 
   assert.match(composition, /\.disclaimer\.safety-banner \{[^}]*margin-top: var\(--space-3\);/);
 });
 
+test("selected design refresh uses a static verdict stamp and keeps details available on demand", () => {
+  const customerApp = source("components/CustomerApp.tsx");
+  const primitives = source("components/ui/EatSafePrimitives.tsx");
+  const tokens = source("app/eatsafe-theme.css");
+  const components = source("app/eatsafe-components.css");
+  const composition = source("app/customer-theme.css");
+
+  assert.match(primitives, /export function VerdictStamp/);
+  assert.match(primitives, /safe: "●", ask: "▲", avoid: "✖", unknown: "\?"/);
+  assert.match(customerApp, /<VerdictStamp tone=\{menu\.verdict\}/);
+  assert.match(tokens, /--verdict-safe:/);
+  assert.match(tokens, /--verdict-ask:/);
+  assert.match(tokens, /--verdict-avoid:/);
+  assert.doesNotMatch(components, /@keyframes verdict-stamp/);
+  assert.match(primitives, /export function Disclosure/);
+  assert.match(primitives, /hidden=\{!open\}/);
+  assert.match(components, /\.es-disclosure__panel\[hidden\] \{ display: none; \}/);
+  assert.match(customerApp, /<Disclosure id=\{`menu-\$\{menu\.id\}`\}/);
+  assert.match(composition, /\.menu-card\.safe \{ border-left-color: var\(--verdict-safe\); \}/);
+});
+
+test("analysis and results share every menu card without importing design preview infrastructure", () => {
+  const customerApp = source("components/CustomerApp.tsx");
+  const nextConfig = source("next.config.ts");
+
+  assert.match(customerApp, /function menuListItem\(menu: JudgedMenu\)/);
+  assert.match(customerApp, /shownMenus\.map\(menuListItem\)/);
+  assert.match(customerApp, /visibleMenus\.map\(menuListItem\)/);
+  assert.doesNotMatch(customerApp, /shownMenus\.slice\(/);
+  assert.doesNotMatch(nextConfig, /DESIGN_PREVIEW|dev-mock/);
+  assert.equal(existsSync(join(process.cwd(), "app/api/dev-mock")), false);
+});
+
 test("menu work uses a static progress cue without rotating or sweeping decorations", () => {
   const customerApp = source("components/CustomerApp.tsx");
   const composition = source("app/customer-theme.css");

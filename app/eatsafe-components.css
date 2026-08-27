@@ -76,8 +76,6 @@
   font-weight: var(--weight-bold);
   line-height: 1.5;
   white-space: nowrap;
-  /* 결과가 그려질 때 1회만 찍힌다. prefers-reduced-motion에서는 전역 규칙이 길이를 0으로 만든다. */
-  animation: verdict-stamp-drop var(--dur-base) var(--ease-out) both;
 }
 
 .verdict-stamp[data-verdict="safe"] { color: var(--verdict-safe); }
@@ -89,11 +87,6 @@
 .verdict-stamp__mark { font-size: 11px; line-height: 1; }
 .verdict-stamp--lg { padding: 5px var(--space-3); border-radius: var(--radius-sm); font-size: var(--text-sm); }
 .verdict-stamp--lg .verdict-stamp__mark { font-size: 13px; }
-
-@keyframes verdict-stamp-drop {
-  from { opacity: 0; transform: scale(1.16) rotate(-3deg); }
-  to { opacity: 1; transform: none; }
-}
 
 /* 판단한 뒤에 보는 정보(L2)를 접어 두는 섹션. 기본은 접힘이고, 요약 줄에 무엇이 들었는지 남긴다. */
 .es-disclosure { border-top: var(--border-1) solid var(--color-border); }
@@ -129,6 +122,7 @@
 
 .es-disclosure[data-open="true"] .es-disclosure__chevron { transform: rotate(-90deg); }
 .es-disclosure__panel { padding-bottom: var(--space-3); display: grid; gap: var(--space-2); }
+.es-disclosure__panel[hidden] { display: none; }
 
 .es-chip {
   padding: 3px var(--space-2);

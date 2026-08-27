@@ -16,7 +16,7 @@ import { useScanPlaceLink } from "@/components/hooks/useScanPlaceLink";
 import { useCustomerMenuAnalysis } from "@/components/hooks/useCustomerMenuAnalysis";
 import { EatSafeIcon } from "@/components/ui/EatSafeIcons";
 import { FoodPixelSprite } from "@/components/ui/FoodPixelSprite";
-import { AllergenChip, Button, Card, StatusBadge, StepIndicator, type SafetyStatus } from "@/components/ui/EatSafePrimitives";
+import { AllergenChip, Button, Card, Disclosure, StepIndicator, VerdictStamp } from "@/components/ui/EatSafePrimitives";
 import { browserLocale } from "@/lib/app-language";
 import { localizedDishDescription } from "@/lib/dish-knowledge";
 import { CONSENT_STORAGE_KEY, readConsent, readConsentPreferences, serializeConsent, type ConsentPreferences, type ConsentState } from "@/lib/consent-storage";
@@ -31,12 +31,6 @@ const verdictMeta: Record<Verdict, { labelKey: TranslationKey; icon: string; hel
   safe: { labelKey: "results.safe.label", icon: "✓", helperKey: "results.safe.helper" },
   ask: { labelKey: "results.ask.label", icon: "△", helperKey: "results.ask.helper" },
   avoid: { labelKey: "results.avoid.label", icon: "!", helperKey: "results.avoid.helper" },
-};
-
-const verdictStatus: Record<Verdict, SafetyStatus> = {
-  safe: "safe",
-  ask: "caution",
-  avoid: "danger",
 };
 
 export default function CustomerApp() {
@@ -190,6 +184,33 @@ export default function CustomerApp() {
     if (menu.dishKnowledge) return "results.description.reference";
     return "results.menuDescription";
   }
+
+  function menuListItem(menu: JudgedMenu) {
+    const meta = verdictMeta[menu.verdict];
+    const compactReason = compactMenuReason(menu, profile, profile.language);
+    return <li className={`menu-card ${menu.verdict}`} key={menu.id}>
+      <div className="menu-main">
+        <span className="food-art" aria-hidden="true"><FoodPixelSprite food={menu} size="md"/></span>
+        <span className="menu-copy">
+          <VerdictStamp tone={menu.verdict} label={t(meta.labelKey)}/>
+          <strong>{menu.name}<small>{menu.nameEn}</small></strong>
+          <span className="menu-reason">{compactReason ? t(compactReason.key, compactReason.params) : t(meta.helperKey)}</span>
+        </span>
+      </div>
+      <Disclosure id={`menu-${menu.id}`} summary={t("results.ingredients")}>
+        <span className="description">{localizedDishDescription(menu, profile.language)}</span>
+        <span className="tags">{menu.ingredients.map((item) => <AllergenChip key={item.name} name={item.name}/>)}</span>
+        <strong className="menu-detail-price">{formatCurrency(profile.language, menu.price)}</strong>
+        {menu.dishKnowledge?.enrichmentStatus === "recognition-review" && <span className="menu-recognition-review">△ {t("results.enrich.recognitionReview")}</span>}
+        {menu.dishKnowledge?.enrichmentStatus === "safety-review" && <span className="menu-recognition-review">△ {t("results.enrich.safetyReview")}</span>}
+      </Disclosure>
+      <div className="menu-action-row two">
+        <button className="menu-detail-button" type="button" onClick={() => setSelected(menu)}>{t("results.details")}</button>
+        <button className="staff-show-button" type="button" onClick={() => setStaffMenu(menu)}>💬 {t("results.showStaff")}</button>
+      </div>
+    </li>;
+  }
+
   return (
     <I18nProvider language={profile.language}>
     <div
@@ -243,7 +264,7 @@ export default function CustomerApp() {
               <p>{t("home.hero.lead")}</p>
             </header>
 
-            {shownMenus.length > 0 ? <section className="analysis-menu-preview"><h2 className="es-section-title">{t("results.found", { count: Math.min(shownMenus.length, 3) })}</h2><Card flush>{shownMenus.slice(0, 3).map((menu) => <button className="es-row" type="button" onClick={() => { setSelected(menu); setStep("results"); }} key={menu.id}><FoodPixelSprite food={menu} size="sm" className="es-row__thumb"/><span className="es-row__body"><span className="es-row__title">{menu.name}</span><span className="es-row__desc">{localizedDishDescription(menu, profile.language)}</span></span><StatusBadge status={verdictStatus[menu.verdict]} label={t(verdictMeta[menu.verdict].labelKey)} /></button>)}</Card></section> : <Card className="analysis-empty-card"><EatSafeIcon name="book" size={30}/><h2>{t("nav.scan")}</h2><p>{t("scan.hint.select")}</p><Button type="button" onClick={() => setStep("home")}>{t("scan.choosePhoto")}</Button></Card>}
+            {shownMenus.length > 0 ? <section className="analysis-menu-preview"><h2 className="es-section-title">{t("results.found", { count: shownMenus.length })}</h2><ul className="menu-grid" aria-label={t("results.found", { count: shownMenus.length })}>{shownMenus.map(menuListItem)}</ul></section> : <Card className="analysis-empty-card"><EatSafeIcon name="book" size={30}/><h2>{t("nav.scan")}</h2><p>{t("scan.hint.select")}</p><Button type="button" onClick={() => setStep("home")}>{t("scan.choosePhoto")}</Button></Card>}
           </section>
         )}
 
@@ -303,24 +324,7 @@ export default function CustomerApp() {
               {(["safe", "ask", "avoid"] as Verdict[]).map((verdict) => <button type="button" key={verdict} className={`summary ${verdict} ${filter === verdict ? "selected" : ""}`} onClick={() => setFilter(filter === verdict ? "all" : verdict)}><span className="status-icon">{verdictMeta[verdict].icon}</span><div><strong>{counts[verdict]}</strong><small>{t(verdictMeta[verdict].labelKey)}</small></div></button>)}
             </div>
             <div className="results-toolbar"><p><strong>{t("results.found", { count: visibleMenus.length })}</strong></p></div>
-            <div className="menu-grid">
-              {visibleMenus.map((menu) => {
-                const meta = verdictMeta[menu.verdict];
-                const compactReason = compactMenuReason(menu, profile, profile.language);
-                return <article className={`menu-card ${menu.verdict}`} key={menu.id}>
-                  <button className="menu-main" type="button" onClick={() => setSelected(menu)}>
-                    <span className="food-art" aria-hidden="true"><FoodPixelSprite food={menu} size="md"/></span>
-                    <span className="menu-copy"><span className="menu-verdict-row"><StatusBadge status={verdictStatus[menu.verdict]} label={t(meta.labelKey)} icon={meta.icon}/>{compactReason && <small>{t(compactReason.key, compactReason.params)}</small>}</span><strong>{menu.name}<small>{menu.nameEn}</small></strong><span className="description">{localizedDishDescription(menu, profile.language)}</span><span className="tags">{menu.ingredients.slice(0, 3).map((item) => <AllergenChip key={item.name} name={item.name}/>)}</span></span>
-                    <span className="price">{formatCurrency(profile.language, menu.price)}<i>{t("results.details")}</i></span>
-                  </button>
-                  <div className="menu-action-row">
-                    {menu.dishKnowledge?.enrichmentStatus === "recognition-review" && <span className="menu-recognition-review">△ {t("results.enrich.recognitionReview")}</span>}
-                    {menu.dishKnowledge?.enrichmentStatus === "safety-review" && <span className="menu-recognition-review">△ {t("results.enrich.safetyReview")}</span>}
-                    <button className="staff-show-button" type="button" onClick={() => setStaffMenu(menu)}>💬 {t("results.showStaff")}</button>
-                  </div>
-                </article>;
-              })}
-            </div>
+            <ul className="menu-grid" aria-label={t("results.found", { count: visibleMenus.length })}>{visibleMenus.map(menuListItem)}</ul>
           </section>
         )}
       </main>
@@ -339,7 +343,7 @@ export default function CustomerApp() {
       {selected && <div className="modal-backdrop" role="presentation" onMouseDown={() => setSelected(null)}>
         <section className="detail-modal" role="dialog" aria-modal="true" aria-labelledby="detail-title" onMouseDown={(event) => event.stopPropagation()}>
           <button className="modal-close" type="button" onClick={() => setSelected(null)} aria-label={t("results.detailClose")}>×</button>
-          <div className="detail-hero"><span><FoodPixelSprite food={selected} size="lg"/></span><div><div className="detail-status-row"><div className={`verdict-pill ${selected.verdict}`}>{verdictMeta[selected.verdict].icon} {t(verdictMeta[selected.verdict].labelKey)}</div>{!selected.verifiedAt && <span className="verification-note">{t("results.unverifiedShort")}</span>}</div><h2 id="detail-title">{selected.name}<small>{selected.nameEn}</small></h2><strong>{formatCurrency(profile.language, selected.price)}</strong></div></div>
+          <div className="detail-hero"><span><FoodPixelSprite food={selected} size="lg"/></span><div><div className="detail-status-row"><VerdictStamp tone={selected.verdict} label={t(verdictMeta[selected.verdict].labelKey)} size="lg"/>{!selected.verifiedAt && <span className="verification-note">{t("results.unverifiedShort")}</span>}</div><h2 id="detail-title">{selected.name}<small>{selected.nameEn}</small></h2><strong>{formatCurrency(profile.language, selected.price)}</strong></div></div>
           <section className="menu-description-card" aria-label={t("results.menuDescription")}><strong>{t(descriptionLabel(selected))}</strong><p>{localizedDishDescription(selected, profile.language)}</p><small>{t("results.description.scope")}</small></section>
           <AllergenEvidencePanel menu={selected} profile={profile}/>
           {selected.verifiedAt && <div className="verified-box">✓ {t("results.verified", { name: selected.verifiedBy ?? "", date: formatDate(profile.language, selected.verifiedAt) })}<small>{t("results.verifiedHelp")}</small></div>}
