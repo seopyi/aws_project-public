@@ -171,6 +171,8 @@ test("home typography has an offline-safe fallback and a compact scan action", (
   assert.match(composition, /\.location-button \{ width: 134px; min-width: 0; min-height: 48px;/);
   assert.match(composition, /\.summary strong \{[^}]*line-height: 1\.25;/);
   assert.match(composition, /\.app-shell\[data-screen="results"\] \.menu-card \{[^}]*border-radius: var\(--radius-lg\);/);
+  assert.match(composition, /\.app-shell\[data-screen="results"\] \.menu-card\.ask \{[^}]*border-left: 4px solid var\(--status-caution-fg\);/);
+  assert.match(composition, /\.app-shell\[data-screen="results"\] \.menu-card\.avoid \{[^}]*border-left: 4px solid var\(--status-danger-fg\);/);
   assert.match(composition, /\.app-shell\[data-screen="results"\] \.applied-profile-summary \{[^}]*box-shadow: var\(--shadow-sm\);/);
 });
 

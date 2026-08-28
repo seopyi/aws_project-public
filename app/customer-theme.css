@@ -810,6 +810,12 @@
   background: var(--color-surface);
   box-shadow: var(--shadow-card);
 }
+.app-shell[data-screen="results"] .menu-card.ask {
+  border-left: 4px solid var(--status-caution-fg);
+}
+.app-shell[data-screen="results"] .menu-card.avoid {
+  border-left: 4px solid var(--status-danger-fg);
+}
 .app-shell[data-screen="results"] .menu-main {
   min-height: 136px;
   padding: var(--space-3);
