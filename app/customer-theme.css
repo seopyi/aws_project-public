@@ -249,32 +249,25 @@
 .app-shell .results-toolbar p, .app-shell .results-toolbar p strong { margin: 0; color: var(--color-text); font-size: var(--text-sm); }
 .app-shell .filter { min-height: 38px; padding: 0 12px; border: var(--border-1) solid var(--color-border); border-radius: var(--radius-pill); color: var(--color-text-muted); background: var(--color-surface); font-size: var(--text-xs); cursor: pointer; }
 .app-shell .filter.active { border-color: var(--color-accent); color: var(--color-on-secondary); background: var(--color-secondary); }
-.app-shell .menu-grid { margin: 0; padding: 0; display: grid; grid-template-columns: 1fr; gap: var(--space-3); list-style: none; }
-.app-shell .menu-card { overflow: hidden; border: var(--border-1) solid var(--color-border); border-left-width: 4px; border-radius: var(--radius-lg); color: var(--color-text-body); background: var(--color-surface); box-shadow: var(--shadow-card); }
-.app-shell .menu-card.safe { border-left-color: var(--verdict-safe); }
-.app-shell .menu-card.ask { border-left-color: var(--verdict-ask); }
-.app-shell .menu-card.avoid { border-left-color: var(--verdict-avoid); }
-.app-shell .menu-main { width: 100%; min-height: 116px; padding: var(--space-3); display: grid; grid-template-columns: 68px 1fr; align-items: start; gap: var(--space-3); color: inherit; background: transparent; text-align: left; }
+.app-shell .menu-grid { display: grid; grid-template-columns: 1fr; gap: var(--space-3); }
+.app-shell .menu-card { overflow: hidden; border: var(--border-1) solid var(--color-border); border-radius: var(--radius-lg); color: var(--color-text-body); background: var(--color-surface); box-shadow: var(--shadow-card); }
+.app-shell .menu-main { width: 100%; min-height: 132px; padding: var(--space-3); border: 0; display: grid; grid-template-columns: 68px 1fr; align-items: start; gap: var(--space-3); color: inherit; background: transparent; text-align: left; cursor: pointer; }
 .app-shell .food-art { width: 68px; height: 78px; border-radius: var(--radius-md); display: grid; place-items: center; background: var(--color-surface-sunken); font-size: 38px; }
 .app-shell .menu-copy { min-width: 0; }
 .app-shell .menu-verdict-row { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; }
 .app-shell .menu-verdict-row > small { color: var(--color-text-muted); font-size: var(--text-xs); }
 .app-shell .menu-copy > strong { margin: var(--space-2) 0 var(--space-1); display: block; color: var(--color-text); font-size: var(--text-base); }
 .app-shell .menu-copy > strong small { margin-top: 2px; display: block; color: var(--color-text-muted); font-size: var(--text-xs); font-weight: var(--weight-medium); }
-.app-shell .menu-reason { display: block; color: var(--color-text-muted); font-size: var(--text-xs); line-height: 1.45; }
 .app-shell .description { display: block; color: var(--color-text-muted); font-size: var(--text-sm); line-height: 1.4; }
 .app-shell .menu-source-badge, .app-shell .dish-knowledge-badge { margin-top: var(--space-1); padding: 3px 6px; border-radius: var(--radius-xs); display: inline-flex; color: var(--color-text-muted); background: var(--color-surface-sunken); font-size: var(--text-xs); }
 .app-shell .dish-knowledge-badge { margin-left: 4px; color: var(--status-safe-fg); background: var(--status-safe-bg); }
 .app-shell .tags { margin-top: var(--space-2); display: flex; flex-wrap: wrap; gap: 4px; }
-.app-shell .menu-card .es-disclosure { margin: 0 var(--space-3); }
-.app-shell .menu-detail-price { color: var(--color-text); font-size: var(--text-sm); }
 .app-shell .price { grid-column: 2; margin-top: var(--space-2); display: flex; align-items: center; justify-content: space-between; color: var(--color-text); font-size: var(--text-sm); font-weight: var(--weight-bold); }
 .app-shell .price i { color: var(--color-text-muted); font-size: var(--text-xs); font-style: normal; }
 .app-shell .menu-action-row { border-top: var(--border-1) solid var(--color-border); display: grid; grid-template-columns: 1fr; }
 .app-shell .menu-action-row.two { grid-template-columns: 1fr 1fr; }
 .app-shell .menu-action-row button { min-width: 0; min-height: 46px; padding: var(--space-2); border: 0; color: var(--color-text-body); background: var(--color-surface-sunken); font-size: var(--text-xs); font-weight: var(--weight-bold); cursor: pointer; }
 .app-shell .menu-action-row.two button + button { border-left: var(--border-1) solid var(--color-border); }
-.app-shell .menu-detail-button { color: var(--color-text-muted); }
 .app-shell .staff-show-button { color: var(--color-secondary); }
 .app-shell[data-theme="night"] .staff-show-button { color: var(--color-accent-cool); }
 .app-shell .menu-action-row .ask-button { color: var(--status-caution-fg); }
@@ -813,14 +806,10 @@
 }
 .app-shell[data-screen="results"] .menu-card {
   border: var(--border-1) solid var(--color-border);
-  border-left-width: 4px;
   border-radius: var(--radius-lg);
   background: var(--color-surface);
   box-shadow: var(--shadow-card);
 }
-.app-shell[data-screen="results"] .menu-card.safe { border-left-color: var(--verdict-safe); }
-.app-shell[data-screen="results"] .menu-card.ask { border-left-color: var(--verdict-ask); }
-.app-shell[data-screen="results"] .menu-card.avoid { border-left-color: var(--verdict-avoid); }
 .app-shell[data-screen="results"] .menu-main {
   min-height: 136px;
   padding: var(--space-3);

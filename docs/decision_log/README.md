@@ -39,4 +39,4 @@
 - [2026-08-27 · 핵심 모듈 공개 계약을 유지한 책임 분리](2026-08-27-core-module-boundaries.md)
 - [2026-08-27 · EC2 배포의 재현 가능한 마이그레이션과 단일 실행](2026-08-27-migration-line-ending-reproducibility.md)
 - [2026-08-28 · 알레르기 전용 프로필 계약 복구](2026-08-28-allergy-only-profile-regression-recovery.md)
-- [2026-08-28 · 디자인 브랜치 시각 요소 선별 적용](2026-08-28-selective-design-branch-integration.md)
+- [2026-08-28 · 판정 강조형 결과 카드 적용 철회](2026-08-28-verdict-card-design-rollback.md)
