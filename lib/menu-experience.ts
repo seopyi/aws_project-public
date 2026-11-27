@@ -2,15 +2,7 @@ import { ALLERGEN_BY_ID } from "@/data/allergens";
 import { FOOD_ALLERGEN_BY_ID } from "@/data/food-allergens";
 import type { PlaceRiskAssessment } from "@/lib/cuisine-risk";
 import type { KakaoPlace } from "@/lib/restaurant-types";
-import type { Allergen, Diet, FoodReferenceRegion, JudgedMenu, LocalizedText, MenuCultureGuide, MenuItem, Profile, StaffQuestionResponseMode } from "@/lib/types";
-
-const dietLabels: Record<Diet, LocalizedText> = {
-  halal: { ko: "할랄", en: "halal", ja: "ハラール", zh: "清真" },
-  vegetarian: { ko: "채식", en: "vegetarian", ja: "ベジタリアン", zh: "素食" },
-  vegan: { ko: "비건", en: "vegan", ja: "ヴィーガン", zh: "纯素" },
-  "no-pork": { ko: "돼지고기 제외", en: "no pork", ja: "豚肉なし", zh: "不含猪肉" },
-  "no-beef": { ko: "소고기 제외", en: "no beef", ja: "牛肉なし", zh: "不含牛肉" },
-};
+import type { Allergen, FoodReferenceRegion, JudgedMenu, LocalizedText, MenuCultureGuide, MenuItem, PlaceReportAnswer, Profile, StaffQuestionResponseMode } from "@/lib/types";
 
 const allergenTravelerLabels: Record<Allergen, { ja: string; zh: string }> = {
   egg: { ja: "卵", zh: "鸡蛋" }, milk: { ja: "牛乳", zh: "牛奶" }, buckwheat: { ja: "そば", zh: "荞麦" },
@@ -126,6 +118,12 @@ export interface StaffQuestion {
   ja: string;
   zh: string;
   responseMode: StaffQuestionResponseMode;
+  revealWhen?: { questionId: string; answer: PlaceReportAnswer };
+}
+
+export function visibleStaffQuestions(questions: StaffQuestion[], answers: Record<string, PlaceReportAnswer>): StaffQuestion[] {
+  return questions.filter((question) => !question.revealWhen
+    || answers[question.revealWhen.questionId] === question.revealWhen.answer);
 }
 
 export function menuCultureGuide(menu: MenuItem): MenuCultureGuide {
@@ -149,7 +147,7 @@ export function menuComparison(guide: MenuCultureGuide, language: Profile["langu
  * 매장 메뉴 DB가 없어도 동작하는 것이 목적이므로 메뉴 관련 질문은 넣지 않는다.
  */
 /**
- * 프로필의 알레르기·세부 식품·식이 조건을 4개 언어 문구 목록으로 편다.
+ * 프로필의 알레르기·세부 식품을 4개 언어 문구 목록으로 편다.
  *
  * 장소용 카드와 메뉴용 카드가 같은 조건을 같은 표기로 말해야 하므로 한 곳에서만 만든다.
  * 일본어·중국어는 여행자용 표기(`allergenTravelerLabels`)를 쓰고, 공식 19종 밖의 세부 식품은
@@ -166,28 +164,24 @@ function profileConditions(profile: Profile) {
     conditionsKo: unique([
       ...officialAllergens.map((item) => item?.labelKo ?? ""),
       ...extraFoods.map((item) => item?.labelKo ?? ""),
-      ...profile.diets.map((diet) => dietLabels[diet].ko),
     ]),
     conditionsEn: unique([
       ...officialAllergens.map((item) => item?.labelEn ?? ""),
       ...extraFoods.map((item) => item?.labelEn ?? ""),
-      ...profile.diets.map((diet) => dietLabels[diet].en),
     ]),
     conditionsJa: unique([
       ...profile.allergies.map((id) => allergenTravelerLabels[id].ja),
       ...extraFoods.map((item) => item?.labelEn ?? ""),
-      ...profile.diets.map((diet) => localized(dietLabels[diet], "ja")),
     ]),
     conditionsZh: unique([
       ...profile.allergies.map((id) => allergenTravelerLabels[id].zh),
       ...extraFoods.map((item) => item?.labelEn ?? ""),
-      ...profile.diets.map((diet) => localized(dietLabels[diet], "zh")),
     ]),
   };
 }
 
 export function buildPlaceCommunication(place: KakaoPlace, assessment: PlaceRiskAssessment, profile: Profile): StaffCommunication {
-  const { officialAllergens, extraFoods, conditionsKo, conditionsEn, conditionsJa, conditionsZh } = profileConditions(profile);
+  const { conditionsKo, conditionsEn, conditionsJa, conditionsZh } = profileConditions(profile);
   const questions: StaffQuestion[] = [];
 
   if (assessment.rule) {
@@ -216,21 +210,6 @@ export function buildPlaceCommunication(place: KakaoPlace, assessment: PlaceRisk
     });
   }
 
-  if (assessment.conflictingDiets.length > 0) {
-    const ko = assessment.conflictingDiets.map((diet) => dietLabels[diet].ko);
-    const en = assessment.conflictingDiets.map((diet) => dietLabels[diet].en);
-    const ja = assessment.conflictingDiets.map((diet) => localized(dietLabels[diet], "ja"));
-    const zh = assessment.conflictingDiets.map((diet) => localized(dietLabels[diet], "zh"));
-    questions.push({
-      id: `place:diet-option:${[...assessment.conflictingDiets].sort().join("-")}`,
-      ko: `${ko.join("·")} 조건에 맞는 메뉴가 있나요?`,
-      en: `Do you have anything that meets my ${en.join(", ")} requirement?`,
-      ja: `${ja.join("・")}の条件に合う料理はありますか？`,
-      zh: `有符合${zh.join("、")}要求的菜品吗？`,
-      responseMode: "yes-no",
-    });
-  }
-
   if (conditionsKo.length === 0) {
     questions.push({
       id: "place:signature-ingredients",
@@ -242,11 +221,11 @@ export function buildPlaceCommunication(place: KakaoPlace, assessment: PlaceRisk
     });
   } else {
     questions.push({
-      id: "place:shared-equipment",
-      ko: "같은 조리도구·팬·튀김기름을 함께 사용하나요?",
-      en: "Are shared utensils, pans, or frying oil used?",
-      ja: "調理器具、フライパン、揚げ油を共用していますか？",
-      zh: "会共用厨具、平底锅或炸油吗？",
+      id: "place:separate-equipment",
+      ko: "조리도구·팬·튀김기름을 알레르기 식품과 따로 사용할 수 있나요?",
+      en: "Can you use separate utensils, pans, and frying oil to avoid contact with those allergens?",
+      ja: "調理器具・フライパン・揚げ油をアレルギー食品と分けて使えますか？",
+      zh: "厨具、平底锅和炸油可以与过敏食物分开使用吗？",
       responseMode: "yes-no",
     });
   }
@@ -258,10 +237,10 @@ export function buildPlaceCommunication(place: KakaoPlace, assessment: PlaceRisk
     titleEn: `Before I come in to ${place.placeName}, may I check a few things?`,
     titleJa: `${place.placeName}に入店する前に確認させてください`,
     titleZh: `进入${place.placeName}前，请允许我确认几件事`,
-    conditionKo: conditionsKo.length > 0 ? `제가 피해야 하는 항목: ${conditionsKo.join(" · ")}` : "등록한 알레르기·식이 조건이 없습니다.",
-    conditionEn: conditionsEn.length > 0 ? `I need to avoid: ${conditionsEn.join(" · ")}` : "I have not selected an allergy or dietary restriction.",
-    conditionJa: conditionsJa.length > 0 ? `避ける必要があるもの：${conditionsJa.join("・")}` : "アレルギーや食事制限は選択されていません。",
-    conditionZh: conditionsZh.length > 0 ? `我需要避免：${conditionsZh.join("・")}` : "尚未选择过敏或饮食限制。",
+    conditionKo: conditionsKo.length > 0 ? `제가 피해야 하는 항목: ${conditionsKo.join(" · ")}` : "등록한 알레르기가 없습니다.",
+    conditionEn: conditionsEn.length > 0 ? `I need to avoid: ${conditionsEn.join(" · ")}` : "I have not selected an allergy.",
+    conditionJa: conditionsJa.length > 0 ? `避ける必要があるもの：${conditionsJa.join("・")}` : "アレルギーは選択されていません。",
+    conditionZh: conditionsZh.length > 0 ? `我需要避免：${conditionsZh.join("・")}` : "尚未选择过敏项。",
     questions: uniqueQuestionItems,
     questionsKo: uniqueQuestionItems.map((question) => question.ko),
     questionsEn: uniqueQuestionItems.map((question) => question.en),
@@ -298,29 +277,25 @@ export function buildStaffCommunication(menu: JudgedMenu | MenuItem, profile: Pr
   const allergenConditionsEn = unique([...officialAllergens.map((item) => item?.labelEn ?? ""), ...extraFoods.map((item) => item?.labelEn ?? "")]);
   const allergenConditionsJa = unique([...profile.allergies.map((id) => allergenTravelerLabels[id].ja), ...extraFoods.map((item) => item?.labelEn ?? "")]);
   const allergenConditionsZh = unique([...profile.allergies.map((id) => allergenTravelerLabels[id].zh), ...extraFoods.map((item) => item?.labelEn ?? "")]);
-  const dietConditionsKo = profile.diets.map((diet) => dietLabels[diet].ko);
-  const dietConditionsEn = profile.diets.map((diet) => dietLabels[diet].en);
-  const dietConditionsJa = profile.diets.map((diet) => localized(dietLabels[diet], "ja"));
-  const dietConditionsZh = profile.diets.map((diet) => localized(dietLabels[diet], "zh"));
-
   if (allergenConditionsKo.length > 0) {
+    const allergenKey = [...profile.allergies, ...(profile.foodAllergens ?? [])].sort().join("-");
+    const containsQuestionId = `menu:contains-allergens:${allergenKey}`;
     questions.push({
-      id: `menu:allergens:${[...profile.allergies, ...(profile.foodAllergens ?? [])].sort().join("-")}`,
-      ko: `이 메뉴의 재료·육수·소스에 ${allergenConditionsKo.join("·")} 성분이 들어가나요?`,
-      en: `Do the ingredients, broth, or sauce contain ${allergenConditionsEn.join(", ")}?`,
-      ja: `材料、スープ、ソースに${allergenConditionsJa.join("・")}が含まれていますか？`,
-      zh: `原料、汤底或酱汁中含${allergenConditionsZh.join("、")}吗？`,
+      id: containsQuestionId,
+      ko: `이 메뉴의 재료·육수·소스에 ${withKoreanSubjectParticle(allergenConditionsKo)} 들어가나요?`,
+      en: `Do the ingredients, broth, or sauce in this dish contain ${allergenConditionsEn.join(", ")}?`,
+      ja: `この料理の材料・スープ・ソースに${allergenConditionsJa.join("・")}が入っていますか？`,
+      zh: `这道菜的原料、汤底或酱汁中含有${allergenConditionsZh.join("、")}吗？`,
       responseMode: "yes-no",
     });
-  }
-  if (dietConditionsKo.length > 0) {
     questions.push({
-      id: `menu:diets:${[...profile.diets].sort().join("-")}`,
-      ko: `이 메뉴의 재료·육수·소스가 ${dietConditionsKo.join("·")} 조건에 맞나요?`,
-      en: `Do all ingredients, broth, and sauces meet my ${dietConditionsEn.join(", ")} requirements?`,
-      ja: `すべての材料、スープ、ソースは${dietConditionsJa.join("・")}の条件に合いますか？`,
-      zh: `所有原料、汤底和酱汁都符合${dietConditionsZh.join("、")}要求吗？`,
+      id: `menu:allergen-free-preparation:${allergenKey}`,
+      ko: `이 메뉴를 ${allergenConditionsKo.join("·")} 없이 조리해 주실 수 있나요?`,
+      en: `Can you prepare this dish without ${allergenConditionsEn.join(", ")}?`,
+      ja: `この料理を${allergenConditionsJa.join("・")}なしで調理できますか？`,
+      zh: `这道菜可以不使用${allergenConditionsZh.join("、")}制作吗？`,
       responseMode: "yes-no",
+      revealWhen: { questionId: containsQuestionId, answer: "yes" },
     });
   }
   if (conditionsKo.length === 0) {
@@ -334,25 +309,6 @@ export function buildStaffCommunication(menu: JudgedMenu | MenuItem, profile: Pr
     });
   }
 
-  if (menu.verificationClaim) {
-    questions.push({
-      id: `menu:claim:${menu.verificationClaim.key}`,
-      ko: menu.verificationClaim.questionKo,
-      en: menu.verificationClaim.questionEn,
-      ja: menu.verificationClaim.questionJa ?? menu.verificationClaim.questionEn,
-      zh: menu.verificationClaim.questionZh ?? menu.verificationClaim.questionEn,
-      responseMode: "yes-no",
-    });
-  }
-
-  if (profile.allergies.length > 0 || (profile.foodAllergens?.length ?? 0) > 0) {
-    questions.push({ id: "menu:shared-equipment", ko: "같은 조리도구·팬·튀김기름을 함께 사용하나요?", en: "Are shared utensils, pans, or frying oil used?", ja: "調理器具、フライパン、揚げ油を共用していますか？", zh: "会共用厨具、平底锅或炸油吗？", responseMode: "yes-no" });
-  }
-
-  if (profile.diets.length > 0) {
-    questions.push({ id: "menu:removable-conflicts", ko: "제 조건에 맞지 않는 재료를 빼고 조리할 수 있나요?", en: "Can this be prepared without ingredients that conflict with my dietary needs?", ja: "食事条件に合わない材料を抜いて調理できますか？", zh: "可以去掉不符合我饮食要求的原料后制作吗？", responseMode: "yes-no" });
-  }
-
   const uniqueQuestionItems = uniqueQuestions(questions);
 
   return {
@@ -360,10 +316,10 @@ export function buildStaffCommunication(menu: JudgedMenu | MenuItem, profile: Pr
     titleEn: `Please check before I order ${menu.nameEn}`,
     titleJa: `${menu.name}を注文する前に確認をお願いします`,
     titleZh: `点${menu.name}前，请帮我确认`,
-    conditionKo: conditionsKo.length > 0 ? `제가 피해야 하는 항목: ${conditionsKo.join(" · ")}` : "등록한 알레르기·식이 조건이 없습니다.",
-    conditionEn: conditionsEn.length > 0 ? `I need to avoid: ${conditionsEn.join(" · ")}` : "I have not selected an allergy or dietary restriction.",
-    conditionJa: conditionsJa.length > 0 ? `避ける必要があるもの：${conditionsJa.join("・")}` : "アレルギーや食事制限は選択されていません。",
-    conditionZh: conditionsZh.length > 0 ? `我需要避免：${conditionsZh.join("・")}` : "尚未选择过敏或饮食限制。",
+    conditionKo: conditionsKo.length > 0 ? `제가 피해야 하는 항목: ${conditionsKo.join(" · ")}` : "등록한 알레르기가 없습니다.",
+    conditionEn: conditionsEn.length > 0 ? `I need to avoid: ${conditionsEn.join(" · ")}` : "I have not selected an allergy.",
+    conditionJa: conditionsJa.length > 0 ? `避ける必要があるもの：${conditionsJa.join("・")}` : "アレルギーは選択されていません。",
+    conditionZh: conditionsZh.length > 0 ? `我需要避免：${conditionsZh.join("・")}` : "尚未选择过敏项。",
     questions: uniqueQuestionItems,
     questionsKo: uniqueQuestionItems.map((question) => question.ko),
     questionsEn: uniqueQuestionItems.map((question) => question.en),
@@ -378,4 +334,12 @@ export function buildStaffCommunication(menu: JudgedMenu | MenuItem, profile: Pr
 
 function uniqueQuestions(questions: StaffQuestion[]): StaffQuestion[] {
   return [...new Map(questions.map((question) => [question.id, question])).values()];
+}
+
+function withKoreanSubjectParticle(items: string[]): string {
+  const joined = items.join("·");
+  const lastCharacter = joined.at(-1) ?? "";
+  const code = lastCharacter.charCodeAt(0) - 0xac00;
+  const hasFinalConsonant = code >= 0 && code <= 11171 && code % 28 !== 0;
+  return `${joined}${hasFinalConsonant ? "이" : "가"}`;
 }

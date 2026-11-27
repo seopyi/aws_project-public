@@ -1,7 +1,7 @@
 import assert from "node:assert/strict";
 import test from "node:test";
 import { seedMenus } from "@/data/seed";
-import { buildStaffCommunication, localized, menuComparison, menuCultureGuide, menuSourceLabel } from "@/lib/menu-experience";
+import { buildStaffCommunication, localized, menuComparison, menuCultureGuide, menuSourceLabel, visibleStaffQuestions } from "@/lib/menu-experience";
 import type { Profile } from "@/lib/types";
 
 const emptyProfile: Profile = { language: "en", allergies: [], foodAllergens: [], diets: [], accessibilityMode: false };
@@ -42,7 +42,7 @@ test("미등록 국물 메뉴는 국물 카테고리에 맞는 먹는 법을 제
   assert.match(guide.howToEat[0].en, /rice/i);
 });
 
-test("직원 질문 카드는 알레르기·식이 조건과 매장별 확인 질문을 함께 만든다", () => {
+test("직원 질문 카드는 알레르기 포함 여부를 먼저 묻고 예일 때만 제외 조리 질문을 연다", () => {
   const tteokbokki = seedMenus.find((menu) => menu.id === "tteokbokki");
   assert.ok(tteokbokki);
   const card = buildStaffCommunication(tteokbokki, {
@@ -52,11 +52,17 @@ test("직원 질문 카드는 알레르기·식이 조건과 매장별 확인 �
   });
   assert.match(card.conditionKo, /밀/);
   assert.match(card.conditionEn, /Wheat/);
-  assert.ok(card.questionsKo.some((question) => question.includes("밀 성분")));
-  assert.ok(card.questionsKo.some((question) => question.includes("채식 조건에 맞나요")));
-  assert.ok(card.questionsKo.some((question) => question.includes("어묵")));
-  assert.ok(card.questionsKo.some((question) => question.includes("조리도구")));
-  assert.ok(card.questionsEn.some((question) => question.includes("dietary needs")));
+  assert.match(card.questionsKo[0], /재료·육수·소스에 밀이 들어가나요/);
+  assert.match(card.questionsKo[1], /밀 없이 조리/);
+  assert.deepEqual(card.questions[1].revealWhen, { questionId: card.questions[0].id, answer: "yes" });
+  assert.equal(card.questionsKo.length, 2);
+  assert.ok(card.questionsKo.every((question) => !question.includes("어묵") && !question.includes("조리도구")));
+  assert.deepEqual(visibleStaffQuestions(card.questions, {}).map((question) => question.id), [card.questions[0].id]);
+  assert.deepEqual(visibleStaffQuestions(card.questions, { [card.questions[0].id]: "yes" }).map((question) => question.id), card.questions.map((question) => question.id));
+  assert.deepEqual(visibleStaffQuestions(card.questions, { [card.questions[0].id]: "no" }).map((question) => question.id), [card.questions[0].id]);
+  assert.deepEqual(visibleStaffQuestions(card.questions, { [card.questions[0].id]: "unsure" }).map((question) => question.id), [card.questions[0].id]);
+  assert.ok(card.questionsEn.every((question) => !question.includes("dietary")));
+  assert.ok(card.questions.every((question) => !question.id.includes("diet")));
 });
 
 test("조건 미설정 시 안전 판정 대신 주요 재료 확인 질문을 만든다", () => {
@@ -80,9 +86,10 @@ test("직원용 한국어 질문과 여행자용 일본어·중국어 뜻을 함
   const tteokbokki = seedMenus.find((menu) => menu.id === "tteokbokki");
   assert.ok(tteokbokki);
   const card = buildStaffCommunication(tteokbokki, { ...emptyProfile, allergies: ["wheat"] });
-  assert.ok(card.questionsKo.some((question) => question.includes("밀 성분")));
-  assert.ok(card.questionsJa.some((question) => question.includes("小麦")));
-  assert.ok(card.questionsZh.some((question) => question.includes("小麦")));
+  assert.ok(card.questionsJa[0].includes("小麦") && card.questionsJa[0].includes("入っていますか"));
+  assert.ok(card.questionsKo.some((question) => question.includes("밀 없이 조리")));
+  assert.ok(card.questionsJa.some((question) => question.includes("小麦なし")));
+  assert.ok(card.questionsZh.some((question) => question.includes("不使用小麦")));
   assert.equal(card.questionsKo.length, card.questionsJa.length);
   assert.equal(card.questionsKo.length, card.questionsZh.length);
 });

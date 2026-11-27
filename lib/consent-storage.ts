@@ -1,5 +1,6 @@
 export const CONSENT_STORAGE_KEY = "eatsafe.safety-consent.v1";
-export const CONSENT_VERSION = 5;
+// 알레르기 전용 프로필로 약관 범위가 바뀌어 기존 동의를 한 번 다시 받는다.
+export const CONSENT_VERSION = 6;
 
 export interface ConsentPreferences {
   /** 촬영 식당 확인 또는 현재 위치 검색 때 좌표를 우리 서버와 카카오 장소 검색에 사용하는 선택 동의. */

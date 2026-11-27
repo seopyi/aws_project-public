@@ -1,13 +1,12 @@
 import { ALLERGEN_BY_ID } from "@/data/allergens";
 import { FOOD_ALLERGEN_BY_ID } from "@/data/food-allergens";
 import { sanitizeProfile } from "@/lib/profile-storage";
-import type { Allergen, Diet, Ingredient, MenuItem } from "@/lib/types";
+import type { Allergen, Ingredient, MenuItem } from "@/lib/types";
 
 export type JudgeRequestResult =
   | { ok: true; value: { menus: MenuItem[]; profile: NonNullable<ReturnType<typeof sanitizeProfile>> } }
   | { ok: false; error: "JUDGE_INPUT_REQUIRED" | "REQUEST_BODY_INVALID" };
 
-const DIETS = new Set<Diet>(["vegetarian", "vegan", "no-pork", "no-beef"]);
 const ALLERGEN_SOURCES = new Set(["rda-menugen", "reference-db", "ingredient-db", "taxonomy", "ai-estimate"]);
 
 function isRecord(value: unknown): value is Record<string, unknown> {
@@ -31,9 +30,17 @@ function isIngredient(value: unknown): value is Ingredient {
   if (!optionalArray(value.allergens, (item): item is Allergen => typeof item === "string" && ALLERGEN_BY_ID.has(item as Allergen))) return false;
   if (!optionalArray(value.unverifiedAllergens, (item): item is Allergen => typeof item === "string" && ALLERGEN_BY_ID.has(item as Allergen))) return false;
   if (!optionalArray(value.foodAllergens, (item): item is string => typeof item === "string" && FOOD_ALLERGEN_BY_ID.has(item))) return false;
-  if (!optionalArray(value.violates, (item): item is Diet => typeof item === "string" && DIETS.has(item as Diet))) return false;
+  // 이전 스캔·DB 응답에 남아 있는 식이 조건 배열은 형태만 제한한 뒤 판정 입력에서 제거한다.
+  if (value.violates !== undefined && !isStringArray(value.violates, 10)) return false;
   return value.allergenSource === undefined
     || (typeof value.allergenSource === "string" && ALLERGEN_SOURCES.has(value.allergenSource));
+}
+
+function removeDietConditions(menu: MenuItem): MenuItem {
+  return {
+    ...menu,
+    ingredients: menu.ingredients.map(({ violates: _removed, ...ingredient }) => ingredient),
+  };
 }
 
 function isMenuItem(value: unknown): value is MenuItem {
@@ -56,5 +63,5 @@ export function parseJudgeRequest(value: unknown): JudgeRequestResult {
   if (!profile || !Array.isArray(value.menus) || value.menus.length > 100 || !value.menus.every(isMenuItem)) {
     return { ok: false, error: "REQUEST_BODY_INVALID" };
   }
-  return { ok: true, value: { menus: value.menus, profile } };
+  return { ok: true, value: { menus: value.menus.map(removeDietConditions), profile } };
 }

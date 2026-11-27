@@ -101,7 +101,7 @@ export function useCustomerMenuAnalysis(options: CustomerMenuAnalysisOptions) {
         options.onNotice(options.t("scan.notice.savedResult", { count: data.menus.length }));
       } else {
         options.onStep("profile");
-        options.onNotice(options.t("scan.notice.liveReady"));
+        options.onNotice(options.t("scan.notice.liveReady", { count: data.menus.length }));
       }
     } catch (error) {
       setMenus(previousAnalysis.menus);

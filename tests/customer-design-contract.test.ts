@@ -7,6 +7,12 @@ function source(relativePath: string): string {
   return readFileSync(join(process.cwd(), relativePath), "utf8");
 }
 
+test("customer header uses the requested eat's ok? wordmark", () => {
+  const header = source("components/AppHeader.tsx");
+  assert.match(header, /<strong className="es-apptitle">eat's ok\?<\/strong>/);
+  assert.doesNotMatch(header, /<strong className="es-apptitle">먹어도돼<\/strong>/);
+});
+
 test("supplied design layers load after the legacy stylesheet in a stable order", () => {
   const layout = source("app/layout.tsx");
   const globalsIndex = layout.indexOf('import "./globals.css"');
@@ -133,8 +139,16 @@ test("nearby results start collapsed, rise after search, and keep three accessib
 
 test("personal allergy card lets staff select O X unknown and explicitly save without turning it into a safety verdict", () => {
   const staffCard = source("components/StaffCommunicationCard.tsx");
+  const customerApp = source("components/CustomerApp.tsx");
+  const nearby = source("components/NearbyRestaurantExplorer.tsx");
   const globals = source("app/globals.css");
   const korean = source("locales/ko.json");
+  assert.match(staffCard, /if \(!hasSelectedAllergies\(profile\) \|\| !card\) return null/);
+  assert.match(customerApp, /function openStaffCard\(menu: JudgedMenu\)/);
+  assert.match(customerApp, /setNotice\(t\("staff\.selectAllergyFirst"\)\)/);
+  assert.match(customerApp, /onClick=\{\(\) => openStaffCard\(menu\)\}/);
+  assert.match(nearby, /hasActiveAllergies \? setPlaceCardId\(selected\.place\.id\) : onEditAllergies\(\)/);
+  assert.match(korean, /"staff\.selectAllergyFirst": "직원 질문 카드를 만들려면 먼저 피해야 할 알레르기를 선택해 주세요\."/);
   assert.match(staffCard, /staff\.cardName/);
   assert.match(staffCard, /className="staff-direct-answers"/);
   assert.match(staffCard, /<strong>O<\/strong><span>\{t\("staff\.answerYesKo"\)\}<\/span>/);
@@ -146,6 +160,11 @@ test("personal allergy card lets staff select O X unknown and explicitly save wi
   assert.match(staffCard, /selectDirectAnswer\(question\.id, "yes"\)/);
   assert.match(staffCard, /selectDirectAnswer\(question\.id, "no"\)/);
   assert.match(staffCard, /selectDirectAnswer\(question\.id, "unsure"\)/);
+  assert.match(staffCard, /const visibleQuestions = visibleStaffQuestions\(card\?\.questions \?\? \[\], answersByQuestion\)/);
+  assert.match(staffCard, /hiddenDependentIds/);
+  assert.match(staffCard, /staff\.selectedAnswerKo/);
+  assert.match(staffCard, /travelerAnswerLabel\(selectedAnswer\)/);
+  assert.match(staffCard, /profile\.language === "ko" \? "en" : profile\.language/);
   assert.match(staffCard, /saveSelectedAnswers/);
   assert.match(staffCard, /className="staff-save-answers"/);
   assert.match(staffCard, /if \(!reporting\)/);
@@ -189,7 +208,7 @@ test("results keep the safety warning visible and remove redundant actions", () 
   assert.match(composition, /\.disclaimer\.safety-banner \{[^}]*margin-top: var\(--space-3\);/);
 });
 
-test("menu work uses a static progress cue without rotating or sweeping decorations", () => {
+test("menu work uses a left-to-right progress sweep without rotating or bouncing decorations", () => {
   const customerApp = source("components/CustomerApp.tsx");
   const composition = source("app/customer-theme.css");
   const korean = source("locales/ko.json");
@@ -197,10 +216,13 @@ test("menu work uses a static progress cue without rotating or sweeping decorati
   assert.match(customerApp, /className="loading-progress"/);
   assert.doesNotMatch(customerApp, /className="loading-dots"/);
   assert.doesNotMatch(customerApp, /className="loading-scan-line"/);
-  assert.match(composition, /\.loading-progress \{/);
-  assert.match(composition, /\.loading-progress[^}]*animation: none/);
-  assert.match(composition, /\.loading-progress i[^}]*width: 100%/);
-  assert.doesNotMatch(composition, /@keyframes loading-progress/);
+  assert.match(composition, /\.loading-progress \{[^}]*animation: none;[^}]*transform: none;/);
+  assert.match(composition, /\.loading-progress i[^}]*width: 38%/);
+  assert.match(composition, /\.loading-progress i[^}]*animation: loading-progress 1\.05s linear infinite/);
+  assert.match(composition, /@keyframes loading-progress \{ from \{ transform: translateX\(-120%\); \} to \{ transform: translateX\(365%\); \} \}/);
+  assert.doesNotMatch(composition, /@keyframes loading-progress[^}]*rotate\(/);
+  assert.doesNotMatch(composition, /@keyframes loading-progress[^}]*background-position/);
+  assert.match(composition, /prefers-reduced-motion: reduce/);
   assert.doesNotMatch(composition, /@keyframes loading-scan/);
   assert.doesNotMatch(composition, /@keyframes loading-dot/);
   assert.match(korean, /"common\.loading": "메뉴 정보를 차례로 정리하고 있어요"/);
@@ -223,6 +245,7 @@ test("nearby evidence, map pins, and restaurant cards explain one distinct idea 
   const korean = source("locales/ko.json");
 
   assert.doesNotMatch(nearby, /<i>DB<\/i>/);
+  assert.doesNotMatch(nearby, /nearby\.searchPlaceholder/);
   assert.match(nearby, /<RiskLegend\/>[\s\S]*<div className="nearby-map-frame">/);
   assert.doesNotMatch(nearby, /<div className="nearby-hero-tools">[\s\S]{0,500}<RiskLegend\/>/);
   assert.match(nearbyMap, /map\.setBounds\(bounds, 64, 76, 116, 76\)/);

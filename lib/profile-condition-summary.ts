@@ -15,6 +15,10 @@ export interface ProfileConditionSummary {
   diets: string[];
 }
 
+export function hasSelectedAllergies(profile: Profile): boolean {
+  return profile.allergies.length > 0 || (profile.foodAllergens?.length ?? 0) > 0;
+}
+
 export function summarizeProfileConditions(profile: Profile): ProfileConditionSummary {
   const foodSources = (profile.foodAllergens ?? [])
     .map((sourceId) => FOOD_ALLERGEN_BY_ID.get(sourceId))

@@ -6,6 +6,7 @@ import { StaffCommunicationCard } from "@/components/StaffCommunicationCard";
 import { FOOD_ALLERGEN_BY_ID } from "@/data/food-allergens";
 import { RISK_LEVEL_META, allergenLabelKo, dietLabelKo, type PlaceRiskAssessment } from "@/lib/cuisine-risk";
 import { buildPlaceCommunication } from "@/lib/menu-experience";
+import { hasSelectedAllergies } from "@/lib/profile-condition-summary";
 import type { Profile } from "@/lib/types";
 import { EvidenceGuide, RiskLegend } from "@/components/nearby/NearbyEvidenceGuides";
 import { RestaurantDetailDrawer } from "@/components/nearby/RestaurantDetailDrawer";
@@ -125,6 +126,7 @@ export function NearbyRestaurantExplorer({ profile, locationSharingAllowed, onAl
     allergies: response?.intent.allergies ?? profile.allergies,
     foodAllergens: response?.intent.foodAllergens ?? profile.foodAllergens ?? [],
   }), [profile, response]);
+  const hasActiveAllergies = hasSelectedAllergies(activeProfile);
 
   // 카카오 카테고리만으로 만드는 입장 전 스크리닝 레이어. 매장 레시피 확인이 아니므로 회피·확인만 말한다.
   const risks = useMemo<RiskMap>(() => new Map((response?.recommendations ?? []).map((recommendation) => [recommendation.place.id, recommendationPinRisk(recommendation, activeProfile)])), [activeProfile, response]);
@@ -133,8 +135,8 @@ export function NearbyRestaurantExplorer({ profile, locationSharingAllowed, onAl
   const placeCardTarget = placeCardId ? response?.recommendations.find((recommendation) => recommendation.place.id === placeCardId) ?? null : null;
   const placeCard = useMemo(() => {
     const risk = placeCardTarget ? risks.get(placeCardTarget.place.id) : undefined;
-    return placeCardTarget && risk ? buildPlaceCommunication(placeCardTarget.place, risk, activeProfile) : null;
-  }, [activeProfile, placeCardTarget, risks]);
+    return hasActiveAllergies && placeCardTarget && risk ? buildPlaceCommunication(placeCardTarget.place, risk, activeProfile) : null;
+  }, [activeProfile, hasActiveAllergies, placeCardTarget, risks]);
   const riskSummary = (risk: PlaceRiskAssessment) => {
     if (risk.level === "few-checks") return t("nearby.pin.officialHelp");
     if (risk.level === "many-checks") return t("nearby.pin.checkHelp");
@@ -154,7 +156,7 @@ export function NearbyRestaurantExplorer({ profile, locationSharingAllowed, onAl
 
       <form className="restaurant-search" onSubmit={submit}>
         <span aria-hidden="true">⌕</span>
-        <input value={query} onChange={(event) => setQuery(event.target.value)} aria-label={t("nearby.searchAria")} placeholder={t("nearby.searchPlaceholder")}/>
+        <input value={query} onChange={(event) => setQuery(event.target.value)} aria-label={t("nearby.searchAria")}/>
         <button type="submit" disabled={loading}>{t(loading ? "common.searching" : "common.search")}</button>
       </form>
 
@@ -230,7 +232,7 @@ export function NearbyRestaurantExplorer({ profile, locationSharingAllowed, onAl
       datasetCandidate={selectedDatasetCandidate}
       reportRevision={reportRevision}
       onClose={() => setSheetId(null)}
-      onMakeCard={() => setPlaceCardId(selected.place.id)}
+      onMakeCard={() => hasActiveAllergies ? setPlaceCardId(selected.place.id) : onEditAllergies()}
       onSelectDatasetCandidate={(sourceRestaurantId) => setDatasetRestaurantByPlace((current) => ({ ...current, [selected.place.id]: sourceRestaurantId }))}
     />}
 

@@ -3,8 +3,9 @@
 import { useMemo, useState } from "react";
 import { useI18n } from "@/components/I18nProvider";
 import { ApiFailure } from "@/lib/api-error";
-import { translateApiFailure } from "@/lib/i18n";
-import { buildStaffCommunication, type StaffCommunication } from "@/lib/menu-experience";
+import { translate, translateApiFailure } from "@/lib/i18n";
+import { buildStaffCommunication, visibleStaffQuestions, type StaffCommunication } from "@/lib/menu-experience";
+import { hasSelectedAllergies } from "@/lib/profile-condition-summary";
 import type { JudgedMenu, PlaceReportAnswer, PlaceReportSourceMode, Profile } from "@/lib/types";
 
 export const REPORTER_TOKEN_KEY = "eatsafe-place-reporter-v1";
@@ -53,19 +54,33 @@ export function StaffCommunicationCard({ menu, card: prebuilt, profile, headerLa
   const [savedQuestionIds, setSavedQuestionIds] = useState<string[]>([]);
   const [answersByQuestion, setAnswersByQuestion] = useState<Record<string, PlaceReportAnswer>>({});
   const [pendingQuestionIds, setPendingQuestionIds] = useState<string[]>([]);
-  const activeQuestion = card?.questions.find((question) => question.id === activeQuestionId);
+  const visibleQuestions = visibleStaffQuestions(card?.questions ?? [], answersByQuestion);
+  const activeQuestion = visibleQuestions.find((question) => question.id === activeQuestionId);
   const travelerCopy = card ? profile.language === "ja"
-    ? { title: card.titleJa, condition: card.conditionJa, questions: card.questionsJa, caution: card.cautionJa }
+    ? { title: card.titleJa, condition: card.conditionJa, questions: visibleQuestions.map((question) => question.ja), caution: card.cautionJa }
     : profile.language === "zh"
-      ? { title: card.titleZh, condition: card.conditionZh, questions: card.questionsZh, caution: card.cautionZh }
-      : { title: card.titleEn, condition: card.conditionEn, questions: card.questionsEn, caution: card.cautionEn }
+      ? { title: card.titleZh, condition: card.conditionZh, questions: visibleQuestions.map((question) => question.zh), caution: card.cautionZh }
+      : { title: card.titleEn, condition: card.conditionEn, questions: visibleQuestions.map((question) => question.en), caution: card.cautionEn }
     : null;
   const [conditionLabelKo, ...conditionPartsKo] = card?.conditionKo.split(":") ?? [];
   const conditionItemsKo = conditionPartsKo.join(":").trim().split(" · ").filter(Boolean);
 
+  function koreanAnswerLabel(answer: PlaceReportAnswer): string {
+    if (answer === "yes") return t("staff.answerYesKo");
+    if (answer === "no") return t("staff.answerNoKo");
+    return t("staff.answerUnsureKo");
+  }
+
+  function travelerAnswerLabel(answer: PlaceReportAnswer): string {
+    const travelerLanguage = profile.language === "ko" ? "en" : profile.language;
+    if (answer === "yes") return translate(travelerLanguage, "staff.answerYes");
+    if (answer === "no") return translate(travelerLanguage, "staff.answerNo");
+    return translate(travelerLanguage, "staff.unsure");
+  }
+
   async function copyCard() {
     if (!card) return;
-    const text = [card.titleKo, card.conditionKo, ...card.questionsKo.map((question) => `• ${question}`), card.cautionKo, "", travelerCopy!.title, travelerCopy!.condition, ...travelerCopy!.questions.map((question) => `• ${question}`), travelerCopy!.caution].join("\n");
+    const text = [card.titleKo, card.conditionKo, ...visibleQuestions.map((question) => `• ${question.ko}`), card.cautionKo, "", travelerCopy!.title, travelerCopy!.condition, ...travelerCopy!.questions.map((question) => `• ${question}`), travelerCopy!.caution].join("\n");
     try {
       await navigator.clipboard.writeText(text);
       setCopied(true);
@@ -135,21 +150,29 @@ export function StaffCommunicationCard({ menu, card: prebuilt, profile, headerLa
   }
 
   function selectDirectAnswer(questionId: string, answer: PlaceReportAnswer) {
-    setAnswersByQuestion((current) => ({ ...current, [questionId]: answer }));
-    setPendingQuestionIds((current) => [...new Set([...current, questionId])]);
+    const hiddenDependentIds = card?.questions
+      .filter((question) => question.revealWhen?.questionId === questionId && question.revealWhen.answer !== answer)
+      .map((question) => question.id) ?? [];
+    setAnswersByQuestion((current) => {
+      const next = { ...current, [questionId]: answer };
+      hiddenDependentIds.forEach((id) => delete next[id]);
+      return next;
+    });
+    setPendingQuestionIds((current) => [...new Set([...current.filter((id) => !hiddenDependentIds.includes(id)), questionId])]);
+    setSavedQuestionIds((current) => current.filter((id) => !hiddenDependentIds.includes(id)));
     setReportNotice("");
   }
 
   async function saveSelectedAnswers() {
     if (!card) return;
-    for (const questionId of pendingQuestionIds) {
-      const question = card.questions.find((item) => item.id === questionId);
+    for (const questionId of pendingQuestionIds.filter((id) => visibleQuestions.some((question) => question.id === id))) {
+      const question = visibleQuestions.find((item) => item.id === questionId);
       const answer = answersByQuestion[questionId];
       if (question && answer) await saveAnswer(question, answer, true);
     }
   }
 
-  if (!card) return null;
+  if (!hasSelectedAllergies(profile) || !card) return null;
 
   return <div className="staff-card-backdrop" role="presentation" onMouseDown={onClose}>
     <section className="staff-card" role="dialog" aria-modal="true" aria-labelledby="staff-card-title" onMouseDown={(event) => event.stopPropagation()}>
@@ -161,7 +184,7 @@ export function StaffCommunicationCard({ menu, card: prebuilt, profile, headerLa
           <span>⚠</span>
           <div><small>{conditionLabelKo}</small><div>{conditionItemsKo.map((item) => <b key={item}>{item}</b>)}</div></div>
         </section>
-        <ol>{card.questions.map((question, index) => {
+        <ol>{visibleQuestions.map((question, index) => {
           const selectedAnswer = answersByQuestion[question.id];
           const saving = savingQuestionId === question.id;
           return <li className={[activeQuestionId === question.id ? "selected" : "", selectedAnswer ? "answered" : ""].filter(Boolean).join(" ")} key={question.id}>
@@ -175,11 +198,12 @@ export function StaffCommunicationCard({ menu, card: prebuilt, profile, headerLa
                   <button className="no" type="button" aria-pressed={selectedAnswer === "no"} onClick={() => selectDirectAnswer(question.id, "no")} disabled={saving}><strong>X</strong><span>{t("staff.answerNoKo")}</span></button>
                   <button className="unsure" type="button" aria-pressed={selectedAnswer === "unsure"} onClick={() => selectDirectAnswer(question.id, "unsure")} disabled={saving}><strong>?</strong><span>{t("staff.answerUnsureKo")}</span></button>
                 </div>
+                {selectedAnswer && <strong className={`staff-selected-answer ${selectedAnswer}`} role="status">{t("staff.selectedAnswerKo", { answer: koreanAnswerLabel(selectedAnswer) })}</strong>}
               </> : <button type="button" onClick={() => selectQuestion(question.id)}>{t(savedQuestionIds.includes(question.id) ? "staff.saved" : "staff.record")}</button>}
             </div>
           </li>;
         })}</ol>
-        <button className="staff-save-answers" type="button" onClick={() => void saveSelectedAnswers()} disabled={pendingQuestionIds.length === 0 || savingQuestionId !== null}>{t("staff.saveAnswer")}</button>
+        <button className="staff-save-answers" type="button" onClick={() => void saveSelectedAnswers()} disabled={pendingQuestionIds.length === 0 || savingQuestionId !== null || !visibleQuestions.filter((question) => question.responseMode === "yes-no").every((question) => answersByQuestion[question.id])}>{t("staff.saveAnswer")}</button>
         <p>{card.cautionKo}</p>
         {reportNotice && <small className="visitor-report-notice" role="status">{reportNotice}</small>}
       </div>
@@ -198,7 +222,11 @@ export function StaffCommunicationCard({ menu, card: prebuilt, profile, headerLa
         <summary>{t("staff.travelerTranslation")}</summary>
         <h3>{travelerCopy!.title}</h3>
         <strong>{travelerCopy!.condition}</strong>
-        <ul>{travelerCopy!.questions.map((question, index) => <li key={card.questions[index]?.id ?? index}>{question}</li>)}</ul>
+        <ul>{travelerCopy!.questions.map((question, index) => {
+          const visibleQuestion = visibleQuestions[index];
+          const selectedAnswer = answersByQuestion[visibleQuestion?.id ?? ""];
+          return <li key={visibleQuestion?.id ?? index}><span>{question}</span>{selectedAnswer && <strong className={selectedAnswer}>{travelerAnswerLabel(selectedAnswer)}</strong>}</li>;
+        })}</ul>
         <p>{travelerCopy!.caution}</p>
       </details>
       <footer><button type="button" onClick={() => void copyCard()}>{t(copied ? "staff.copied" : "staff.copy")}</button><small>{t("staff.disclaimer")}</small></footer>

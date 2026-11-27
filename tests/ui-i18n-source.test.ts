@@ -18,7 +18,6 @@ const customerUiFiles = [
 ];
 
 const intentionalKorean = [
-  "먹어도돼",
   "홍길동 식당 · SEOUL TABLE",
   "농진청 메뉴젠",
   "C002 보조",

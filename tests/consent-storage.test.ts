@@ -12,7 +12,9 @@ test("동의 기록이 없으면 고지를 다시 보여준다", () => {
 
 test("현재 버전의 동의 기록만 인정한다", () => {
   const now = Date.UTC(2026, 7, 19, 0, 0, 0);
+  assert.equal(CONSENT_VERSION, 6);
   assert.equal(readConsent(serializeConsent({ locationSharing: false }, now)), "agreed");
+  assert.equal(readConsent(JSON.stringify({ version: CONSENT_VERSION - 1, agreedAt: now, profileProcessing: true, locationSharing: false })), "pending");
   assert.equal(readConsent(JSON.stringify({ version: CONSENT_VERSION + 1, agreedAt: now })), "pending");
   assert.equal(readConsent(JSON.stringify({ version: CONSENT_VERSION, agreedAt: "어제" })), "pending");
 });

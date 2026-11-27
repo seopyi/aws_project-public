@@ -23,7 +23,7 @@ import { CONSENT_STORAGE_KEY, readConsent, readConsentPreferences, serializeCons
 import { formatCurrency, formatDate, formatDateTime, translate, translateApiFailure, type TranslationKey, type TranslationParams } from "@/lib/i18n";
 import { MENU_ANALYSIS_STORAGE_KEY } from "@/lib/menu-analysis-storage";
 import { TRIP_DAY_OPTIONS, normalizeTripDays } from "@/lib/profile-storage";
-import { summarizeProfileConditions } from "@/lib/profile-condition-summary";
+import { hasSelectedAllergies, summarizeProfileConditions } from "@/lib/profile-condition-summary";
 import { compactMenuReason } from "@/lib/menu-verdict-display";
 import type { JudgedMenu, MenuItem, Verdict } from "@/lib/types";
 
@@ -183,6 +183,18 @@ export default function CustomerApp() {
     await analysis.showResults();
   }
 
+  function openStaffCard(menu: JudgedMenu) {
+    if (!hasSelectedAllergies(profile)) {
+      setSelected(null);
+      setStaffMenu(null);
+      setProfileSettingsOpen(false);
+      setStep("profile");
+      setNotice(t("staff.selectAllergyFirst"));
+      return;
+    }
+    setStaffMenu(menu);
+  }
+
   const visibleMenus = filter === "all" ? shownMenus : shownMenus.filter((item) => item.verdict === filter);
 
   function descriptionLabel(menu: MenuItem): TranslationKey {
@@ -316,7 +328,7 @@ export default function CustomerApp() {
                   <div className="menu-action-row">
                     {menu.dishKnowledge?.enrichmentStatus === "recognition-review" && <span className="menu-recognition-review">△ {t("results.enrich.recognitionReview")}</span>}
                     {menu.dishKnowledge?.enrichmentStatus === "safety-review" && <span className="menu-recognition-review">△ {t("results.enrich.safetyReview")}</span>}
-                    <button className="staff-show-button" type="button" onClick={() => setStaffMenu(menu)}>💬 {t("results.showStaff")}</button>
+                    <button className="staff-show-button" type="button" onClick={() => openStaffCard(menu)}>💬 {t("results.showStaff")}</button>
                   </div>
                 </article>;
               })}
@@ -344,7 +356,7 @@ export default function CustomerApp() {
           <AllergenEvidencePanel menu={selected} profile={profile}/>
           {selected.verifiedAt && <div className="verified-box">✓ {t("results.verified", { name: selected.verifiedBy ?? "", date: formatDate(profile.language, selected.verifiedAt) })}<small>{t("results.verifiedHelp")}</small></div>}
           <MenuCultureGuide menu={selected} language={profile.language}/>
-          <div className="detail-actions"><button className="button staff full" type="button" onClick={() => setStaffMenu(selected)}>💬 {t("results.confirmMenu")}</button></div>
+          <div className="detail-actions"><button className="button staff full" type="button" onClick={() => openStaffCard(selected)}>💬 {t("results.confirmMenu")}</button></div>
         </section>
       </div>}
 

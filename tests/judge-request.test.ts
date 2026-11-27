@@ -16,6 +16,19 @@ test("판정 요청의 중첩 구조를 검사하고 제거된 식이 조건은 
   if (parsed.ok) assert.deepEqual(parsed.value.profile.diets, []);
 });
 
+test("이전 메뉴 데이터에 남은 식이 조건은 판정 입력에서 제거한다", () => {
+  const parsed = parseJudgeRequest({
+    profile,
+    menus: [{
+      ...menu,
+      ingredients: [{ name: "돼지고기", nameEn: "Pork", violates: ["halal", "no-pork"] }],
+    }],
+  });
+
+  assert.equal(parsed.ok, true);
+  if (parsed.ok) assert.equal(parsed.value.menus[0].ingredients[0].violates, undefined);
+});
+
 test("필수 판정 입력이 없으면 전용 오류를 반환한다", () => {
   assert.deepEqual(parseJudgeRequest({ profile }), { ok: false, error: "JUDGE_INPUT_REQUIRED" });
 });
