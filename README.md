@@ -237,7 +237,7 @@ AWS CLI 로그인과 Docker가 준비된 PC에서 최초 한 번 실행합니다
 
 이후 `main` 푸시는 GitHub Actions가 앱 테스트·빌드, CDK 테스트·합성, Docker 빌드를 모두 통과한 경우에만 `EatSafeMvpStack`을 갱신하고 배포 URL의 `/api/health`까지 검사합니다. ALB·Fargate·RDS는 초기 트래픽에서 고정비가 커 현재 배포에서 제거했고, CPU·가용성·DB 병목이 측정되면 확장 목표 구조로 다시 도입합니다. 자세한 리소스와 운영·비용 한계는 [infra/README.md](infra/README.md)를 참고하세요.
 
-요구사항은 [docs/requirements.md](docs/requirements.md), 발표 순서·기능별 기술 선택·예상 질문 답변은 [docs/presentation-demo-guide.md](docs/presentation-demo-guide.md), ERD·시스템 설계는 [docs/presentation-architecture.md](docs/presentation-architecture.md), API는 [docs/api.md](docs/api.md), 기술 선택 근거는 [docs/decision_log](docs/decision_log)에서 확인할 수 있습니다.
+요구사항은 [docs/requirements.md](docs/requirements.md), ERD·시스템 설계는 [docs/presentation-architecture.md](docs/presentation-architecture.md), API는 [docs/api.md](docs/api.md), 기술 선택 근거는 [docs/decision_log](docs/decision_log)에서 확인할 수 있습니다.
 
 ## 운영 전 보강 항목
 
